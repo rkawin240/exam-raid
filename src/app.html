@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Exam Raid · รุมบอส O-NET</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&family=Mitr:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12122a;--panel:#1d1d3d;--panel2:#262650;--line:#3a3a6e;--text:#f2f2ff;--muted:#a9a9d6;--gold:#ffd166;--red:#ff5d73;--green:#3ddc97;--blue:#5aa9ff;
+--o1:#e63e62;--o2:#2f7de1;--o3:#e0a100;--o4:#22a861;}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:Sarabun,"TH Sarabun New",Tahoma,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(ellipse at 30% 0%,#2b2160 0%,#12122a 60%) fixed}
+h1,h2,h3,.disp{font-family:Mitr,Sarabun,Tahoma,sans-serif;font-weight:600;margin:0}
+button{font-family:inherit;font-size:1rem;cursor:pointer;border:0;border-radius:12px;padding:.6em 1.1em;background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+button:hover{filter:brightness(1.15)}
+button.primary{background:linear-gradient(180deg,#ffcf5a,#f59f00);color:#2a1700;border:0;font-weight:700}
+button.danger{background:#5a2030;border-color:#8a3048}
+button:disabled{opacity:.45;cursor:default;filter:none}
+input,select{font-family:inherit;font-size:1.1rem;padding:.6em .8em;border-radius:12px;border:1px solid var(--line);background:#0e0e24;color:var(--text)}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1rem}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.screen{min-height:100%;}
+.pill{display:inline-block;padding:.15em .7em;border-radius:99px;background:var(--panel2);border:1px solid var(--line);font-size:.9em}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#000c;padding:.5em 1em;border-radius:10px;z-index:99;pointer-events:none}
+/* ---------- avatar ---------- */
+.av svg{display:block;width:100%;height:auto;overflow:visible}
+.ghost .av{filter:grayscale(1) brightness(1.6) opacity(.55) drop-shadow(0 0 6px #9fd8ff);animation:float 2.4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+/* ---------- landing ---------- */
+#landing{padding:24px}
+.logo{font-size:clamp(2rem,7vw,3.6rem);background:linear-gradient(90deg,#ffd166,#ff7aa2,#8fb8ff);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.5px}
+/* ---------- player (phone) ---------- */
+#player{max-width:560px;margin:0 auto;padding:14px 14px 90px}
+.p-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.p-top .av{width:54px}
+.hearts{letter-spacing:2px;font-size:1.15rem}
+.builder-prev{width:150px;margin:0 auto}
+.swatches{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.sw{width:40px;height:40px;border-radius:10px;border:2px solid transparent;padding:0;display:flex;align-items:center;justify-content:center;font-size:.75rem;background:var(--panel2)}
+.sw.sel{border-color:var(--gold);box-shadow:0 0 0 2px #ffd16655}
+.sw.txt{width:auto;padding:0 10px}
+.qbox{white-space:pre-wrap;line-height:1.55;font-size:1.02rem}
+.passage{background:#0f0f27;border:1px solid var(--line);border-radius:12px;padding:10px 12px;max-height:42vh;overflow:auto;white-space:pre-wrap;line-height:1.55;font-size:.98rem;margin:8px 0}
+.passage img,.qpanel img{max-width:100%;max-height:48vh;background:#fff;border-radius:8px;margin-top:6px}
+mark.blank{background:#ffd16633;color:var(--gold);border-radius:4px;padding:0 3px;font-weight:700}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;padding:14px;border:0;border-radius:14px;color:#fff;font-size:1.08rem;font-weight:600;min-height:62px}
+.opt .num{flex:0 0 34px;height:34px;border-radius:50%;background:#0003;display:flex;align-items:center;justify-content:center;font-family:Mitr}
+.o1{background:var(--o1)}.o2{background:var(--o2)}.o3{background:var(--o3)}.o4{background:var(--o4)}
+.opt.picked{outline:4px solid #fff}
+.opt.dim{opacity:.35}
+.p-timer{height:8px;background:#0006;border-radius:9px;overflow:hidden;margin:8px 0}
+.p-timer>div{height:100%;background:linear-gradient(90deg,var(--green),var(--gold),var(--red));transition:width .25s linear}
+.bigmsg{font-size:2rem;font-family:Mitr}
+.result-good{color:var(--green)}.result-bad{color:var(--red)}
+/* ---------- host ---------- */
+#host{height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.h-top{display:flex;align-items:center;gap:14px;padding:10px 18px;background:#0b0b1ecc;border-bottom:1px solid var(--line)}
+.h-top .code{font-family:Mitr;font-size:1.5rem;letter-spacing:3px;color:var(--gold)}
+.h-top .grow{flex:1}
+.h-main{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;padding:14px;min-height:0}
+.qpanel{display:flex;flex-direction:column;min-height:0;gap:10px}
+.qpanel .ptitle{color:var(--muted);font-size:1rem}
+.qpanel .passage{font-size:clamp(1rem,1.35vw,1.5rem);max-height:none;flex:1 1 auto;margin:0}
+.qpanel .stem{font-size:clamp(1.2rem,1.8vw,2rem);font-weight:700;white-space:pre-wrap}
+.hopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hopts .opt{font-size:clamp(1rem,1.4vw,1.5rem);position:relative;overflow:hidden;cursor:default}
+.hopts .opt .bar{position:absolute;left:0;bottom:0;height:6px;background:#fff9;transition:width .8s}
+.hopts .opt .cnt{margin-left:auto;font-family:Mitr;font-size:1.2em}
+.hopts .opt.correct{outline:5px solid #fff;box-shadow:0 0 24px #fff8}
+.explain{background:#13324a;border:1px solid #2a6a8a;border-radius:12px;padding:10px 14px;font-size:clamp(.95rem,1.2vw,1.3rem);line-height:1.5}
+.arena{position:relative;display:flex;flex-direction:column;min-height:0;background:linear-gradient(180deg,#1a1640 0%,#241a3e 55%,#2c2238 100%);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.arena::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(180deg,transparent,#0005);pointer-events:none}
+.bossbox{display:flex;align-items:center;gap:14px;padding:12px 16px 4px;position:relative;z-index:2}
+.boss{width:clamp(120px,15vw,230px);flex:0 0 auto;transition:transform .2s}
+.boss svg{width:100%;height:auto;display:block;overflow:visible}
+.boss.hit{animation:bosshit .45s}
+.boss.rage svg{filter:drop-shadow(0 0 18px #ff2a4a)}
+.boss.lunge{animation:lunge .7s}
+.boss.dead{animation:bossdie 1.4s forwards}
+@keyframes bosshit{0%{transform:translateX(0)}20%{transform:translateX(-12px) rotate(-3deg);filter:brightness(2.2)}45%{transform:translateX(10px)}70%{transform:translateX(-6px)}100%{transform:none}}
+@keyframes lunge{0%{transform:none}30%{transform:scale(1.18) translateY(18px)}60%{transform:scale(1.05)}100%{transform:none}}
+@keyframes bossdie{0%{transform:none;opacity:1}100%{transform:scale(.2) rotate(30deg);opacity:0}}
+.bossinfo{flex:1;min-width:0}
+.bossname{font-family:Mitr;font-size:clamp(1.1rem,1.6vw,1.7rem)}
+.hpbar{height:26px;background:#0008;border-radius:14px;border:2px solid #000;overflow:hidden;position:relative;margin-top:6px}
+.hpbar>.fill{position:absolute;inset:0 auto 0 0;background:linear-gradient(180deg,#ff6b81,#c9184a);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.hpbar>.ghostfill{position:absolute;inset:0 auto 0 0;background:#fff7;transition:width 1.8s .5s}
+.hpbar>span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;text-shadow:0 1px 2px #000;font-size:.95rem}
+.bossmeta{display:flex;gap:10px;margin-top:6px;color:var(--muted);font-size:.95rem;flex-wrap:wrap}
+.party{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--cw,86px),1fr));gap:6px 4px;align-content:start;padding:8px 12px 14px;overflow:auto;position:relative;z-index:2}
+.pc{position:relative;text-align:center;padding:2px;border-radius:12px;transition:background .3s}
+.pc .av{width:72%;margin:0 auto}
+.pc .nm{font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.pc .ht{font-size:.7rem;line-height:1;letter-spacing:1px;min-height:.8rem}
+.pc .chk{position:absolute;top:0;right:4px;background:var(--green);color:#002;border-radius:99px;font-size:.7rem;padding:0 6px;font-weight:700;transform:scale(0);transition:transform .2s}
+.pc.ans .chk{transform:scale(1)}
+.pc.good{background:#3ddc9722}.pc.bad{background:#ff5d7322}
+.pc.atk .av{animation:atk .5s}
+.pc.hurt .av{animation:hurt .5s}
+@keyframes atk{40%{transform:translateY(-10px) scale(1.12)}}
+@keyframes hurt{20%{transform:translateX(-6px);filter:brightness(2) sepia(1) hue-rotate(-50deg) saturate(5)}60%{transform:translateX(5px)}}
+.fx{position:absolute;pointer-events:none;z-index:20;font-family:Mitr;font-weight:600;text-shadow:0 2px 0 #000,0 0 8px #000}
+.proj{position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,#fff,#ffd166 50%,#ff9f1c00 70%);z-index:19;pointer-events:none}
+.flash{position:absolute;inset:0;background:#ff1f3d;opacity:0;pointer-events:none;z-index:15}
+.flash.on{animation:flash .8s}
+@keyframes flash{15%{opacity:.45}100%{opacity:0}}
+.banner{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) scale(.6);opacity:0;z-index:30;font-family:Mitr;font-size:clamp(1.6rem,3vw,3rem);padding:.3em 1em;border-radius:16px;background:#000c;border:2px solid var(--gold);color:var(--gold);white-space:nowrap;pointer-events:none}
+.banner.show{animation:banner 2.2s forwards}
+@keyframes banner{10%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}20%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
+.timer{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Mitr;font-size:1.6rem;background:conic-gradient(var(--gold) var(--p,100%),#0006 0);position:relative}
+.timer::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#14142e}
+.timer span{position:relative}
+.side5{position:absolute;right:12px;top:12px;z-index:5;background:#000a;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.9rem;min-width:180px}
+.side5 ol{margin:4px 0 0;padding-left:1.3em}
+.overlay{position:fixed;inset:0;background:#0b0b1ef2;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px}
+.board{width:min(1200px,96vw);display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.rankrow{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:14px;background:var(--panel2);margin-bottom:8px;font-size:1.35rem}
+.rankrow .av{width:56px}
+.rankrow .no{font-family:Mitr;width:2ch;color:var(--gold);font-size:1.6rem}
+.rankrow .sc{margin-left:auto;font-family:Mitr;color:var(--gold)}
+.rankrow .up{color:var(--green);font-size:.95rem;margin-left:6px}
+.lobby{flex:1;display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:16px;padding:16px;min-height:0}
+.qr{background:#fff;border-radius:16px;padding:12px;width:100%;max-width:340px;margin:0 auto}
+.qr svg{width:100%;height:auto;display:block}
+.bigcode{font-family:Mitr;font-size:4rem;letter-spacing:8px;color:var(--gold);line-height:1}
+.setup label{display:block;margin:10px 0 4px;color:var(--muted)}
+.setup select,.setup input{width:100%}
+.kbd{font-family:monospace;background:#0006;border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:.85em}
+table.stats{border-collapse:collapse;width:100%;font-size:1rem}
+table.stats td,table.stats th{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left}
+@media (max-width:900px){.h-main,.lobby,.board{grid-template-columns:1fr}#host{height:auto;min-height:100vh;overflow:visible}}
+</style>
+</head>
+<body>
+<div id="landing" class="screen center hidden">
+  <div class="logo disp">Exam Raid</div>
+  <div class="muted" style="margin:.3rem 0 1.4rem">รุมบอสด้วยภาษาอังกฤษ · O-NET ม.3</div>
+  <div class="card" style="width:min(420px,92vw)">
+    <h3 style="margin-bottom:.6rem">นักเรียน: เข้าร่วมเกม</h3>
+    <input id="l-code" placeholder="รหัสห้อง เช่น K7QMA" maxlength="5" style="width:100%;text-transform:uppercase;text-align:center;letter-spacing:4px;font-family:Mitr;font-size:1.6rem" autocomplete="off">
+    <button class="primary" id="l-go" style="width:100%;margin-top:10px;font-size:1.2rem">ต่อไป</button>
+  </div>
+  <button id="l-host" style="margin-top:2.4rem;background:transparent">สำหรับครู: สร้างห้องเกม →</button>
+</div>
+
+<div id="player" class="screen hidden"></div>
+<div id="host" class="screen hidden"></div>
+<div id="toast" class="toast hidden"></div>
+
+<script>/*MQTT*/</script>
+<script>/*QR*/</script>
+<script>
+const BANK=/*BANK*/;
+const IMGS=/*IMGS*/;
+</script>
+<script>
+"use strict";
+/* ====================== config ====================== */
+const BROKERS=["wss://broker.hivemq.com:8884/mqtt","wss://broker.emqx.io:8084/mqtt"];
+const QS=new URLSearchParams(location.search);
+const BROKER_OVERRIDE=QS.get("broker");           // for testing only
+const PUBLIC_URL="";                                 // set if the page is opened from a file
+const TOPIC="onetraid69/";
+const CODE_CHARS="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const RULES={hearts:3,counterBelow:0.4,regenStreak:3,reviveStreak:2,reviveHearts:2,base:100,speed:100,ghostMul:0.5,perBossQ:8,hpPerPlayerQ:100};
+const BOSSES=[
+ {name:"โกเลมไวยากรณ์",en:"Grammar Golem",kind:"golem",c1:"#6b6f8a",c2:"#9aa0c0",eye:"#5ff"},
+ {name:"ราชาสไลม์จอมเงียบ",en:"Slime of Silence",kind:"slime",c1:"#2fbf71",c2:"#8ff0b8",eye:"#1a1a2e"},
+ {name:"มังกรเงาคำศัพท์",en:"Vocab Wyrm",kind:"wyrm",c1:"#5b2a86",c2:"#a46be0",eye:"#ffde59"},
+ {name:"ภูตเทียนเวลา",en:"Tense Wisp",kind:"wisp",c1:"#c2410c",c2:"#fdba74",eye:"#fff"},
+];
+/* ====================== helpers ====================== */
+const $=(s,r=document)=>r.querySelector(s);
+const el=(tag,attrs={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==="class")e.className=v;else if(k==="style")e.style.cssText=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(k,v===true?"":v)}for(const k of kids.flat()){if(k==null||k===false)continue;e.append(k.nodeType?k:document.createTextNode(String(k)))}return e};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rid=(n=10)=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>"abcdefghijkmnpqrstuvwxyz23456789"[b%32]).join("");
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function toast(msg,ms=2200){const t=$("#toast");t.textContent=msg;t.classList.remove("hidden");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.add("hidden"),ms)}
+function brokerFor(code){if(BROKER_OVERRIDE)return BROKER_OVERRIDE;return BROKERS[CODE_CHARS.indexOf(code[0])%2]||BROKERS[0]}
+function getSet(id){return BANK.find(s=>s.id===id)}
+function keyOf(set){const raw=atob(set.k);let s="";for(let i=0;i<raw.length;i++)s+=String.fromCharCode(raw.charCodeAt(i)^((i*7+13)%31+1));return s.split("").map(Number)}
+function blankHTML(text,n){ // escape + highlight (n) blank
+  let h=esc(text);
+  h=h.replace(/\((\d+)\)\s*_{3,}/g,(m,k)=>+k===n?`<mark class="blank">(${k}) ________</mark>`:`(${k}) ____`);
+  h=h.replace(/(^|\s)_{4,}/g,'$1<mark class="blank">________</mark>');
+  return h;
+}
+/* ====================== avatar ====================== */
+const AV={
+ skin:["#ffe0c2","#f6c79f","#e0a679","#b9774e","#8a5232"],
+ hairC:["#2b1d14","#6b3e1f","#c8862b","#f2d16b","#e8e8f0","#ff6fa5","#5aa9ff","#7a4dff","#2fbf71","#e63e62"],
+ outfit:["#e63e62","#2f7de1","#e0a100","#22a861","#7a4dff","#ff7a2f","#1fb5c9","#3a3a4e","#f2f2f2","#ff6fa5"],
+ hair:["สั้น","ฟู","ยาว","จุก","หน้าม้า","โล้น"],
+ hat:["ไม่มี","หมวกพ่อมด","หมวกเหล็ก","มงกุฎ","หูแมว","ผ้าคาด","หมวกแก๊ป","เขาปีศาจ"],
+ weapon:["ไม่มี","ดาบ","คทา","ธนู","โล่","หนังสือเวท","ค้อน"],
+ eyes:["ปกติ","ยิ้ม","มุ่งมั่น","แว่นเท่"],
+};
+function randAvatar(){const r=a=>Math.floor(Math.random()*a.length);return{s:r(AV.skin),hc:r(AV.hairC),o:r(AV.outfit),h:r(AV.hair),t:r(AV.hat),w:r(AV.weapon),e:r(AV.eyes)}}
+function shade(hex,f){let n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;const m=v=>clamp(Math.round(f<0?v*(1+f):v+(255-v)*f),0,255);return"#"+((1<<24)|(m(r)<<16)|(m(g)<<8)|m(b)).toString(16).slice(1)}
+function avatarSVG(a){
+ a=a||{};const sk=AV.skin[a.s|0]||AV.skin[0],hc=AV.hairC[a.hc|0]||AV.hairC[0],oc=AV.outfit[a.o|0]||AV.outfit[0],ocd=shade(oc,-.3),hcd=shade(hc,-.25);
+ let back="",hair="",hat="",wpn="",eyes="";
+ switch(a.h|0){
+  case 0:hair=`<path d="M22 40 Q24 14 50 13 Q76 14 78 40 Q70 28 50 27 Q30 28 22 40Z" fill="${hc}"/>`;break;
+  case 1:hair=`<path d="M20 42 L24 22 L30 30 L34 12 L42 24 L50 8 L58 24 L66 12 L70 30 L76 22 L80 42 Q70 28 50 27 Q30 28 20 42Z" fill="${hc}"/>`;break;
+  case 2:back=`<path d="M20 38 Q18 80 28 92 L72 92 Q82 80 80 38Z" fill="${hcd}"/>`;hair=`<path d="M21 44 Q22 13 50 12 Q78 13 79 44 Q66 26 50 30 Q34 26 21 44Z" fill="${hc}"/>`;break;
+  case 3:back=`<circle cx="50" cy="10" r="10" fill="${hcd}"/>`;hair=`<path d="M22 40 Q24 15 50 14 Q76 15 78 40 Q66 25 50 26 Q34 25 22 40Z" fill="${hc}"/>`;break;
+  case 4:hair=`<path d="M21 44 Q20 13 50 12 Q80 13 79 44 L74 34 L66 38 L60 32 L52 38 L44 32 L36 38 L28 33Z" fill="${hc}"/>`;break;
+  default:hair="";
+ }
+ switch(a.t|0){
+  case 1:hat=`<path d="M18 30 L82 30 L72 24 L54 -14 L40 18 L28 24Z" fill="#5b3fd1"/><path d="M14 30 Q50 38 86 30 Q50 22 14 30Z" fill="#3d2a9a"/><circle cx="54" cy="-14" r="4" fill="#ffd166"/><path d="M44 12 l3 6 6 1 -5 4 2 6 -6-3 -6 3 2-6 -5-4 6-1z" fill="#ffd166"/>`;break;
+  case 2:hat=`<path d="M20 38 Q20 10 50 10 Q80 10 80 38 L74 38 Q72 20 50 20 Q28 20 26 38Z" fill="#b8c0d8"/><rect x="47" y="2" width="6" height="16" rx="3" fill="#e63e62"/><path d="M20 36 h60 v5 h-60z" fill="#8a93b0"/>`;break;
+  case 3:hat=`<path d="M28 22 L32 4 L41 15 L50 0 L59 15 L68 4 L72 22Z" fill="#ffd166" stroke="#b8860b" stroke-width="1.5"/><circle cx="50" cy="13" r="3" fill="#e63e62"/>`;break;
+  case 4:hat=`<path d="M24 26 L26 4 L42 18Z" fill="${hc}"/><path d="M76 26 L74 4 L58 18Z" fill="${hc}"/><path d="M28 20 L29 10 L37 17Z" fill="#ffb3c7"/><path d="M72 20 L71 10 L63 17Z" fill="#ffb3c7"/>`;break;
+  case 5:hat=`<path d="M21 30 Q50 22 79 30 L79 37 Q50 29 21 37Z" fill="#e63e62"/><path d="M79 32 l12 -4 -4 8 6 6 -14 -4z" fill="#c9184a"/>`;break;
+  case 6:hat=`<path d="M22 32 Q22 10 50 10 Q78 10 78 32Z" fill="${oc}"/><path d="M50 30 Q78 28 96 34 Q80 38 50 34Z" fill="${ocd}"/><circle cx="50" cy="11" r="3" fill="${ocd}"/>`;break;
+  case 7:hat=`<path d="M28 22 Q20 10 24 -2 Q30 10 36 16Z" fill="#3a1020"/><path d="M72 22 Q80 10 76 -2 Q70 10 64 16Z" fill="#3a1020"/>`;break;
+ }
+ switch(a.w|0){
+  case 1:wpn=`<g transform="rotate(-25 84 84)"><rect x="82" y="40" width="6" height="44" rx="2" fill="#dfe6f5" stroke="#8a93b0"/><rect x="74" y="82" width="22" height="5" rx="2" fill="#b8860b"/><rect x="82" y="86" width="6" height="12" rx="2" fill="#6b3e1f"/></g>`;break;
+  case 2:wpn=`<rect x="84" y="46" width="5" height="62" rx="2" fill="#8b5a2b"/><circle cx="86.5" cy="44" r="8" fill="#5aa9ff" stroke="#fff" stroke-width="2"/><circle cx="86.5" cy="44" r="14" fill="#5aa9ff33"/>`;break;
+  case 3:wpn=`<path d="M86 46 Q104 78 86 110" fill="none" stroke="#8b5a2b" stroke-width="4"/><path d="M86 46 L86 110" stroke="#ddd" stroke-width="1"/>`;break;
+  case 4:wpn=`<path d="M72 70 h26 v14 Q98 100 85 106 Q72 100 72 84Z" fill="#2f7de1" stroke="#ffd166" stroke-width="3"/><path d="M85 74 v26 M76 84 h18" stroke="#ffd166" stroke-width="3"/>`;break;
+  case 5:wpn=`<g transform="rotate(-12 86 82)"><rect x="72" y="70" width="28" height="22" rx="3" fill="#7a4dff"/><rect x="74" y="72" width="24" height="18" rx="2" fill="#f5ecd7"/><path d="M86 72 v18" stroke="#7a4dff" stroke-width="2"/><text x="79" y="85" font-size="7" fill="#7a4dff">A</text><text x="89" y="85" font-size="7" fill="#7a4dff">B</text></g>`;break;
+  case 6:wpn=`<rect x="84" y="56" width="5" height="50" rx="2" fill="#6b3e1f"/><rect x="74" y="46" width="26" height="16" rx="4" fill="#8a93b0" stroke="#4a5070" stroke-width="2"/>`;break;
+ }
+ const ey=46;
+ switch(a.e|0){
+  case 1:eyes=`<path d="M36 ${ey} q5 -6 10 0" stroke="#1a1a2e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M54 ${ey} q5 -6 10 0" stroke="#1a1a2e" stroke-width="3" fill="none" stroke-linecap="round"/>`;break;
+  case 2:eyes=`<path d="M34 ${ey-6} l12 3" stroke="#1a1a2e" stroke-width="3" stroke-linecap="round"/><path d="M66 ${ey-6} l-12 3" stroke="#1a1a2e" stroke-width="3" stroke-linecap="round"/><circle cx="41" cy="${ey}" r="4" fill="#1a1a2e"/><circle cx="59" cy="${ey}" r="4" fill="#1a1a2e"/>`;break;
+  case 3:eyes=`<rect x="31" y="${ey-6}" width="16" height="10" rx="4" fill="#111"/><rect x="53" y="${ey-6}" width="16" height="10" rx="4" fill="#111"/><path d="M47 ${ey-2} h6" stroke="#111" stroke-width="3"/><path d="M34 ${ey-4} l5 0" stroke="#fff8" stroke-width="2"/>`;break;
+  default:eyes=`<ellipse cx="41" cy="${ey}" rx="4.5" ry="5.5" fill="#1a1a2e"/><ellipse cx="59" cy="${ey}" rx="4.5" ry="5.5" fill="#1a1a2e"/><circle cx="42.5" cy="${ey-2}" r="1.6" fill="#fff"/><circle cx="60.5" cy="${ey-2}" r="1.6" fill="#fff"/>`;
+ }
+ return `<svg viewBox="0 -16 110 132" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="50" cy="112" rx="26" ry="5" fill="#0005"/>
+ ${back}
+ <rect x="35" y="94" width="11" height="16" rx="4" fill="#2a2a3e"/><rect x="54" y="94" width="11" height="16" rx="4" fill="#2a2a3e"/>
+ <path d="M30 76 Q30 66 40 66 L60 66 Q70 66 70 76 L72 98 L28 98Z" fill="${oc}"/>
+ <path d="M30 86 h40" stroke="${ocd}" stroke-width="5"/><rect x="46" y="83" width="8" height="7" rx="1" fill="#ffd166"/>
+ <circle cx="26" cy="84" r="6" fill="${sk}"/><circle cx="76" cy="84" r="6" fill="${sk}"/>
+ <path d="M30 70 Q22 76 26 84" stroke="${oc}" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M70 70 Q78 76 76 84" stroke="${oc}" stroke-width="8" fill="none" stroke-linecap="round"/>
+ <circle cx="50" cy="42" r="28" fill="${sk}"/>
+ <circle cx="33" cy="54" r="4.5" fill="#ff7a9a55"/><circle cx="67" cy="54" r="4.5" fill="#ff7a9a55"/>
+ ${eyes}
+ <path d="M45 57 q5 4 10 0" stroke="#7a2e2e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+ ${hair}${hat}${wpn}
+</svg>`;
+}
+/* ====================== boss art ====================== */
+function bossSVG(b,rage){
+ const c1=b.c1,c2=b.c2,eye=rage?"#ff2a4a":b.eye;
+ if(b.kind==="golem")return `<svg viewBox="0 0 200 200"><ellipse cx="100" cy="192" rx="70" ry="8" fill="#0006"/>
+ <rect x="40" y="70" width="120" height="100" rx="18" fill="${c1}"/><rect x="52" y="82" width="44" height="36" rx="6" fill="${c2}"/><rect x="104" y="82" width="44" height="36" rx="6" fill="${c2}"/><rect x="60" y="126" width="80" height="34" rx="6" fill="${c2}"/>
+ <text x="74" y="108" font-family="Mitr" font-size="22" fill="${c1}">A</text><text x="118" y="108" font-family="Mitr" font-size="22" fill="${c1}">Z</text><text x="80" y="151" font-family="Mitr" font-size="18" fill="${c1}">-ing</text>
+ <rect x="10" y="80" width="30" height="70" rx="12" fill="${c1}"/><rect x="160" y="80" width="30" height="70" rx="12" fill="${c1}"/><rect x="6" y="142" width="38" height="26" rx="10" fill="${c2}"/><rect x="156" y="142" width="38" height="26" rx="10" fill="${c2}"/>
+ <rect x="62" y="20" width="76" height="56" rx="14" fill="${c1}"/><rect x="74" y="40" width="18" height="10" rx="3" fill="${eye}"/><rect x="108" y="40" width="18" height="10" rx="3" fill="${eye}"/><rect x="84" y="60" width="32" height="6" rx="3" fill="#2a2a3e"/>
+ <rect x="56" y="168" width="34" height="22" rx="6" fill="${c1}"/><rect x="110" y="168" width="34" height="22" rx="6" fill="${c1}"/></svg>`;
+ if(b.kind==="slime")return `<svg viewBox="0 0 200 200"><ellipse cx="100" cy="190" rx="82" ry="9" fill="#0006"/>
+ <path d="M18 186 Q10 120 50 80 Q100 30 150 80 Q190 120 182 186Z" fill="${c1}"/><path d="M40 120 Q60 80 100 70" stroke="${c2}" stroke-width="10" fill="none" stroke-linecap="round" opacity=".7"/>
+ <path d="M60 52 L66 22 L82 40 L100 14 L118 40 L134 22 L140 52Z" fill="#ffd166" stroke="#b8860b" stroke-width="3"/><circle cx="100" cy="34" r="6" fill="#e63e62"/>
+ <ellipse cx="74" cy="124" rx="12" ry="16" fill="${eye}"/><ellipse cx="126" cy="124" rx="12" ry="16" fill="${eye}"/><circle cx="78" cy="118" r="4" fill="#fff"/><circle cx="130" cy="118" r="4" fill="#fff"/>
+ <path d="M80 156 h40" stroke="${eye}" stroke-width="6" stroke-linecap="round"/><path d="M84 150 l-4 12 M100 150 v12 M116 150 l4 12" stroke="${eye}" stroke-width="3"/>
+ <circle cx="40" cy="170" r="6" fill="${c2}" opacity=".6"/><circle cx="160" cy="160" r="8" fill="${c2}" opacity=".6"/></svg>`;
+ if(b.kind==="wyrm")return `<svg viewBox="0 0 200 200"><ellipse cx="100" cy="192" rx="70" ry="8" fill="#0006"/>
+ <path d="M30 100 Q-10 40 40 20 Q40 60 70 80Z" fill="${c2}" opacity=".85"/><path d="M170 100 Q210 40 160 20 Q160 60 130 80Z" fill="${c2}" opacity=".85"/>
+ <path d="M60 190 Q40 130 70 100 Q100 76 130 100 Q160 130 140 190Z" fill="${c1}"/><path d="M80 186 Q72 140 100 118 Q128 140 120 186Z" fill="${c2}" opacity=".6"/>
+ <path d="M58 40 L50 6 L76 30Z M142 40 L150 6 L124 30Z" fill="#e8e0ff"/>
+ <path d="M50 60 Q50 24 100 22 Q150 24 150 60 Q150 96 120 104 L80 104 Q50 96 50 60Z" fill="${c1}"/>
+ <path d="M70 56 l20 6 -20 6z" fill="${eye}"/><path d="M130 56 l-20 6 20 6z" fill="${eye}"/>
+ <path d="M78 88 Q100 100 122 88" stroke="#1a0f2e" stroke-width="5" fill="none"/><path d="M84 90 l4 8 4-6 4 8 4-8 4 8 4-6 4 6" stroke="#fff" stroke-width="2" fill="none"/>
+ <circle cx="90" cy="40" r="3" fill="${c2}"/><circle cx="110" cy="40" r="3" fill="${c2}"/></svg>`;
+ return `<svg viewBox="0 0 200 200"><ellipse cx="100" cy="192" rx="60" ry="8" fill="#0006"/>
+ <path d="M100 6 Q140 50 132 80 Q160 70 150 40 Q190 90 160 140 Q140 180 100 182 Q60 180 40 140 Q10 90 50 40 Q40 70 68 80 Q60 50 100 6Z" fill="${c1}"/>
+ <path d="M100 50 Q124 84 116 110 Q140 100 134 80 Q154 120 130 150 Q116 168 100 168 Q84 168 70 150 Q46 120 66 80 Q60 100 84 110 Q76 84 100 50Z" fill="${c2}"/>
+ <ellipse cx="84" cy="124" rx="8" ry="11" fill="${eye}"/><ellipse cx="116" cy="124" rx="8" ry="11" fill="${eye}"/><circle cx="84" cy="126" r="4" fill="#3a1400"/><circle cx="116" cy="126" r="4" fill="#3a1400"/>
+ <path d="M90 150 q10 8 20 0" stroke="#3a1400" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
+}
+/* ====================== sound ====================== */
+const SFX={on:true,ctx:null,
+ tone(f,d=.12,type="square",v=.08,slide=0,when=0){if(!this.on)return;try{this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();const c=this.ctx,t=c.currentTime+when,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.02)}catch(e){}},
+ join(){this.tone(660,.08);this.tone(990,.1,"square",.07,0,.08)},
+ tick(){this.tone(1200,.03,"sine",.04)},
+ hit(){this.tone(220,.18,"sawtooth",.09,-150);this.tone(90,.25,"triangle",.12,-40)},
+ counter(){this.tone(140,.5,"sawtooth",.12,-100);this.tone(70,.6,"square",.08,-30,.05)},
+ win(){[523,659,784,1046].forEach((f,i)=>this.tone(f,.22,"square",.08,0,i*.14))},
+ start(){[392,523,659].forEach((f,i)=>this.tone(f,.12,"square",.07,0,i*.09))},
+};
+/* ====================== network ====================== */
+function mqttConnect(url,clientId){
+ return new Promise((resolve,reject)=>{
+  let done=false;const c=mqtt.connect(url,{clientId,clean:true,keepalive:30,reconnectPeriod:2500,connectTimeout:8000,protocolVersion:4});
+  const to=setTimeout(()=>{if(!done){done=true;try{c.end(true)}catch(e){}reject(new Error("timeout"))}},10000);
+  c.once("connect",()=>{if(done)return;done=true;clearTimeout(to);resolve(c)});
+  c.on("error",e=>{if(!done){done=true;clearTimeout(to);try{c.end(true)}catch(_){}reject(e)}});
+ });
+}
+function netBadge(c,elm){if(!c)return;const set=ok=>{elm.textContent=ok?"● ออนไลน์":"● กำลังเชื่อมต่อ…";elm.style.color=ok?"var(--green)":"var(--red)"};c.on("connect",()=>set(true));c.on("offline",()=>set(false));c.on("close",()=>set(false));set(c.connected)}
+
+/* ====================================================================
+   HOST (teacher / projector)
+   ==================================================================== */
+const H={client:null,G:null,pubT:0,pubPending:false,timerI:null,bots:{},anim:false};
+function newGame(code){
+ return{code,setId:"mock",timeMul:1,phase:"setup",qi:-1,order:[],players:{},banned:{},boss:null,bossesDefeated:0,qStart:0,qDur:0,stats:[],lastReveal:null,created:Date.now()};
+}
+function saveHost(){try{localStorage.setItem("onetraid_host",JSON.stringify(H.G))}catch(e){}}
+function genCode(brokerIdx){for(;;){let c="";const r=crypto.getRandomValues(new Uint8Array(5));for(const b of r)c+=CODE_CHARS[b%CODE_CHARS.length];if(CODE_CHARS.indexOf(c[0])%2===brokerIdx)return c}}
+async function hostStart(){
+ show("host");
+ const saved=(()=>{try{return JSON.parse(localStorage.getItem("onetraid_host")||"null")}catch(e){return null}})();
+ const box=$("#host");box.innerHTML="";
+ const wrap=el("div",{class:"center",style:"flex:1;padding:24px"},el("div",{class:"logo disp"},"Exam Raid"),el("div",{class:"muted",style:"margin:.4rem 0 1rem"},"หน้าจอครู · เปิดบนคอมที่ต่อโปรเจกเตอร์"));
+ const status=el("div",{class:"muted"},"กำลังเชื่อมต่อเซิร์ฟเวอร์…");
+ box.append(wrap);
+ if(saved&&saved.phase!=="end"&&saved.phase!=="setup"&&Date.now()-saved.created<6*3600e3){
+  const n=Object.keys(saved.players||{}).length;
+  wrap.append(el("div",{class:"card",style:"max-width:520px;margin-bottom:14px"},el("div",{},`พบเกมที่ยังเล่นไม่จบ (ห้อง ${saved.code}, ผู้เล่น ${n} คน, ข้อ ${saved.qi+1})`),
+   el("div",{class:"row",style:"justify-content:center;margin-top:10px"},
+    el("button",{class:"primary",onclick:()=>{wrap.remove();hostConnect(saved.code,saved)}},"เล่นต่อห้องเดิม"),
+    el("button",{onclick:()=>{localStorage.removeItem("onetraid_host");hostStart()}},"เริ่มห้องใหม่"))));
+  return;
+ }
+ wrap.append(status);
+ hostConnect(null,null,status);
+}
+async function hostConnect(code,saved,status){
+ const box=$("#host");
+ let lastErr;
+ const order=code?[CODE_CHARS.indexOf(code[0])%2]:[0,1];
+ for(const bi of order){
+  const c0=code||genCode(bi);const url=BROKER_OVERRIDE||BROKERS[bi];
+  try{
+   if(status)status.textContent="กำลังเชื่อมต่อ "+(BROKER_OVERRIDE?"เซิร์ฟเวอร์ทดสอบ":"เซิร์ฟเวอร์ "+(bi+1))+"…";
+   const c=await mqttConnect(url,"h_"+rid(8));
+   H.client=c;H.G=saved||newGame(c0);
+   c.subscribe(TOPIC+H.G.code+"/p",{qos:0});
+   c.on("message",(t,m)=>{let d;try{d=JSON.parse(m.toString())}catch(e){return}hostOnMsg(d)});
+   c.on("connect",()=>{c.subscribe(TOPIC+H.G.code+"/p");publish(true)});
+   box.innerHTML="";renderHost();publish(true);
+   if(H.G.phase==="question")hostRunTimer();
+   return;
+  }catch(e){lastErr=e;console.warn("broker failed",url,e)}
+ }
+ if(status){status.innerHTML="";status.append(el("div",{style:"color:var(--red)"},"เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองตรวจอินเทอร์เน็ต แล้วกดลองใหม่"),el("button",{style:"margin-top:10px",onclick:()=>hostStart()},"ลองใหม่"))}
+}
+function studentURL(){
+ const base=(location.protocol.startsWith("http")?location.origin+location.pathname:(PUBLIC_URL||""));
+ const q=new URLSearchParams();q.set("room",H.G.code);if(BROKER_OVERRIDE)q.set("broker",BROKER_OVERRIDE);
+ return base?base+"?"+q.toString():"";
+}
+/* ---------- public state ---------- */
+function publicState(){
+ const G=H.G,res={};
+ for(const[pid,p]of Object.entries(G.players)){
+  const last=G.lastReveal&&G.lastReveal.per[pid];
+  res[pid]={n:p.name,h:p.hearts,g:p.ghost?1:0,s:p.score,r:p.rank||0,st:p.streak,ans:(G.phase==="question"&&p.answers[G.qi])?p.answers[G.qi].a:0,
+   ...(last&&G.phase!=="question"?{c:last.c?1:0,d:last.d,lh:last.lh,rv:last.rv?1:0,a:last.a,gn:last.gain?1:0}:{})};
+ }
+ const S={v:1,code:G.code,phase:G.phase,set:G.setId,setName:(getSet(G.setId)||{}).name,qi:G.qi,total:G.order.length,
+  item:G.qi>=0?G.order[G.qi]:-1,rem:G.phase==="question"?Math.max(0,G.qStart+G.qDur-Date.now()):0,dur:G.qDur,res,
+  boss:G.boss?{i:G.boss.idx,hp:G.boss.hp,max:G.boss.max}:null,bd:G.bossesDefeated,np:Object.keys(G.players).length};
+ if(G.lastReveal&&(G.phase==="reveal"||G.phase==="board"))S.rv={ans:G.lastReveal.ans,counter:G.lastReveal.counter?1:0,acc:G.lastReveal.acc,killed:G.lastReveal.killed?1:0};
+ return S;
+}
+function publish(force){
+ if(!H.client)return;
+ const now=Date.now();
+ if(!force&&now-H.pubT<600){if(!H.pubPending){H.pubPending=true;setTimeout(()=>{H.pubPending=false;publish(true)},600-(now-H.pubT))}return}
+ H.pubT=now;
+ try{H.client.publish(TOPIC+H.G.code+"/s",JSON.stringify(publicState()),{qos:0,retain:true})}catch(e){}
+ saveHost();
+}
+function hostOnMsg(d){
+ const G=H.G;if(!d||typeof d!=="object"||typeof d.pid!=="string"||d.pid.length>40)return;
+ if(G.banned[d.pid])return;
+ if(d.t==="join"){
+  const name=String(d.name||"").trim().slice(0,14)||"ผู้กล้า";
+  const av=sanitizeAv(d.av);
+  let p=G.players[d.pid];
+  if(!p){p=G.players[d.pid]={name,av,hearts:RULES.hearts,ghost:false,streak:0,ghostStreak:0,score:0,rank:0,prevRank:0,falls:0,answers:{},joined:Date.now()};SFX.join();addPlayerCard(d.pid)}
+  else{p.name=name;p.av=av;updatePlayerCard(d.pid,true)}
+  updateCounts();publish();return;
+ }
+ if(d.t==="hello"){publish();return}
+ if(d.t==="ans"){
+  const p=G.players[d.pid];if(!p||G.phase!=="question"||d.qi!==G.qi||p.answers[G.qi])return;
+  const a=d.a|0;if(a<1||a>4)return;
+  const t=Date.now()-G.qStart;if(t>G.qDur+1500)return;
+  p.answers[G.qi]={a,t};
+  const card=H.cards&&H.cards[d.pid];if(card)card.classList.add("ans");
+  SFX.tick();updateCounts();publish();
+  if(Object.values(G.players).every(pp=>pp.answers[G.qi]))setTimeout(()=>{if(G.phase==="question")hostReveal()},700);
+ }
+}
+function sanitizeAv(a){a=a&&typeof a==="object"?a:{};const o={};for(const[k,arr]of[["s",AV.skin],["hc",AV.hairC],["o",AV.outfit],["h",AV.hair],["t",AV.hat],["w",AV.weapon],["e",AV.eyes]])o[k]=clamp(a[k]|0,0,arr.length-1);return o}
+/* ---------- game flow ---------- */
+function timeFor(item,prev){
+ const hasPassage=item.passage&&item.passage.length>60, newPassage=!prev||prev.passage!==item.passage;
+ let s=20;
+ if(!item.stem)s=hasPassage&&newPassage?40:25;          // conversation / cloze
+ else if(hasPassage)s=newPassage?(item.passage.length>500?75:55):40;
+ else if(item.stem.length>80)s=25;
+ return Math.round(s*H.G.timeMul);
+}
+function spawnBoss(){
+ const G=H.G,n=Math.max(1,Object.keys(G.players).length),remain=G.order.length-(G.qi+1);
+ const q=Math.max(1,Math.min(RULES.perBossQ,remain));
+ const max=Math.round(n*q*RULES.hpPerPlayerQ/50)*50;
+ const idx=G.boss?G.boss.idx+1:0;
+ G.boss={idx,hp:max,max};
+}
+function hostBegin(){
+ const G=H.G,set=getSet(G.setId);
+ G.order=set.items.map((_,i)=>i);
+ G.qi=-1;G.stats=G.order.map(()=>({counts:[0,0,0,0,0],correct:0,n:0,tsum:0}));
+ for(const p of Object.values(G.players)){p.hearts=RULES.hearts;p.ghost=false;p.streak=0;p.ghostStreak=0;p.score=0;p.rank=0;p.prevRank=0;p.falls=0;p.answers={}}
+ G.boss=null;G.bossesDefeated=0;spawnBoss();
+ SFX.start();hostNext();
+}
+function hostNext(){
+ const G=H.G;
+ if(G.phase==="reveal"){G.phase="board";publish(true);renderHost();return}
+ if(G.qi+1>=G.order.length){G.phase="end";publish(true);renderHost();SFX.win();return}
+ if(G.boss&&G.boss.hp<=0)spawnBoss();
+ G.qi++;const set=getSet(G.setId),item=set.items[G.order[G.qi]],prev=G.qi>0?set.items[G.order[G.qi-1]]:null;
+ G.phase="question";G.qDur=timeFor(item,prev)*1000;G.qStart=Date.now();G.lastReveal=null;
+ renderHost();publish(true);hostRunTimer();
+}
+function hostRunTimer(){
+ clearInterval(H.timerI);
+ H.timerI=setInterval(()=>{
+  const G=H.G;if(G.phase!=="question"){clearInterval(H.timerI);return}
+  const rem=G.qStart+G.qDur-Date.now();
+  const t=$("#h-timer");if(t){const s=Math.max(0,Math.ceil(rem/1000));t.querySelector("span").textContent=s;t.style.setProperty("--p",clamp(rem/G.qDur*100,0,100)+"%");if(s<=5&&s>0&&rem%1000>750)SFX.tick()}
+  if(rem<=0){clearInterval(H.timerI);hostReveal()}
+ },250);
+ botsAct();
+}
+function addTime(sec){const G=H.G;if(G.phase!=="question")return;G.qDur+=sec*1000;publish(true)}
+function hostReveal(){
+ const G=H.G;if(G.phase!=="question")return;clearInterval(H.timerI);
+ const set=getSet(G.setId),key=keyOf(set),itemIdx=G.order[G.qi],item=set.items[itemIdx],ans=key[itemIdx];
+ const st=G.stats[G.qi];const per={};let correctN=0,total=0,dmgSum=0;
+ const players=Object.entries(G.players);
+ for(const[pid,p]of players){
+  const A=p.answers[G.qi];total++;
+  const c=!!A&&A.a===ans;
+  st.counts[A?A.a:0]++;st.n++;if(A)st.tsum+=A.t;
+  if(c)correctN++;
+  per[pid]={c,a:A?A.a:0,d:0,lh:0,rv:false,gain:0};
+ }
+ st.correct=correctN;
+ const acc=total?correctN/total:0;
+ const counter=total>0&&acc<RULES.counterBelow;
+ const oldRanks={};for(const[pid,p]of players)oldRanks[pid]=p.rank||999;
+ for(const[pid,p]of players){
+  const r=per[pid],A=p.answers[G.qi];
+  if(r.c){
+   p.streak++;
+   const speed=Math.max(0,1-A.t/G.qDur);
+   let d=(RULES.base+RULES.speed*speed)*(1+0.1*Math.min(p.streak-1,5));
+   if(p.ghost){d*=RULES.ghostMul;p.ghostStreak++;if(p.ghostStreak>=RULES.reviveStreak){p.ghost=false;p.hearts=RULES.reviveHearts;p.ghostStreak=0;r.rv=true}}
+   r.d=Math.round(d);p.score+=r.d;dmgSum+=r.d;
+   if(!p.ghost&&!r.rv&&p.streak%RULES.regenStreak===0&&p.hearts<RULES.hearts){p.hearts++;r.gain=1}
+   if(counter&&!p.ghost&&!r.rv){if(r.gain)r.gain=0;else{p.hearts--;r.lh=1}}
+  }else{
+   p.streak=0;
+   if(p.ghost)p.ghostStreak=0;
+   else{p.hearts--;r.lh=1}
+  }
+  if(!p.ghost&&p.hearts<=0){p.hearts=0;p.ghost=true;p.ghostStreak=0;p.falls++;r.ko=true}
+ }
+ let killed=false;
+ if(G.boss){G.boss.hp=Math.max(0,G.boss.hp-dmgSum);if(G.boss.hp<=0){killed=true;G.bossesDefeated++;
+  for(const p of Object.values(G.players)){if(p.ghost){p.ghost=false;p.hearts=RULES.reviveHearts;p.ghostStreak=0}else p.hearts=Math.min(RULES.hearts,p.hearts+1)}}}
+ // ranks
+ const sorted=players.map(([pid,p])=>[pid,p]).sort((a,b)=>b[1].score-a[1].score||a[1].name.localeCompare(b[1].name));
+ sorted.forEach(([pid,p],i)=>{p.prevRank=p.rank||i+1;p.rank=i+1});
+ let climber=null,best=0;for(const[pid,p]of sorted){const up=(oldRanks[pid]===999?sorted.length:oldRanks[pid])-p.rank;if(up>best){best=up;climber={pid,up}}}
+ G.lastReveal={ans,per,counter,acc,dmgSum,killed,climber};
+ G.phase="reveal";publish(true);renderHost(true);
+}
+function hostEndNow(){const G=H.G;if(G.phase==="question")hostReveal();G.phase="end";publish(true);renderHost();SFX.win()}
+/* ---------- bots (for rehearsal) ---------- */
+const BOT_NAMES=["บอทแดง","บอทฟ้า","บอทเขียว","บอทม่วง","บอทส้ม","บอทชมพู","บอททอง","บอทเทา","บอทขาว","บอทดำ","บอทเหลือง","บอทน้ำตาล"];
+function addBots(n){const G=H.G;for(let i=0;i<n;i++){const pid="bot_"+rid(6);H.bots[pid]=0.45+Math.random()*0.5;hostOnMsg({t:"join",pid,name:BOT_NAMES[Object.keys(H.bots).length%BOT_NAMES.length]+" "+(Object.keys(H.bots).length),av:randAvatar()})}}
+function botsAct(){
+ const G=H.G;if(G.phase!=="question")return;const set=getSet(G.setId),ans=keyOf(set)[G.order[G.qi]],qi=G.qi;
+ for(const[pid,skill]of Object.entries(H.bots)){if(!G.players[pid])continue;
+  const t=G.qDur*(0.15+Math.random()*0.7);
+  setTimeout(()=>{if(G.phase!=="question"||G.qi!==qi)return;const a=Math.random()<skill?ans:((ans+Math.floor(Math.random()*3))%4)+1;hostOnMsg({t:"ans",pid,qi,a})},t);
+ }
+}
+/* ---------- host rendering ---------- */
+function updateCounts(){
+ const G=H.G,ps=Object.values(G.players),e=$("#h-count");if(!e)return;
+ const alive=ps.filter(p=>!p.ghost).length,gh=ps.length-alive;
+ let s=`👥 ${ps.length} คน · ❤️ ${alive} · 👻 ${gh}`;
+ if(G.phase==="question"){const a=ps.filter(p=>p.answers[G.qi]).length;s+=` · ตอบแล้ว ${a}/${ps.length}`}
+ e.textContent=s;
+ const lc=$("#lobby-n");if(lc)lc.textContent=ps.length;
+}
+function topbar(){
+ const G=H.G,set=getSet(G.setId);
+ const net=el("span",{class:"muted",style:"font-size:.9rem"});netBadge(H.client,net);
+ const bar=el("div",{class:"h-top"},
+  el("div",{class:"disp",style:"font-size:1.3rem"},"Exam Raid"),
+  el("div",{class:"code"},G.code),
+  el("div",{class:"muted"},set?set.name:""),
+  G.phase!=="lobby"&&G.phase!=="setup"?el("div",{class:"pill"},`ข้อ ${G.qi+1}/${G.order.length}`):null,
+  el("div",{id:"h-count",class:"pill"}),
+  el("div",{class:"grow"}),net,
+  el("button",{title:"เสียง",onclick:e=>{SFX.on=!SFX.on;e.target.textContent=SFX.on?"🔊":"🔇"}},SFX.on?"🔊":"🔇"),
+  G.phase!=="lobby"?el("button",{onclick:exportQuestionsCSV},"CSV รายข้อ"):null,
+  G.phase!=="lobby"?el("button",{onclick:exportStudentsCSV},"CSV รายคน"):null,
+  (G.phase==="question"||G.phase==="reveal"||G.phase==="board")?el("button",{class:"danger",onclick:()=>{if(confirm("จบเกมตอนนี้และไปหน้าสรุป?"))hostEndNow()}},"จบเกม"):null,
+ );
+ return bar;
+}
+function renderHost(animate){
+ const G=H.G,box=$("#host");box.innerHTML="";H.cards={};
+ if(G.phase==="setup")G.phase="lobby";
+ box.append(topbar());
+ if(G.phase==="lobby")renderLobby(box);
+ else if(G.phase==="end")renderEnd(box);
+ else renderPlay(box,animate);
+ updateCounts();
+}
+function renderLobby(box){
+ const G=H.G,url=studentURL();
+ const left=el("div",{class:"card center",style:"gap:10px"});
+ left.append(el("div",{class:"muted"},"สแกนเพื่อเข้าร่วม หรือพิมพ์รหัสห้อง"));
+ if(url&&window.qrcode){const qr=qrcode(0,"M");qr.addData(url);qr.make();const d=el("div",{class:"qr"});d.innerHTML=qr.createSvgTag({cellSize:6,margin:2,scalable:true});left.append(d)}
+ left.append(el("div",{class:"bigcode"},G.code));
+ left.append(el("div",{style:"word-break:break-all;font-size:.95rem"},url||"(ยังไม่มีลิงก์ ต้องเปิดหน้านี้จากเว็บไซต์)"));
+ const setup=el("div",{class:"setup",style:"width:100%;text-align:left;margin-top:8px"});
+ const sel=el("select",{onchange:e=>{G.setId=e.target.value;publish()}},BANK.map(s=>el("option",{value:s.id,selected:s.id===G.setId},`${s.name} (${s.items.length} ข้อ)`)));
+ const tm=el("select",{onchange:e=>{G.timeMul=+e.target.value;saveHost()}},[["0.75","เร็ว (×0.75)"],["1","ปกติ"],["1.5","ช้า (×1.5)"],["2","ช้ามาก (×2)"]].map(([v,t])=>el("option",{value:v,selected:+v===G.timeMul},t)));
+ setup.append(el("label",{},"ชุดข้อสอบ"),sel,el("label",{},"เวลาต่อข้อ (ระบบปรับตามความยาวเนื้อเรื่อง)"),tm);
+ left.append(setup);
+ left.append(el("button",{class:"primary",style:"width:100%;font-size:1.3rem;margin-top:8px",onclick:()=>{if(!Object.keys(G.players).length&&!confirm("ยังไม่มีผู้เล่น เริ่มเลยไหม?"))return;hostBegin()}},"⚔️ เริ่มรุมบอส"));
+ left.append(el("div",{class:"row",style:"justify-content:center"},el("button",{onclick:()=>addBots(5)},"+ บอททดสอบ 5 ตัว"),el("span",{class:"muted",style:"font-size:.85rem"},"(ไว้ลองเล่นคนเดียว)")));
+ const right=el("div",{class:"arena"});
+ right.append(el("div",{class:"bossbox"},el("div",{class:"disp",style:"font-size:1.6rem"},"ผู้กล้าที่พร้อมแล้ว: ",el("span",{id:"lobby-n",style:"color:var(--gold)"},"0")),el("div",{class:"muted",style:"margin-left:auto"},"คลิกที่ตัวละครเพื่อนำออกจากห้อง")));
+ const party=el("div",{class:"party",id:"party",style:"--cw:110px"});right.append(party);
+ box.append(el("div",{class:"lobby"},left,right));
+ for(const pid of Object.keys(G.players))addPlayerCard(pid);
+}
+function heartsStr(p){return p.ghost?"👻":"❤️".repeat(p.hearts)+"🖤".repeat(Math.max(0,RULES.hearts-p.hearts))}
+function addPlayerCard(pid){
+ const party=$("#party");if(!party)return;const G=H.G,p=G.players[pid];
+ const c=el("div",{class:"pc"+(p.ghost?" ghost":""),"data-pid":pid});
+ c.append(el("div",{class:"chk"},"✓"));const av=el("div",{class:"av"});av.innerHTML=avatarSVG(p.av);c.append(av);
+ c.append(el("div",{class:"nm"},p.name),el("div",{class:"ht"},heartsStr(p)));
+ if(G.phase==="lobby")c.addEventListener("click",()=>{if(confirm(`นำ "${p.name}" ออกจากห้อง?`)){G.banned[pid]=1;delete G.players[pid];c.remove();updateCounts();publish()}});
+ if(G.phase==="question"&&p.answers[G.qi])c.classList.add("ans");
+ H.cards[pid]=c;party.append(c);sizeParty();
+}
+function updatePlayerCard(pid,full){
+ const c=H.cards&&H.cards[pid],p=H.G.players[pid];if(!c||!p)return;
+ c.classList.toggle("ghost",!!p.ghost);c.querySelector(".ht").textContent=heartsStr(p);
+ if(full){c.querySelector(".nm").textContent=p.name;c.querySelector(".av").innerHTML=avatarSVG(p.av)}
+}
+function sizeParty(){const party=$("#party");if(!party)return;const n=party.children.length;const w=party.clientWidth||600,h=party.clientHeight||400;
+ let cw=130;while(cw>54){const cols=Math.floor(w/(cw+4)),rows=Math.ceil(n/Math.max(1,cols));if(rows*cw*1.45<=h)break;cw-=6}party.style.setProperty("--cw",cw+"px")}
+window.addEventListener("resize",()=>sizeParty());
+function renderPlay(box,animate){
+ const G=H.G,set=getSet(G.setId),itemIdx=G.order[G.qi],item=set.items[itemIdx];
+ const main=el("div",{class:"h-main"});
+ // question panel
+ const qp=el("div",{class:"qpanel"});
+ qp.append(el("div",{class:"row"},el("div",{class:"ptitle"},`${item.part.replace(/\s*\(.*\)/,"")} · ${item.title.replace(/\s*\(.*\)/,"")}`),el("div",{class:"grow",style:"flex:1"}),
+  G.phase==="question"?el("div",{class:"timer",id:"h-timer"},el("span",{},Math.ceil(G.qDur/1000))):null));
+ if(item.passage||item.img){const ps=el("div",{class:"passage"});ps.innerHTML=blankHTML(item.passage,item.stem?-1:item.n);if(item.img){const im=el("img",{src:IMGS[item.img],alt:"chart"});ps.append(im)}qp.append(ps)}
+ const stemTxt=item.stem?`${item.n}. ${item.stem}`:`${item.n}. เติมช่องว่าง (${item.n})`;
+ const st=el("div",{class:"stem"});st.innerHTML=blankHTML(stemTxt,item.n);qp.append(st);
+ const R=G.lastReveal,rev=G.phase!=="question"&&R;
+ const counts=rev?G.stats[G.qi].counts:null,tot=rev?Math.max(1,G.stats[G.qi].n):1;
+ const opts=el("div",{class:"hopts"});
+ item.options.forEach((o,i)=>{const b=el("div",{class:`opt o${i+1}`+(rev?(R.ans===i+1?" correct":" dim"):"")},el("span",{class:"num"},i+1),el("span",{},o));
+  if(rev){b.append(el("span",{class:"cnt"},counts[i+1]));const bar=el("div",{class:"bar",style:"width:0"});b.append(bar);setTimeout(()=>bar.style.width=(counts[i+1]/tot*100)+"%",50)}
+  opts.append(b)});
+ qp.append(opts);
+ if(rev&&item.explain){const ex=el("div",{class:"explain"},el("b",{},`เฉลย ${R.ans}. ${item.options[R.ans-1]}  `),el("span",{},item.explain));qp.append(ex)}
+ // controls
+ const ctr=el("div",{class:"row"});
+ if(G.phase==="question"){ctr.append(el("button",{onclick:()=>addTime(10)},"+10 วินาที"),el("button",{class:"primary",onclick:hostReveal},"เฉลยเลย ▶"),el("span",{class:"muted"},"กด ",el("span",{class:"kbd"},"Space")," เพื่อเฉลย"))}
+ else if(G.phase==="reveal"){ctr.append(el("button",{class:"primary",onclick:hostNext},"ดูอันดับ ▶"),el("span",{class:"muted"},`ห้องตอบถูก ${Math.round(R.acc*100)}%`))}
+ qp.append(ctr);
+ // arena
+ const ar=el("div",{class:"arena",id:"arena"});
+ const b=BOSSES[(G.boss?G.boss.idx:0)%BOSSES.length];const rage=G.boss&&G.boss.hp<G.boss.max*0.5;
+ const bossEl=el("div",{class:"boss"+(rage?" rage":""),id:"boss"});bossEl.innerHTML=bossSVG(b,rage);
+ const hpPrev=animate&&R?Math.min(G.boss.max,G.boss.hp+R.dmgSum):G.boss.hp;
+ const fill=el("div",{class:"fill",style:`width:${hpPrev/G.boss.max*100}%`}),gf=el("div",{class:"ghostfill",style:`width:${hpPrev/G.boss.max*100}%`});
+ const hpTxt=el("span",{},`${hpPrev.toLocaleString()} / ${G.boss.max.toLocaleString()}`);
+ ar.append(el("div",{class:"bossbox"},bossEl,el("div",{class:"bossinfo"},el("div",{class:"bossname"},`${b.name} `,el("span",{class:"muted",style:"font-size:.7em"},b.en)),el("div",{class:"hpbar"},gf,fill,hpTxt),
+  el("div",{class:"bossmeta"},el("span",{},`บอสตัวที่ ${G.boss.idx+1}`),el("span",{},`ล้มบอสแล้ว ${G.bossesDefeated} ตัว`),rage?el("span",{style:"color:var(--red)"},"🔥 คลั่ง!"):null))));
+ const party=el("div",{class:"party",id:"party"});ar.append(party,el("div",{class:"flash",id:"flash"}),el("div",{class:"banner",id:"banner"}));
+ main.append(qp,ar);box.append(main);
+ for(const pid of Object.keys(G.players))addPlayerCard(pid);
+ if(G.phase==="board")renderBoard(box);
+ if(animate&&R)animateReveal(R,fill,gf,hpTxt,bossEl);
+ else if(rev&&R){for(const[pid,r]of Object.entries(R.per)){const c=H.cards[pid];if(c)c.classList.add(r.c?"good":"bad")}}
+}
+function center(elm,ref){const a=elm.getBoundingClientRect(),b=ref.getBoundingClientRect();return{x:a.left-b.left+a.width/2,y:a.top-b.top+a.height/2}}
+function floatText(arena,x,y,txt,color,size=1.4,dur=1300){const f=el("div",{class:"fx",style:`left:${x}px;top:${y}px;color:${color};font-size:${size}rem;transform:translate(-50%,-50%)`},txt);arena.append(f);
+ f.animate([{transform:"translate(-50%,-50%) scale(.6)",opacity:0},{transform:"translate(-50%,-90%) scale(1.15)",opacity:1,offset:.25},{transform:"translate(-50%,-180%) scale(1)",opacity:0}],{duration:dur,easing:"ease-out"}).onfinish=()=>f.remove()}
+function showBanner(txt,color){const b=$("#banner");if(!b)return;b.textContent=txt;b.style.color=color||"var(--gold)";b.style.borderColor=color||"var(--gold)";b.classList.remove("show");void b.offsetWidth;b.classList.add("show")}
+async function animateReveal(R,fill,gf,hpTxt,bossEl){
+ const G=H.G,arena=$("#arena");if(!arena)return;H.anim=true;const tok=H.animTok=(H.animTok||0)+1;
+ const alive=()=>H.animTok===tok&&arena.isConnected;
+ try{await animateReveal2(R,fill,gf,hpTxt,bossEl,G,arena,alive)}catch(e){console.warn(e)}
+ if(H.animTok===tok)H.anim=false;
+}
+async function animateReveal2(R,fill,gf,hpTxt,bossEl,G,arena,alive){
+ const pids=Object.keys(R.per);
+ // 1. mark answers
+ for(const pid of pids){const c=H.cards[pid];if(!c)continue;c.classList.remove("ans");c.classList.add(R.per[pid].c?"good":"bad")}
+ await sleep(500);if(!alive())return;
+ // 2. attacks
+ const bc=center(bossEl,arena);const attackers=pids.filter(p=>R.per[p].c);
+ attackers.forEach((pid,i)=>{const c=H.cards[pid];if(!c)return;setTimeout(()=>{
+  c.classList.add("atk");const s=center(c,arena);
+  const pr=el("div",{class:"proj",style:`left:${s.x-6}px;top:${s.y-6}px`});arena.append(pr);
+  pr.animate([{transform:"translate(0,0) scale(.6)"},{transform:`translate(${bc.x-s.x}px,${bc.y-s.y}px) scale(1.6)`}],{duration:520,easing:"cubic-bezier(.5,0,.8,.6)"}).onfinish=()=>{pr.remove();
+   floatText(arena,bc.x+(Math.random()*90-45),bc.y-30+(Math.random()*50-25),"-"+R.per[pid].d,R.per[pid].d>=170?"#ffd166":"#fff",R.per[pid].d>=170?1.8:1.3);
+   bossEl.classList.remove("hit");void bossEl.offsetWidth;bossEl.classList.add("hit");if(i%3===0)SFX.hit()};
+  floatText(arena,s.x,s.y-30,"+"+R.per[pid].d,"#3ddc97",1);
+ },i*Math.min(140,1600/Math.max(1,attackers.length)))});
+ const atkTime=attackers.length?Math.min(attackers.length*140,1600)+600:300;
+ setTimeout(()=>{fill.style.width=(G.boss.hp/G.boss.max*100)+"%";setTimeout(()=>gf.style.width=fill.style.width,50);hpTxt.textContent=`${G.boss.hp.toLocaleString()} / ${G.boss.max.toLocaleString()}`},atkTime-300);
+ await sleep(atkTime+200);if(!alive())return;
+ if(!attackers.length)showBanner("ไม่มีใครโจมตีโดน!","#a9a9d6");
+ // 3. counter-attack / wrong answers
+ if(R.counter){showBanner("บอสสวนกลับทั้งทีม!","#ff5d73");SFX.counter();bossEl.classList.add("lunge");const fl=$("#flash");if(fl){fl.classList.remove("on");void fl.offsetWidth;fl.classList.add("on")}await sleep(500);if(!alive())return}
+ for(const pid of pids){const r=R.per[pid],c=H.cards[pid];if(!c)continue;
+  if(r.lh){c.classList.add("hurt");const s=center(c,arena);floatText(arena,s.x,s.y-20,"-1❤","#ff5d73",1.1,1100)}
+  if(r.rv){const s=center(c,arena);floatText(arena,s.x,s.y-20,"ฟื้นคืนชีพ!","#8fd3ff",1,1500)}
+  if(r.gain){const s=center(c,arena);floatText(arena,s.x,s.y-20,"+1❤","#3ddc97",1.1,1300)}
+  updatePlayerCard(pid);
+ }
+ if(R.killed){await sleep(900);if(!alive())return;bossEl.classList.add("dead");showBanner("ล้มบอสสำเร็จ! ทุกคนฟื้นพลัง","#3ddc97");SFX.win()}
+ else if(!R.counter&&attackers.length&&R.acc>=.8){showBanner("คอมโบทั้งห้อง!","#ffd166")}
+ // 4. mini top-5 for this question
+ await sleep(900);if(!alive())return;
+ const top=pids.filter(p=>R.per[p].d>0).sort((a,b)=>R.per[b].d-R.per[a].d).slice(0,5);
+ const meta=arena.querySelector(".bossmeta");if(top.length&&meta&&G.players[top[0]]){meta.append(el("span",{style:"color:var(--gold)"},`⚡ ดาเมจสูงสุดข้อนี้: ${G.players[top[0]].name} (${R.per[top[0]].d})`))}
+}
+function rankRow(no,p,score,extra){const av=el("div",{class:"av"});av.innerHTML=avatarSVG(p.av);return el("div",{class:"rankrow"+(p.ghost?" ghost":"")},el("span",{class:"no"},no),av,el("span",{},p.name),extra||null,el("span",{class:"sc"},score))}
+function renderBoard(box){
+ const G=H.G,R=G.lastReveal||{per:{}},ps=Object.entries(G.players).sort((a,b)=>a[1].rank-b[1].rank);
+ const left=el("div",{class:"card"},el("h2",{style:"margin-bottom:10px"},"🏆 อันดับดาเมจรวม Top 5"),ps.slice(0,5).map(([pid,p])=>{const up=(p.prevRank||p.rank)-p.rank;return rankRow(p.rank,p,p.score.toLocaleString(),up>0?el("span",{class:"up"},"▲"+up):null)}));
+ const right=el("div",{class:"card"});
+ const topQ=Object.entries(R.per).filter(([,r])=>r.d>0).sort((a,b)=>b[1].d-a[1].d).slice(0,5);
+ right.append(el("h3",{},"⚡ ดาเมจสูงสุดข้อนี้"),topQ.length?topQ.map(([pid,r],i)=>rankRow(i+1,G.players[pid],r.d)):el("div",{class:"muted"},"ไม่มีใครตอบถูกข้อนี้"));
+ if(R.climber&&G.players[R.climber.pid]){right.append(el("h3",{style:"margin-top:14px"},"🚀 พุ่งแรงที่สุด"),rankRow("↑",G.players[R.climber.pid],`+${R.climber.up} อันดับ`))}
+ const ghosts=ps.filter(([,p])=>p.ghost).length;
+ right.append(el("div",{class:"muted",style:"margin-top:12px"},`ห้องตอบถูก ${Math.round((R.acc||0)*100)}% · ผีที่รอคืนชีพ ${ghosts} คน (ตอบถูก ${RULES.reviveStreak} ข้อติดเพื่อฟื้น)`));
+ const last=G.qi+1>=G.order.length;
+ const ov=el("div",{class:"overlay",id:"board"},el("div",{},el("div",{class:"board"},left,right),el("div",{class:"row",style:"justify-content:center;margin-top:18px"},el("button",{class:"primary",style:"font-size:1.3rem",onclick:hostNext},last?"ดูสรุปผล ▶":"ข้อถัดไป ▶"),el("span",{class:"muted"},el("span",{class:"kbd"},"Space")))));
+ box.append(ov);
+}
+function renderEnd(box){
+ const G=H.G,set=getSet(G.setId),ps=Object.entries(G.players).sort((a,b)=>b[1].score-a[1].score);
+ const wrap=el("div",{style:"flex:1;overflow:auto;padding:18px"});
+ const won=G.bossesDefeated>0;
+ wrap.append(el("div",{class:"center",style:"margin-bottom:14px"},el("div",{class:"logo disp"},won?`ชัยชนะ! ล้มบอสได้ ${G.bossesDefeated} ตัว`:"บอสรอดไปได้… รอบหน้าเอาใหม่!"),
+  el("div",{class:"muted"},`${set.name} · ผู้เล่น ${ps.length} คน · ตอบไป ${Math.max(0,G.qi+1)} ข้อ`)));
+ const left=el("div",{class:"card"},el("h2",{style:"margin-bottom:10px"},"🏆 MVP"),ps.slice(0,5).map(([pid,p],i)=>{const c=Object.values(p.answers).filter((a,_)=>a).length;return rankRow(i+1,p,p.score.toLocaleString())}));
+ const rows=G.stats.slice(0,G.qi+1).map((s,i)=>{const it=set.items[G.order[i]];return{i,n:it.n,pct:s.n?s.correct/s.n:0,it}}).sort((a,b)=>a.pct-b.pct).slice(0,6);
+ const right=el("div",{class:"card"},el("h3",{},"📉 ข้อที่ห้องตอบผิดมากที่สุด"),el("table",{class:"stats"},el("tr",{},el("th",{},"ข้อ"),el("th",{},"หัวข้อ"),el("th",{},"ตอบถูก")),rows.map(r=>el("tr",{},el("td",{},r.n),el("td",{},r.it.title.replace(/\s*\(.*\)/,"")),el("td",{},Math.round(r.pct*100)+"%")))),
+  el("div",{class:"row",style:"margin-top:14px"},el("button",{class:"primary",onclick:exportQuestionsCSV},"⬇ CSV รายข้อ"),el("button",{class:"primary",onclick:exportStudentsCSV},"⬇ CSV รายคน")),
+  el("div",{class:"row",style:"margin-top:10px"},el("button",{onclick:()=>{G.phase="lobby";G.qi=-1;G.lastReveal=null;G.boss=null;publish(true);renderHost()}},"เล่นอีกรอบ (ห้องเดิม)"),el("button",{onclick:()=>{localStorage.removeItem("onetraid_host");location.reload()}},"ปิดห้อง")));
+ wrap.append(el("div",{class:"board",style:"margin:0 auto"},left,right));
+ box.append(wrap);
+}
+/* ---------- CSV ---------- */
+function csvCell(v){v=v==null?"":String(v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function download(name,rows){const txt="﻿"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n");const a=el("a",{href:URL.createObjectURL(new Blob([txt],{type:"text/csv;charset=utf-8"})),download:name});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+function stamp(){const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")+"-"+String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0")}
+function exportQuestionsCSV(){
+ const G=H.G,set=getSet(G.setId),key=keyOf(set);
+ const rows=[["ลำดับ","ข้อ","ตอน","หัวข้อ","คำถาม","คำตอบที่ถูก","ผู้เล่น","ตอบถูก","%ถูก","ตอบ 1","ตอบ 2","ตอบ 3","ตอบ 4","ไม่ตอบ","เวลาเฉลี่ย (วินาที)"]];
+ G.stats.slice(0,G.qi+1).forEach((s,i)=>{const idx=G.order[i],it=set.items[idx],answered=s.n-s.counts[0];
+  rows.push([i+1,it.n,it.part.replace(/\s*\(.*\)/,""),it.title.replace(/\s*\(.*\)/,""),it.stem||`(${it.n}) เติมช่องว่าง`,`${key[idx]}. ${it.options[key[idx]-1]}`,s.n,s.correct,s.n?Math.round(s.correct/s.n*100):0,s.counts[1],s.counts[2],s.counts[3],s.counts[4],s.counts[0],answered?(s.tsum/answered/1000).toFixed(1):""])});
+ download(`ExamRaid_รายข้อ_${set.id}_${stamp()}.csv`,rows);
+}
+function exportStudentsCSV(){
+ const G=H.G,set=getSet(G.setId),key=keyOf(set),n=G.qi+1;
+ const head=["อันดับ","ชื่อ","ตอบถูก","จำนวนข้อ","%ถูก","ดาเมจรวม","ล้ม (ครั้ง)"];for(let i=0;i<n;i++)head.push("ข้อ "+set.items[G.order[i]].n);
+ const rows=[head];
+ Object.values(G.players).sort((a,b)=>b.score-a.score).forEach((p,ri)=>{let c=0;const cells=[];for(let i=0;i<n;i++){const A=p.answers[i],ok=A&&A.a===key[G.order[i]];if(ok)c++;cells.push(A?(ok?"✓":"✗")+A.a:"-")}
+  rows.push([ri+1,p.name,c,n,n?Math.round(c/n*100):0,p.score,p.falls,...cells])});
+ download(`ExamRaid_รายคน_${set.id}_${stamp()}.csv`,rows);
+}
+document.addEventListener("keydown",e=>{
+ if(!H.G||document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+ if(e.code==="Space"){e.preventDefault();const G=H.G;if(G.phase==="question")hostReveal();else if((G.phase==="reveal"&&!H.anim)||G.phase==="board")hostNext()}
+});
+
+/* ====================================================================
+   PLAYER (phone)
+   ==================================================================== */
+const P={client:null,code:"",pid:"",name:"",av:null,S:null,picked:{},timerI:null,joined:false,lastPhaseKey:""};
+function pLoad(){P.pid=localStorage.getItem("onetraid_pid")||("p_"+rid(12));localStorage.setItem("onetraid_pid",P.pid);
+ try{P.av=JSON.parse(localStorage.getItem("onetraid_av")||"null")}catch(e){}P.av=P.av?sanitizeAv(P.av):randAvatar();P.name=localStorage.getItem("onetraid_name")||""}
+function pSave(){localStorage.setItem("onetraid_av",JSON.stringify(P.av));localStorage.setItem("onetraid_name",P.name)}
+function playerStart(code){
+ show("player");pLoad();P.code=code;pRenderJoin();
+}
+function pRenderJoin(){
+ const box=$("#player");box.innerHTML="";
+ const prev=el("div",{class:"av builder-prev"});const redraw=()=>prev.innerHTML=avatarSVG(P.av);redraw();
+ const name=el("input",{placeholder:"ชื่อเล่นที่จะแสดงบนจอ",maxlength:14,value:P.name,style:"width:100%;text-align:center;font-size:1.3rem"});
+ box.append(el("div",{class:"center",style:"margin-bottom:8px"},el("div",{class:"logo disp",style:"font-size:2rem"},"Exam Raid"),el("div",{class:"pill"},"ห้อง "+P.code)));
+ const card=el("div",{class:"card"});
+ card.append(prev,el("div",{class:"row",style:"justify-content:center;margin:8px 0 14px"},el("button",{onclick:()=>{P.av=randAvatar();redraw();rebuild()}},"🎲 สุ่มตัวละคร")));
+ card.append(name);
+ const groups=el("div",{style:"margin-top:12px"});card.append(groups);
+ const rebuild=()=>{groups.innerHTML="";
+  const colorRow=(label,key,arr)=>{groups.append(el("div",{class:"muted"},label));const r=el("div",{class:"swatches"});arr.forEach((c,i)=>r.append(el("button",{class:"sw"+(P.av[key]===i?" sel":""),style:`background:${c}`,"aria-label":label+" "+(i+1),onclick:()=>{P.av[key]=i;redraw();rebuild()}})));groups.append(r)};
+  const txtRow=(label,key,arr)=>{groups.append(el("div",{class:"muted"},label));const r=el("div",{class:"swatches"});arr.forEach((t,i)=>r.append(el("button",{class:"sw txt"+(P.av[key]===i?" sel":""),onclick:()=>{P.av[key]=i;redraw();rebuild()}},t)));groups.append(r)};
+  txtRow("หมวก / เครื่องประดับ","t",AV.hat);txtRow("อาวุธ","w",AV.weapon);colorRow("สีชุด","o",AV.outfit);txtRow("ทรงผม","h",AV.hair);colorRow("สีผม","hc",AV.hairC);colorRow("สีผิว","s",AV.skin);txtRow("ดวงตา","e",AV.eyes);
+ };rebuild();
+ box.append(card);
+ const go=el("button",{class:"primary",style:"position:fixed;left:14px;right:14px;bottom:14px;max-width:532px;margin:0 auto;font-size:1.3rem;padding:.8em"},"⚔️ เข้าร่วมการต่อสู้");
+ go.onclick=async()=>{const n=name.value.trim();if(!n){toast("ใส่ชื่อก่อนนะ");name.focus();return}P.name=n.slice(0,14);pSave();go.disabled=true;go.textContent="กำลังเชื่อมต่อ…";await pConnect();go.disabled=false;go.textContent="⚔️ เข้าร่วมการต่อสู้"};
+ box.append(go);
+}
+async function pConnect(){
+ if(P.client){pSendJoin();return}
+ try{
+  const c=await mqttConnect(brokerFor(P.code),"s_"+rid(8));P.client=c;
+  c.subscribe(TOPIC+P.code+"/s");
+  c.on("message",(t,m)=>{let d;try{d=JSON.parse(m.toString())}catch(e){return}if(d&&d.v===1)pOnState(d)});
+  c.on("connect",()=>{c.subscribe(TOPIC+P.code+"/s");pSendJoin()});
+  pSendJoin();
+  setTimeout(()=>{if(!P.S){toast("ยังไม่พบห้องนี้ ตรวจรหัสห้องอีกครั้ง",4000)}},5000);
+ }catch(e){toast("เชื่อมต่อไม่ได้ ลองตรวจอินเทอร์เน็ตแล้วกดอีกครั้ง",4000)}
+}
+function pSend(o){if(P.client)try{P.client.publish(TOPIC+P.code+"/p",JSON.stringify({...o,pid:P.pid}))}catch(e){}}
+function pSendJoin(){pSend({t:"join",name:P.name,av:P.av})}
+function pOnState(S){
+ const prevS=P.S;P.S=S;
+ const me=S.res[P.pid];
+ if(!me){ // not registered yet (or host restarted) -> (re)join
+  if(Date.now()-(P.lastJoin||0)>2500){P.lastJoin=Date.now();pSendJoin()}
+  if(!P.joined)return;
+ }
+ P.joined=true;
+ const key=S.phase+":"+S.qi;
+ if(S.phase==="question"&&me&&me.ans)P.picked[S.qi]=me.ans;
+ if(key!==P.lastPhaseKey||S.phase==="lobby"||S.phase==="board"||S.phase==="end"){P.lastPhaseKey=key;pRender()}
+ else pHeader();
+}
+function pHeaderEl(){
+ const S=P.S,me=S.res[P.pid]||{h:RULES.hearts,g:0,s:0,r:0};
+ const av=el("div",{class:"av"});av.innerHTML=avatarSVG(P.av);
+ const net=el("span",{style:"font-size:.8rem"});netBadge(P.client,net);
+ return el("div",{class:"p-top"+(me.g?" ghost":""),id:"p-head"},av,el("div",{style:"flex:1;min-width:0"},el("div",{style:"font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"},P.name),
+  el("div",{class:"hearts"},me.g?"👻 ผี (ตอบถูก 2 ข้อติดเพื่อฟื้น)":"❤️".repeat(me.h)+"🖤".repeat(Math.max(0,RULES.hearts-me.h)))),
+  el("div",{style:"text-align:right"},el("div",{class:"disp",style:"color:var(--gold)"},(me.s||0).toLocaleString()),el("div",{class:"muted",style:"font-size:.85rem"},me.r?`อันดับ ${me.r}/${S.np}`:""),net));
+}
+function pHeader(){const h=$("#p-head");if(h)h.replaceWith(pHeaderEl())}
+function pRender(){
+ const S=P.S,box=$("#player");box.innerHTML="";clearInterval(P.timerI);
+ box.append(pHeaderEl());
+ const me=S.res[P.pid]||{};
+ if(S.phase==="lobby"||S.phase==="setup"){
+  box.append(el("div",{class:"card center",style:"gap:10px;padding:24px"},el("div",{class:"bigmsg"},"เข้าห้องแล้ว!"),el("div",{class:"muted"},"ดูชื่อของเธอบนจอหน้าห้อง แล้วรอครูเริ่มเกม"),el("div",{class:"pill"},`ผู้กล้าในห้อง ${S.np} คน`),el("div",{class:"muted",style:"font-size:.9rem"},`ชุด: ${S.setName||""}`),
+   el("button",{onclick:()=>{P.lastPhaseKey="";pRenderJoin()}},"✏️ แก้ตัวละคร")));
+  return;
+ }
+ if(S.phase==="end"){
+  box.append(el("div",{class:"card center",style:"gap:10px;padding:24px"},el("div",{class:"bigmsg"},S.bd?`ชนะ! ล้มบอสได้ ${S.bd} ตัว`:"จบเกม"),el("div",{},`ดาเมจรวมของเธอ `,el("b",{style:"color:var(--gold)"},(me.s||0).toLocaleString())),el("div",{class:"muted"},`อันดับ ${me.r||"-"} จาก ${S.np} คน`)));
+  return;
+ }
+ const set=getSet(S.set),item=set&&set.items[S.item];if(!item){box.append(el("div",{class:"muted"},"กำลังโหลดข้อสอบ…"));return}
+ box.append(el("div",{class:"muted",style:"font-size:.9rem"},`ข้อ ${S.qi+1}/${S.total} · ${item.title.replace(/\s*\(.*\)/,"")}`));
+ if(item.passage||item.img){const ps=el("details",{open:true},el("summary",{class:"muted"},"เนื้อเรื่อง / บทสนทนา"));const pd=el("div",{class:"passage"});pd.innerHTML=blankHTML(item.passage,item.stem?-1:item.n);if(item.img)pd.append(el("img",{src:IMGS[item.img],alt:"chart"}));ps.append(pd);box.append(ps)}
+ const st=el("div",{class:"qbox",style:"font-weight:700;margin-top:6px"});st.innerHTML=blankHTML(item.stem?`${item.n}. ${item.stem}`:`${item.n}. เติมช่องว่าง (${item.n})`,item.n);box.append(st);
+ if(S.phase==="question"){
+  const deadline=Date.now()+S.rem;const tb=el("div",{class:"p-timer"},el("div",{style:"width:100%"}));box.append(tb);
+  P.timerI=setInterval(()=>{const r=deadline-Date.now();tb.firstChild.style.width=clamp(r/S.dur*100,0,100)+"%";if(r<=0)clearInterval(P.timerI)},250);
+  const picked=P.picked[S.qi];
+  const opts=el("div",{class:"opts"});
+  item.options.forEach((o,i)=>{const b=el("button",{class:`opt o${i+1}`+(picked?(picked===i+1?" picked":" dim"):"")},el("span",{class:"num"},i+1),el("span",{},o));
+   b.onclick=()=>{if(P.picked[S.qi])return;P.picked[S.qi]=i+1;pSend({t:"ans",qi:S.qi,a:i+1});if(navigator.vibrate)navigator.vibrate(30);[...opts.children].forEach((x,j)=>x.className=`opt o${j+1}`+(j===i?" picked":" dim"));msg.textContent="ส่งคำตอบแล้ว รอดูผลบนจอ…"};
+   opts.append(b)});
+  const msg=el("div",{class:"center muted",style:"margin-top:12px;min-height:1.5em"},picked?"ส่งคำตอบแล้ว รอดูผลบนจอ…":"");
+  box.append(opts,msg);
+  // resend answer if host missed it
+  if(picked&&!me.ans)pSend({t:"ans",qi:S.qi,a:picked});
+  return;
+ }
+ // reveal / board
+ const rv=S.rv||{};const ok=me.c;
+ const res=el("div",{class:"card center",style:"gap:6px;margin-top:12px;padding:20px"});
+ if(me.a===undefined&&me.c===undefined){res.append(el("div",{class:"muted"},"รอข้อถัดไป…"))}
+ else{
+  res.append(el("div",{class:"bigmsg "+(ok?"result-good":"result-bad")},ok?"ถูกต้อง! ⚔️":(me.a?"ยังไม่ถูก":"หมดเวลา")));
+  if(ok)res.append(el("div",{},"ดาเมจที่ทำได้ ",el("b",{style:"color:var(--gold);font-size:1.4rem"},"+"+me.d)));
+  res.append(el("div",{class:"muted"},`คำตอบที่ถูก: ${rv.ans}. ${item.options[rv.ans-1]||""}`));
+  if(rv.counter)res.append(el("div",{style:"color:var(--red)"},"บอสสวนกลับ! ห้องตอบถูกไม่ถึง 40% ทุกคนเสียหัวใจ"));
+  if(me.rv)res.append(el("div",{style:"color:#8fd3ff;font-weight:700"},"✨ เธอฟื้นคืนชีพแล้ว!"));
+  else if(me.g)res.append(el("div",{style:"color:#8fd3ff"},"เธอกลายเป็นผี แต่ยังตอบต่อได้ ตอบถูก 2 ข้อติดกันเพื่อฟื้น"));
+  if(rv.killed)res.append(el("div",{style:"color:var(--green);font-weight:700"},"🎉 ห้องเราล้มบอสได้แล้ว!"));
+  if(me.gn)res.append(el("div",{style:"color:var(--green)"},"ตอบถูก 3 ข้อติด ได้หัวใจคืน 1 ดวง ❤️"));
+  if(me.st>=2&&ok)res.append(el("div",{class:"pill"},`🔥 คอมโบ ${me.st} ข้อติด`));
+ }
+ box.append(res);
+}
+
+/* ====================== boot ====================== */
+function show(id){for(const s of["landing","player","host"])$("#"+s).classList.toggle("hidden",s!==id)}
+(function boot(){
+ const room=(QS.get("room")||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+ if(QS.has("host")||location.hash==="#host"){hostStart();return}
+ if(room.length===5){playerStart(room);return}
+ show("landing");
+ const inp=$("#l-code");inp.value=room;
+ const go=()=>{const c=inp.value.toUpperCase().replace(/[^A-Z0-9]/g,"");if(c.length!==5){toast("รหัสห้องมี 5 ตัวอักษร");return}const u=new URL(location.href);u.searchParams.set("room",c);history.replaceState(null,"",u);playerStart(c)};
+ $("#l-go").onclick=go;inp.addEventListener("keydown",e=>{if(e.key==="Enter")go()});
+ $("#l-host").onclick=()=>{const u=new URL(location.href);u.searchParams.set("host","1");history.replaceState(null,"",u);hostStart()};
+})();
+</script>
+</body>
+</html>

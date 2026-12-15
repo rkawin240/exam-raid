@@ -1,0 +1,1406 @@
+[
+ {
+  "id": "mock",
+  "name": "ข้อสอบจำลอง Mock Test (ครบ 3 Part)",
+  "items": [
+   {
+    "n": 1,
+    "part": "Part One: Listening and Speaking (Items 1–9)",
+    "title": "Conversation 1: Items 1–3",
+    "passage": "Situation: Nida, a Thai exchange student, is having dinner with her host family in England.\nMrs. Brown: Would you like some more pasta, Nida?\nNida: (1) __________. I’m full. It was delicious.\nMr. Brown: In England, we say “Cheers!” before we drink together. What do Thai people say?\nNida: We say “Chon kaew.” It means the same thing.\nMr. Brown: (2) __________! We have learned a new Thai word today.\nNida: Thank you for having me tonight. (3) __________.\nMrs. Brown: You’re always welcome, dear.",
+    "stem": "",
+    "options": [
+     "Yes, please",
+     "No, thanks",
+     "Help yourself",
+     "Here you are"
+    ],
+    "answer": 2,
+    "explain": "ปฏิเสธอาหารอย่างสุภาพ ประโยคถัดไป “I’m full.” (ฉันอิ่มแล้ว) จึงต้องเป็นการปฏิเสธ “No, thanks” ส่วน Yes, please = รับ, Help yourself = เชิญตักเองตามสบาย (ใช้โดยเจ้าภาพ), Here you are = ยื่นของให้"
+   },
+   {
+    "n": 2,
+    "part": "Part One: Listening and Speaking (Items 1–9)",
+    "title": "Conversation 1: Items 1–3",
+    "passage": "Situation: Nida, a Thai exchange student, is having dinner with her host family in England.\nMrs. Brown: Would you like some more pasta, Nida?\nNida: (1) __________. I’m full. It was delicious.\nMr. Brown: In England, we say “Cheers!” before we drink together. What do Thai people say?\nNida: We say “Chon kaew.” It means the same thing.\nMr. Brown: (2) __________! We have learned a new Thai word today.\nNida: Thank you for having me tonight. (3) __________.\nMrs. Brown: You’re always welcome, dear.",
+    "stem": "",
+    "options": [
+     "How interesting",
+     "Don’t mention it",
+     "What a pity",
+     "Never mind"
+    ],
+    "answer": 1,
+    "explain": "แสดงความสนใจต่อข้อมูลวัฒนธรรมใหม่ “How interesting!” (น่าสนใจจัง) สอดคล้องกับ “We have learned a new Thai word today.” ส่วน Never mind = ไม่เป็นไร, What a pity = น่าเสียดาย, Don’t mention it = ไม่เป็นไร (ตอบคำขอบคุณ)"
+   },
+   {
+    "n": 3,
+    "part": "Part One: Listening and Speaking (Items 1–9)",
+    "title": "Conversation 1: Items 1–3",
+    "passage": "Situation: Nida, a Thai exchange student, is having dinner with her host family in England.\nMrs. Brown: Would you like some more pasta, Nida?\nNida: (1) __________. I’m full. It was delicious.\nMr. Brown: In England, we say “Cheers!” before we drink together. What do Thai people say?\nNida: We say “Chon kaew.” It means the same thing.\nMr. Brown: (2) __________! We have learned a new Thai word today.\nNida: Thank you for having me tonight. (3) __________.\nMrs. Brown: You’re always welcome, dear.",
+    "stem": "",
+    "options": [
+     "I’m afraid I can’t come",
+     "I’ve had a lovely evening",
+     "I’ll think about it",
+     "Sorry to keep you waiting"
+    ],
+    "answer": 2,
+    "explain": "ขอบคุณเจ้าภาพตอนลากลับตามมารยาทตะวันตก มักตามด้วยคำชม เช่น “I’ve had a lovely evening.” ผู้ตอบจึงพูดว่า “You’re always welcome.”"
+   },
+   {
+    "n": 4,
+    "part": "Part One: Listening and Speaking (Items 1–9)",
+    "title": "Conversation 2: Items 4–6",
+    "passage": "Situation: A customer is talking to a shop assistant in an electronics store.\nAssistant: Good afternoon. (4) __________?\nCustomer: Yes, please. I’m looking for wireless earphones that cost less than 1,500 baht.\nAssistant: How about these? They’re 1,290 baht. They’re lighter than those ones, and the battery lasts longer.\nCustomer: Sounds good. (5) __________?\nAssistant: Certainly. Go right ahead.\nCustomer: They fit well. I’ll take them.\nAssistant: Great. Would you like a bag?\nCustomer: (6) __________. I’m trying to use less plastic.",
+    "stem": "",
+    "options": [
+     "Where have you been",
+     "Would you mind waiting outside",
+     "Can I help you find something",
+     "What’s wrong with you"
+    ],
+    "answer": 3,
+    "explain": "พนักงานเสนอความช่วยเหลือ (offering help) ลูกค้าตอบรับว่า “Yes, please.” ตัวเลือกอื่นไม่เหมาะกับสถานการณ์ในร้านค้าและไม่สุภาพ"
+   },
+   {
+    "n": 5,
+    "part": "Part One: Listening and Speaking (Items 1–9)",
+    "title": "Conversation 2: Items 4–6",
+    "passage": "Situation: A customer is talking to a shop assistant in an electronics store.\nAssistant: Good afternoon. (4) __________?\nCustomer: Yes, please. I’m looking for wireless earphones that cost less than 1,500 baht.\nAssistant: How about these? They’re 1,290 baht. They’re lighter than those ones, and the battery lasts longer.\nCustomer: Sounds good. (5) __________?\nAssistant: Certainly. Go right ahead.\nCustomer: They fit well. I’ll take them.\nAssistant: Great. Would you like a bag?\nCustomer: (6) __________. I’m trying to use less plastic.",
+    "stem": "",
+    "options": [
+     "Are they broken",
+     "Have you bought them",
+     "Do you sell earphones",
+     "Can I try them"
+    ],
+    "answer": 4,
+    "explain": "ขออนุญาตทดลองสินค้า “Can I try them?” พนักงานตอบ “Certainly. Go right ahead.” (ได้เลย เชิญครับ) ซึ่งเป็นคำตอบรับคำขออนุญาต"
+   },
+   {
+    "n": 6,
+    "part": "Part One: Listening and Speaking (Items 1–9)",
+    "title": "Conversation 2: Items 4–6",
+    "passage": "Situation: A customer is talking to a shop assistant in an electronics store.\nAssistant: Good afternoon. (4) __________?\nCustomer: Yes, please. I’m looking for wireless earphones that cost less than 1,500 baht.\nAssistant: How about these? They’re 1,290 baht. They’re lighter than those ones, and the battery lasts longer.\nCustomer: Sounds good. (5) __________?\nAssistant: Certainly. Go right ahead.\nCustomer: They fit well. I’ll take them.\nAssistant: Great. Would you like a bag?\nCustomer: (6) __________. I’m trying to use less plastic.",
+    "stem": "",
+    "options": [
+     "Yes, a plastic one, please",
+     "I’ll take a bigger one",
+     "I don’t need one, thanks",
+     "Yes, two, please"
+    ],
+    "answer": 3,
+    "explain": "ปฏิเสธข้อเสนออย่างสุภาพ เหตุผลคือ “I’m trying to use less plastic.” จึงไม่รับถุง ตัวเลือกอื่นเป็นการรับถุงทั้งหมด"
+   },
+   {
+    "n": 7,
+    "part": "Part One: Listening and Speaking (Items 1–9)",
+    "title": "Conversation 3: Items 7–9",
+    "passage": "Situation: Two friends are talking about their school football team.\nTom: Did you hear? Our team won the final match 3–2!\nBen: Really? (7) __________! I thought we were going to lose.\nTom: Me too. We were behind 0–2 at half-time, but Sam scored two goals in the last ten minutes.\nBen: Wow! He must be (8) __________ now.\nTom: He is. The coach has canceled practice tomorrow so that the team can celebrate.\nBen: (9) __________! They really deserve it.",
+    "stem": "",
+    "options": [
+     "I don’t think so",
+     "That’s great news",
+     "It’s up to you",
+     "That’s a shame"
+    ],
+    "answer": 2,
+    "explain": "แสดงความดีใจต่อข่าวดี “That’s great news!” ส่วน That’s a shame = น่าเสียดาย (ใช้กับข่าวร้าย), I don’t think so = ไม่เห็นด้วย, It’s up to you = แล้วแต่คุณ"
+   },
+   {
+    "n": 8,
+    "part": "Part One: Listening and Speaking (Items 1–9)",
+    "title": "Conversation 3: Items 7–9",
+    "passage": "Situation: Two friends are talking about their school football team.\nTom: Did you hear? Our team won the final match 3–2!\nBen: Really? (7) __________! I thought we were going to lose.\nTom: Me too. We were behind 0–2 at half-time, but Sam scored two goals in the last ten minutes.\nBen: Wow! He must be (8) __________ now.\nTom: He is. The coach has canceled practice tomorrow so that the team can celebrate.\nBen: (9) __________! They really deserve it.",
+    "stem": "",
+    "options": [
+     "feeling blue",
+     "in hot water",
+     "over the moon",
+     "under the weather"
+    ],
+    "answer": 3,
+    "explain": "สำนวน over the moon = ดีใจมาก ส่วน under the weather = ไม่สบาย, in hot water = กำลังเดือดร้อน, feeling blue = เศร้า (แนวข้อสอบชอบออกสำนวน เช่น break a leg, keep my fingers crossed)"
+   },
+   {
+    "n": 9,
+    "part": "Part One: Listening and Speaking (Items 1–9)",
+    "title": "Conversation 3: Items 7–9",
+    "passage": "Situation: Two friends are talking about their school football team.\nTom: Did you hear? Our team won the final match 3–2!\nBen: Really? (7) __________! I thought we were going to lose.\nTom: Me too. We were behind 0–2 at half-time, but Sam scored two goals in the last ten minutes.\nBen: Wow! He must be (8) __________ now.\nTom: He is. The coach has canceled practice tomorrow so that the team can celebrate.\nBen: (9) __________! They really deserve it.",
+    "stem": "",
+    "options": [
+     "Mind your own business",
+     "Take it easy",
+     "What a waste",
+     "Good for them"
+    ],
+    "answer": 4,
+    "explain": "“Good for them!” = ยินดีด้วยกับพวกเขา สอดคล้องกับ “They really deserve it.” (สมควรได้รับ) ส่วน What a waste = เสียดายของ, Take it easy = ใจเย็น ๆ, Mind your own business = อย่ายุ่ง (ไม่สุภาพ)"
+   },
+   {
+    "n": 10,
+    "part": "Part Two: Reading (Items 10–23)",
+    "title": "Reading 1: Item 10",
+    "passage": "Directions: First, read how to make mango sticky rice. Then, rearrange the sentences A–E to show the correct steps.\nFirst, soak the sticky rice in water for at least four hours. Then, drain the rice and steam it for about 25 minutes. While the rice is steaming, heat some coconut milk with sugar and salt until the sugar dissolves. Next, pour the warm coconut milk over the cooked rice and leave it for 15 minutes. Finally, peel and slice a ripe mango and serve it next to the rice.\nA. Cut a ripe mango into slices and put them beside the rice.\nB. Leave the sticky rice in water for a few hours.\nC. Mix the hot rice with the sweet coconut milk and wait.\nD. Cook the rice with steam.\nE. Warm the coconut milk with sugar and salt.",
+    "stem": "Which is the correct order?",
+    "options": [
+     "B – D – E – C – A",
+     "E – B – D – C – A",
+     "B – E – D – A – C",
+     "D – B – E – C – A"
+    ],
+    "answer": 1,
+    "explain": "จับคำเชื่อมลำดับ First → Then → While → Next → Finally: แช่ข้าว (B) → นึ่งข้าว (D) → อุ่นกะทิ (E) → ราดกะทิแล้วพักไว้ (C) → หั่นมะม่วงเสิร์ฟ (A) คำว่า soak = leave in water, steam = cook with steam, heat = warm"
+   },
+   {
+    "n": 11,
+    "part": "Part Two: Reading (Items 10–23)",
+    "title": "Reading 2: Item 11",
+    "passage": "Directions: Read the description of a bar chart and choose the chart it describes.\nThe bar chart shows the favorite free-time activities of students at Ban Suan School. Playing online games is the most popular activity, chosen by 40 percent of the students. Watching videos comes second, with half as many students as online games. Playing sports and reading are equally popular, at 15 percent each, while the rest of the students prefer drawing.",
+    "stem": "Which of the following charts is described above?",
+    "options": [
+     "Chart 1",
+     "Chart 2",
+     "Chart 3",
+     "Chart 4"
+    ],
+    "answer": 3,
+    "explain": "ข้อมูลจากคำบรรยาย: games 40%, videos ครึ่งหนึ่งของ games = 20%, sports = reading = 15%, ที่เหลือ drawing = 100 − 90 = 10% ตรงกับแผนภูมิข้อ 3 (ข้อ 1 สลับ games กับ videos, ข้อ 2 sports ≠ reading, ข้อ 4 videos ไม่ใช่ครึ่งหนึ่งของ games)"
+   },
+   {
+    "n": 12,
+    "part": "Part Two: Reading (Items 10–23)",
+    "title": "Reading 3: Items 12–15",
+    "passage": "Directions: Read the story and answer the questions.\nMali was waiting for the bus after school when she saw a brown wallet on the bench next to her. Inside, there were 2,000 baht, a student card and a photo of an old woman. The name on the card was Krit Somsak, a boy from her school.\nMali’s friend Joy whispered, “Nobody saw you. Let’s buy some bubble tea with that money.” But Mali shook her head. “If I lost my wallet, I would want someone to return it,” she said.\nThe next morning, Mali took the wallet to the school office. At lunchtime, a tall boy came to her table. “Thank you so much,” said Krit. “The money was for my grandmother’s medicine. I was so worried that I couldn’t sleep last night.”\nThat afternoon, the principal announced Mali’s name in front of the whole school and gave her a certificate for honesty. Joy looked down at the floor and said quietly, “I’m sorry. You did the right thing.”",
+    "stem": "Where did Mali find the wallet?",
+    "options": [
+     "Under her desk",
+     "In the school canteen",
+     "In the school office",
+     "On a bench at the bus stop"
+    ],
+    "answer": 4,
+    "explain": "รายละเอียด (Where): “waiting for the bus … saw a brown wallet on the bench next to her” จึงเป็นม้านั่งที่ป้ายรถเมล์ ส่วน school office เป็นที่ที่ Mali นำกระเป๋าไปคืน"
+   },
+   {
+    "n": 13,
+    "part": "Part Two: Reading (Items 10–23)",
+    "title": "Reading 3: Items 12–15",
+    "passage": "Directions: Read the story and answer the questions.\nMali was waiting for the bus after school when she saw a brown wallet on the bench next to her. Inside, there were 2,000 baht, a student card and a photo of an old woman. The name on the card was Krit Somsak, a boy from her school.\nMali’s friend Joy whispered, “Nobody saw you. Let’s buy some bubble tea with that money.” But Mali shook her head. “If I lost my wallet, I would want someone to return it,” she said.\nThe next morning, Mali took the wallet to the school office. At lunchtime, a tall boy came to her table. “Thank you so much,” said Krit. “The money was for my grandmother’s medicine. I was so worried that I couldn’t sleep last night.”\nThat afternoon, the principal announced Mali’s name in front of the whole school and gave her a certificate for honesty. Joy looked down at the floor and said quietly, “I’m sorry. You did the right thing.”",
+    "stem": "Which of the following is TRUE according to the story?",
+    "options": [
+     "Krit lost his wallet on the way to the hospital.",
+     "The money in the wallet was for Krit’s grandmother.",
+     "Joy returned the wallet with Mali.",
+     "Mali spent some of the money on bubble tea."
+    ],
+    "answer": 2,
+    "explain": "“The money was for my grandmother’s medicine.” ข้ออื่นผิด: Joy ไม่ได้ไปคืนด้วย, ไม่มีข้อมูลว่าทำหายระหว่างไปโรงพยาบาล, Mali ปฏิเสธที่จะใช้เงิน"
+   },
+   {
+    "n": 14,
+    "part": "Part Two: Reading (Items 10–23)",
+    "title": "Reading 3: Items 12–15",
+    "passage": "Directions: Read the story and answer the questions.\nMali was waiting for the bus after school when she saw a brown wallet on the bench next to her. Inside, there were 2,000 baht, a student card and a photo of an old woman. The name on the card was Krit Somsak, a boy from her school.\nMali’s friend Joy whispered, “Nobody saw you. Let’s buy some bubble tea with that money.” But Mali shook her head. “If I lost my wallet, I would want someone to return it,” she said.\nThe next morning, Mali took the wallet to the school office. At lunchtime, a tall boy came to her table. “Thank you so much,” said Krit. “The money was for my grandmother’s medicine. I was so worried that I couldn’t sleep last night.”\nThat afternoon, the principal announced Mali’s name in front of the whole school and gave her a certificate for honesty. Joy looked down at the floor and said quietly, “I’m sorry. You did the right thing.”",
+    "stem": "Which event happened LAST in the story?",
+    "options": [
+     "Krit thanked Mali at lunchtime.",
+     "Mali found a student card in the wallet.",
+     "Joy suggested spending the money.",
+     "The principal gave Mali a certificate."
+    ],
+    "answer": 4,
+    "explain": "ลำดับเหตุการณ์: พบบัตรนักเรียน → Joy ชวนใช้เงิน → (เช้าวันต่อมา) คืนกระเป๋า → Krit ขอบคุณตอนกลางวัน → (บ่ายวันนั้น) ผู้อำนวยการมอบเกียรติบัตร จึงเกิดขึ้นสุดท้าย"
+   },
+   {
+    "n": 15,
+    "part": "Part Two: Reading (Items 10–23)",
+    "title": "Reading 3: Items 12–15",
+    "passage": "Directions: Read the story and answer the questions.\nMali was waiting for the bus after school when she saw a brown wallet on the bench next to her. Inside, there were 2,000 baht, a student card and a photo of an old woman. The name on the card was Krit Somsak, a boy from her school.\nMali’s friend Joy whispered, “Nobody saw you. Let’s buy some bubble tea with that money.” But Mali shook her head. “If I lost my wallet, I would want someone to return it,” she said.\nThe next morning, Mali took the wallet to the school office. At lunchtime, a tall boy came to her table. “Thank you so much,” said Krit. “The money was for my grandmother’s medicine. I was so worried that I couldn’t sleep last night.”\nThat afternoon, the principal announced Mali’s name in front of the whole school and gave her a certificate for honesty. Joy looked down at the floor and said quietly, “I’m sorry. You did the right thing.”",
+    "stem": "What can be inferred about Joy at the end of the story?",
+    "options": [
+     "She was jealous of Krit.",
+     "She was angry with the principal.",
+     "She felt ashamed of her idea.",
+     "She wanted to keep the money for herself."
+    ],
+    "answer": 3,
+    "explain": "การอนุมาน (inference): Joy “looked down at the floor” และพูดว่า “I’m sorry. You did the right thing.” แสดงว่ารู้สึกละอายใจต่อความคิดของตนเอง ไม่มีข้อมูลสนับสนุนตัวเลือกอื่น"
+   },
+   {
+    "n": 16,
+    "part": "Part Two: Reading (Items 10–23)",
+    "title": "Reading 4: Items 16–19",
+    "passage": "Directions: Read the news report and answer the questions.\n(1) More than 300 volunteers collected over two tons of plastic waste from the banks of the Nam Sai River last Saturday, local officials said.\n(2) The clean-up, organized by a group of university students called Green River, started at 7 a.m. and finished at noon. Volunteers of all ages, including primary school children and retired teachers, joined the event.\n(3) Plastic bottles made up about 40 percent of the waste. The rest included food containers, plastic bags and old fishing nets. “We were shocked by the number of plastic bags caught in the trees,” said Nattaya Inta, the group’s leader.\n(4) The waste will be sorted, and items that can be recycled will be sold. The money will be used to buy more trash bins for riverside communities. The group plans to hold a clean-up every three months and hopes that more young people will join.",
+    "stem": "What is this news mainly about?",
+    "options": [
+     "The effect of plastic bags on trees",
+     "A river clean-up by volunteers",
+     "The danger of fishing nets in rivers",
+     "A student group that sells recycled goods"
+    ],
+    "answer": 2,
+    "explain": "ใจความสำคัญ (main idea) อยู่ในย่อหน้าแรก: อาสาสมัครกว่า 300 คนเก็บขยะพลาสติกริมแม่น้ำ ตัวเลือกอื่นเป็นเพียงรายละเอียดย่อย"
+   },
+   {
+    "n": 17,
+    "part": "Part Two: Reading (Items 10–23)",
+    "title": "Reading 4: Items 16–19",
+    "passage": "Directions: Read the news report and answer the questions.\n(1) More than 300 volunteers collected over two tons of plastic waste from the banks of the Nam Sai River last Saturday, local officials said.\n(2) The clean-up, organized by a group of university students called Green River, started at 7 a.m. and finished at noon. Volunteers of all ages, including primary school children and retired teachers, joined the event.\n(3) Plastic bottles made up about 40 percent of the waste. The rest included food containers, plastic bags and old fishing nets. “We were shocked by the number of plastic bags caught in the trees,” said Nattaya Inta, the group’s leader.\n(4) The waste will be sorted, and items that can be recycled will be sold. The money will be used to buy more trash bins for riverside communities. The group plans to hold a clean-up every three months and hopes that more young people will join.",
+    "stem": "How long did the clean-up last?",
+    "options": [
+     "Five hours",
+     "Two hours",
+     "Seven hours",
+     "Three hours"
+    ],
+    "answer": 1,
+    "explain": "คำนวณจาก “started at 7 a.m. and finished at noon” = 7.00–12.00 น. = 5 ชั่วโมง (ข้อสอบจริงชอบถามตัวเลข เช่น ปี 67 ถามจำนวนผู้เสียชีวิต)"
+   },
+   {
+    "n": 18,
+    "part": "Part Two: Reading (Items 10–23)",
+    "title": "Reading 4: Items 16–19",
+    "passage": "Directions: Read the news report and answer the questions.\n(1) More than 300 volunteers collected over two tons of plastic waste from the banks of the Nam Sai River last Saturday, local officials said.\n(2) The clean-up, organized by a group of university students called Green River, started at 7 a.m. and finished at noon. Volunteers of all ages, including primary school children and retired teachers, joined the event.\n(3) Plastic bottles made up about 40 percent of the waste. The rest included food containers, plastic bags and old fishing nets. “We were shocked by the number of plastic bags caught in the trees,” said Nattaya Inta, the group’s leader.\n(4) The waste will be sorted, and items that can be recycled will be sold. The money will be used to buy more trash bins for riverside communities. The group plans to hold a clean-up every three months and hopes that more young people will join.",
+    "stem": "Which of the following is TRUE according to the news?",
+    "options": [
+     "Money from recycling will pay for new trash bins.",
+     "The clean-up is held every month.",
+     "Plastic bottles were the only kind of waste found.",
+     "Only university students took part."
+    ],
+    "answer": 1,
+    "explain": "ย่อหน้า 4: “The money will be used to buy more trash bins.” ข้ออื่นผิด: มีอาสาสมัครทุกวัย, ขวดพลาสติกเป็นเพียง 40%, จัดทุก 3 เดือน"
+   },
+   {
+    "n": 19,
+    "part": "Part Two: Reading (Items 10–23)",
+    "title": "Reading 4: Items 16–19",
+    "passage": "Directions: Read the news report and answer the questions.\n(1) More than 300 volunteers collected over two tons of plastic waste from the banks of the Nam Sai River last Saturday, local officials said.\n(2) The clean-up, organized by a group of university students called Green River, started at 7 a.m. and finished at noon. Volunteers of all ages, including primary school children and retired teachers, joined the event.\n(3) Plastic bottles made up about 40 percent of the waste. The rest included food containers, plastic bags and old fishing nets. “We were shocked by the number of plastic bags caught in the trees,” said Nattaya Inta, the group’s leader.\n(4) The waste will be sorted, and items that can be recycled will be sold. The money will be used to buy more trash bins for riverside communities. The group plans to hold a clean-up every three months and hopes that more young people will join.",
+    "stem": "What can be inferred from the last paragraph?",
+    "options": [
+     "The volunteers were paid for their work.",
+     "The river will probably need more clean-ups in the future.",
+     "One clean-up was enough to solve the problem.",
+     "Young people are not interested in the environment."
+    ],
+    "answer": 2,
+    "explain": "กลุ่มวางแผนจัดทุก 3 เดือน จึงอนุมานได้ว่ายังต้องทำความสะอาดอีกต่อเนื่อง ข้อสอบจริงถามแบบนี้ทุกปี (inference from the last paragraph)"
+   },
+   {
+    "n": 20,
+    "part": "Part Two: Reading (Items 10–23)",
+    "title": "Reading 5: Items 20–23",
+    "passage": "Directions: Read the feature story and answer the questions.\n(1) When someone sneezes in an English-speaking country, people nearby usually say, “Bless you.” It is such a common habit that many people say it without thinking. But how did this custom begin?\n(2) One popular story goes back to the year 590 in Rome. At that time, a terrible disease was spreading through the city, and sneezing was thought to be one of its first signs. Pope Gregory the Great asked people to pray for anyone who sneezed, hoping to protect them from the illness.\n(3) Another explanation comes from old beliefs. Some people in the past believed that a sneeze could push a person’s soul out of the body, or that it opened the door for evil spirits to enter. Saying “God bless you” was thought to keep the person safe.\n(4) Today, most people do not believe these stories, but saying “Bless you” is still seen as good manners. If someone says it to you, the polite reply is simply “Thank you.” In Thailand, on the other hand, people do not usually say anything special when someone sneezes, although some joke that it means someone is thinking about you.",
+    "stem": "What is the passage mainly about?",
+    "options": [
+     "How to stop sneezing",
+     "A terrible disease in Rome",
+     "Old beliefs about evil spirits",
+     "The possible origins of saying “Bless you”"
+    ],
+    "answer": 4,
+    "explain": "ย่อหน้าแรกตั้งคำถาม “how did this custom begin?” แล้วย่อหน้า 2–3 ให้คำอธิบายที่มาสองแบบ จึงเป็นเรื่องที่มาของการพูด “Bless you” (แนวเดียวกับปี 66 เรื่องที่มาของความเชื่อเรื่องกระจกแตก)"
+   },
+   {
+    "n": 21,
+    "part": "Part Two: Reading (Items 10–23)",
+    "title": "Reading 5: Items 20–23",
+    "passage": "Directions: Read the feature story and answer the questions.\n(1) When someone sneezes in an English-speaking country, people nearby usually say, “Bless you.” It is such a common habit that many people say it without thinking. But how did this custom begin?\n(2) One popular story goes back to the year 590 in Rome. At that time, a terrible disease was spreading through the city, and sneezing was thought to be one of its first signs. Pope Gregory the Great asked people to pray for anyone who sneezed, hoping to protect them from the illness.\n(3) Another explanation comes from old beliefs. Some people in the past believed that a sneeze could push a person’s soul out of the body, or that it opened the door for evil spirits to enter. Saying “God bless you” was thought to keep the person safe.\n(4) Today, most people do not believe these stories, but saying “Bless you” is still seen as good manners. If someone says it to you, the polite reply is simply “Thank you.” In Thailand, on the other hand, people do not usually say anything special when someone sneezes, although some joke that it means someone is thinking about you.",
+    "stem": "According to paragraph 2, why did Pope Gregory ask people to pray for those who sneezed?",
+    "options": [
+     "Evil spirits had made the people of Rome sick.",
+     "He wanted people to stop sneezing in church.",
+     "He believed that sneezing brought good luck.",
+     "Sneezing was thought to be an early sign of a serious illness."
+    ],
+    "answer": 4,
+    "explain": "“sneezing was thought to be one of its first signs” (ของโรคร้าย) ข้อ evil spirits มาจากย่อหน้า 3 ไม่ใช่ย่อหน้า 2"
+   },
+   {
+    "n": 22,
+    "part": "Part Two: Reading (Items 10–23)",
+    "title": "Reading 5: Items 20–23",
+    "passage": "Directions: Read the feature story and answer the questions.\n(1) When someone sneezes in an English-speaking country, people nearby usually say, “Bless you.” It is such a common habit that many people say it without thinking. But how did this custom begin?\n(2) One popular story goes back to the year 590 in Rome. At that time, a terrible disease was spreading through the city, and sneezing was thought to be one of its first signs. Pope Gregory the Great asked people to pray for anyone who sneezed, hoping to protect them from the illness.\n(3) Another explanation comes from old beliefs. Some people in the past believed that a sneeze could push a person’s soul out of the body, or that it opened the door for evil spirits to enter. Saying “God bless you” was thought to keep the person safe.\n(4) Today, most people do not believe these stories, but saying “Bless you” is still seen as good manners. If someone says it to you, the polite reply is simply “Thank you.” In Thailand, on the other hand, people do not usually say anything special when someone sneezes, although some joke that it means someone is thinking about you.",
+    "stem": "Which question can be answered from the passage?",
+    "options": [
+     "What should you say when someone says “Bless you” to you?",
+     "Why do people sneeze more in winter?",
+     "How many people died of the disease in Rome?",
+     "When did Thai people start saying “Bless you”?"
+    ],
+    "answer": 1,
+    "explain": "ย่อหน้า 4: “the polite reply is simply ‘Thank you.’” ตัวเลือกอื่นไม่มีข้อมูลในเรื่อง (คำถามประเภท “Which question can be answered…” ออกในปี 66 และ 68)"
+   },
+   {
+    "n": 23,
+    "part": "Part Two: Reading (Items 10–23)",
+    "title": "Reading 5: Items 20–23",
+    "passage": "Directions: Read the feature story and answer the questions.\n(1) When someone sneezes in an English-speaking country, people nearby usually say, “Bless you.” It is such a common habit that many people say it without thinking. But how did this custom begin?\n(2) One popular story goes back to the year 590 in Rome. At that time, a terrible disease was spreading through the city, and sneezing was thought to be one of its first signs. Pope Gregory the Great asked people to pray for anyone who sneezed, hoping to protect them from the illness.\n(3) Another explanation comes from old beliefs. Some people in the past believed that a sneeze could push a person’s soul out of the body, or that it opened the door for evil spirits to enter. Saying “God bless you” was thought to keep the person safe.\n(4) Today, most people do not believe these stories, but saying “Bless you” is still seen as good manners. If someone says it to you, the polite reply is simply “Thank you.” In Thailand, on the other hand, people do not usually say anything special when someone sneezes, although some joke that it means someone is thinking about you.",
+    "stem": "What is the purpose of the last paragraph?",
+    "options": [
+     "To describe the custom today and compare it with Thai culture",
+     "To persuade readers to stop saying “Bless you”",
+     "To prove that the old beliefs are true",
+     "To warn readers about a dangerous disease"
+    ],
+    "answer": 1,
+    "explain": "ย่อหน้าสุดท้ายบอกว่าปัจจุบันถือเป็นมารยาท และเปรียบเทียบกับวัฒนธรรมไทย (on the other hand) จึงเป็นการบรรยายและเปรียบเทียบ ไม่ได้พิสูจน์ เตือน หรือชักชวน"
+   },
+   {
+    "n": 24,
+    "part": "Part Three: Writing (Items 24–32)",
+    "title": "Writing 1: Items 24–27",
+    "passage": "Directions: Choose the best word/words to complete the email below.\nHi Emma,\nThank you for your last email. I’m so happy to hear that you (24) __________ Thailand next summer! I (25) __________ in Hat Yai for ten years, so I can show you around. The weather here is hot and humid, (26) __________ you should bring light clothes and an umbrella. (27) __________, I will take you to try some famous local food.\nBest wishes,\nPloy",
+    "stem": "",
+    "options": [
+     "are visiting",
+     "have visited",
+     "visited",
+     "visit"
+    ],
+    "answer": 1,
+    "explain": "next summer เป็นอนาคตที่วางแผนไว้แล้ว ใช้ Present Continuous (are visiting) บอกอนาคตได้ visited/have visited เป็นอดีต, visit ไม่สื่ออนาคตในประโยคนี้"
+   },
+   {
+    "n": 25,
+    "part": "Part Three: Writing (Items 24–32)",
+    "title": "Writing 1: Items 24–27",
+    "passage": "Directions: Choose the best word/words to complete the email below.\nHi Emma,\nThank you for your last email. I’m so happy to hear that you (24) __________ Thailand next summer! I (25) __________ in Hat Yai for ten years, so I can show you around. The weather here is hot and humid, (26) __________ you should bring light clothes and an umbrella. (27) __________, I will take you to try some famous local food.\nBest wishes,\nPloy",
+    "stem": "",
+    "options": [
+     "am living",
+     "have lived",
+     "will live",
+     "live"
+    ],
+    "answer": 2,
+    "explain": "for ten years = เริ่มในอดีตและยังดำเนินอยู่ถึงปัจจุบัน ใช้ Present Perfect (have lived)"
+   },
+   {
+    "n": 26,
+    "part": "Part Three: Writing (Items 24–32)",
+    "title": "Writing 1: Items 24–27",
+    "passage": "Directions: Choose the best word/words to complete the email below.\nHi Emma,\nThank you for your last email. I’m so happy to hear that you (24) __________ Thailand next summer! I (25) __________ in Hat Yai for ten years, so I can show you around. The weather here is hot and humid, (26) __________ you should bring light clothes and an umbrella. (27) __________, I will take you to try some famous local food.\nBest wishes,\nPloy",
+    "stem": "",
+    "options": [
+     "or",
+     "because",
+     "so",
+     "but"
+    ],
+    "answer": 3,
+    "explain": "อากาศร้อนชื้น (เหตุ) → จึงควรนำเสื้อผ้าบางเบามา (ผล) ใช้ so แสดงผลลัพธ์ ส่วน because ใช้นำหน้าเหตุ"
+   },
+   {
+    "n": 27,
+    "part": "Part Three: Writing (Items 24–32)",
+    "title": "Writing 1: Items 24–27",
+    "passage": "Directions: Choose the best word/words to complete the email below.\nHi Emma,\nThank you for your last email. I’m so happy to hear that you (24) __________ Thailand next summer! I (25) __________ in Hat Yai for ten years, so I can show you around. The weather here is hot and humid, (26) __________ you should bring light clothes and an umbrella. (27) __________, I will take you to try some famous local food.\nBest wishes,\nPloy",
+    "stem": "",
+    "options": [
+     "As soon as you arrive",
+     "Arrive you as soon as",
+     "As soon as arrive you",
+     "You arrive as soon as"
+    ],
+    "answer": 1,
+    "explain": "การลำดับคำใน adverb clause: คำเชื่อม + ประธาน + กริยา = As soon as + you + arrive (ปี 67 ข้อ 27 ออกแนวเดียวกัน “Once you are registered”)"
+   },
+   {
+    "n": 28,
+    "part": "Part Three: Writing (Items 24–32)",
+    "title": "Writing 2: Items 28–32",
+    "passage": "Directions: Choose the best word/words to complete the movie review below.\n“The Last Lantern” is one of the most touching animated films I have ever seen. It tells the story of Lin, a shy girl (28) __________ lives in a small fishing village. When a storm destroys the lighthouse, Lin must find a way to guide her father’s boat home. The story is simple but (29) __________, and the animation is (30) __________ that I wanted to pause every scene. The film also features (31) __________ that will stay in your head for days. If you are looking for a film (32) __________ with the whole family, this is the one.",
+    "stem": "",
+    "options": [
+     "where",
+     "whose",
+     "who",
+     "which"
+    ],
+    "answer": 3,
+    "explain": "Relative pronoun แทนคน (a shy girl) ที่ทำหน้าที่ประธานของกริยา lives ใช้ who (ปี 68 ข้อ 28 ออกตรงจุดนี้)"
+   },
+   {
+    "n": 29,
+    "part": "Part Three: Writing (Items 24–32)",
+    "title": "Writing 2: Items 28–32",
+    "passage": "Directions: Choose the best word/words to complete the movie review below.\n“The Last Lantern” is one of the most touching animated films I have ever seen. It tells the story of Lin, a shy girl (28) __________ lives in a small fishing village. When a storm destroys the lighthouse, Lin must find a way to guide her father’s boat home. The story is simple but (29) __________, and the animation is (30) __________ that I wanted to pause every scene. The film also features (31) __________ that will stay in your head for days. If you are looking for a film (32) __________ with the whole family, this is the one.",
+    "stem": "",
+    "options": [
+     "to move",
+     "move",
+     "moved",
+     "moving"
+    ],
+    "answer": 4,
+    "explain": "ต้องการคำคุณศัพท์บรรยายเรื่อง (สิ่งที่ทำให้รู้สึก) ใช้รูป -ing: moving = ซึ้งกินใจ ส่วน moved = ผู้ที่รู้สึกซึ้ง (ปี 66 ข้อ 29 interesting/interested)"
+   },
+   {
+    "n": 30,
+    "part": "Part Three: Writing (Items 24–32)",
+    "title": "Writing 2: Items 28–32",
+    "passage": "Directions: Choose the best word/words to complete the movie review below.\n“The Last Lantern” is one of the most touching animated films I have ever seen. It tells the story of Lin, a shy girl (28) __________ lives in a small fishing village. When a storm destroys the lighthouse, Lin must find a way to guide her father’s boat home. The story is simple but (29) __________, and the animation is (30) __________ that I wanted to pause every scene. The film also features (31) __________ that will stay in your head for days. If you are looking for a film (32) __________ with the whole family, this is the one.",
+    "stem": "",
+    "options": [
+     "very beautiful",
+     "such beautiful",
+     "too beautiful",
+     "so beautiful"
+    ],
+    "answer": 4,
+    "explain": "โครงสร้าง so + adjective + that (…มากจนกระทั่ง) such ใช้กับคำนาม (such a beautiful film that…), too … to, very ใช้กับ that ไม่ได้"
+   },
+   {
+    "n": 31,
+    "part": "Part Three: Writing (Items 24–32)",
+    "title": "Writing 2: Items 28–32",
+    "passage": "Directions: Choose the best word/words to complete the movie review below.\n“The Last Lantern” is one of the most touching animated films I have ever seen. It tells the story of Lin, a shy girl (28) __________ lives in a small fishing village. When a storm destroys the lighthouse, Lin must find a way to guide her father’s boat home. The story is simple but (29) __________, and the animation is (30) __________ that I wanted to pause every scene. The film also features (31) __________ that will stay in your head for days. If you are looking for a film (32) __________ with the whole family, this is the one.",
+    "stem": "",
+    "options": [
+     "songs beautiful old Chinese",
+     "beautiful old Chinese songs",
+     "old beautiful Chinese songs",
+     "Chinese old beautiful songs"
+    ],
+    "answer": 2,
+    "explain": "ลำดับคุณศัพท์ (OSASCOMP): ความคิดเห็น (beautiful) → อายุ (old) → แหล่งกำเนิด (Chinese) → คำนาม (songs) ข้อสอบออกเรียงคุณศัพท์ทุกปี (66, 67, 68)"
+   },
+   {
+    "n": 32,
+    "part": "Part Three: Writing (Items 24–32)",
+    "title": "Writing 2: Items 28–32",
+    "passage": "Directions: Choose the best word/words to complete the movie review below.\n“The Last Lantern” is one of the most touching animated films I have ever seen. It tells the story of Lin, a shy girl (28) __________ lives in a small fishing village. When a storm destroys the lighthouse, Lin must find a way to guide her father’s boat home. The story is simple but (29) __________, and the animation is (30) __________ that I wanted to pause every scene. The film also features (31) __________ that will stay in your head for days. If you are looking for a film (32) __________ with the whole family, this is the one.",
+    "stem": "",
+    "options": [
+     "enjoy",
+     "enjoys",
+     "to enjoy",
+     "enjoyed"
+    ],
+    "answer": 3,
+    "explain": "a film to enjoy = ภาพยนตร์ที่จะดู/สนุกด้วยกัน ใช้ to-infinitive ขยายคำนาม (ปี 67 ข้อ 29 to spend)"
+   }
+  ]
+ },
+ {
+  "id": "p1",
+  "name": "แบบฝึก Part 1: Listening & Speaking",
+  "items": [
+   {
+    "n": 1,
+    "part": "Part 1: Listening and Speaking (20 items)",
+    "title": "Conversation 1: Items 1–3",
+    "passage": "Situation: Pim meets Jack, a new classmate from Australia, on the first day of school.\nPim: Hi, I’m Pim. You must be the new student.\nJack: Yes, I’m Jack. (1) __________.\nPim: Nice to meet you, too. Where are you from?\nJack: Melbourne, Australia. My family moved here last month.\nPim: Welcome to Thailand! (2) __________ so far?\nJack: I love it, but the weather is much hotter than in Melbourne.\nPim: You’ll get used to it. If you need anything, (3) __________.\nJack: Thanks. That’s very kind of you.",
+    "stem": "",
+    "options": [
+     "Long time no see",
+     "I’m fine, thank you",
+     "Nice to meet you",
+     "See you later"
+    ],
+    "answer": 3,
+    "explain": "ทักทายคนที่เพิ่งรู้จักครั้งแรก ใช้ “Nice to meet you.” ซึ่ง Pim ตอบกลับว่า “Nice to meet you, too.” ส่วน Long time no see ใช้กับคนที่ไม่ได้เจอกันนาน"
+   },
+   {
+    "n": 2,
+    "part": "Part 1: Listening and Speaking (20 items)",
+    "title": "Conversation 1: Items 1–3",
+    "passage": "Situation: Pim meets Jack, a new classmate from Australia, on the first day of school.\nPim: Hi, I’m Pim. You must be the new student.\nJack: Yes, I’m Jack. (1) __________.\nPim: Nice to meet you, too. Where are you from?\nJack: Melbourne, Australia. My family moved here last month.\nPim: Welcome to Thailand! (2) __________ so far?\nJack: I love it, but the weather is much hotter than in Melbourne.\nPim: You’ll get used to it. If you need anything, (3) __________.\nJack: Thanks. That’s very kind of you.",
+    "stem": "",
+    "options": [
+     "How long are you",
+     "Where did you go",
+     "What do you do",
+     "How do you like it"
+    ],
+    "answer": 4,
+    "explain": "“How do you like it so far?” = ตอนนี้ชอบที่นี่ไหม/เป็นอย่างไรบ้าง สอดคล้องกับคำตอบ “I love it, but…”"
+   },
+   {
+    "n": 3,
+    "part": "Part 1: Listening and Speaking (20 items)",
+    "title": "Conversation 1: Items 1–3",
+    "passage": "Situation: Pim meets Jack, a new classmate from Australia, on the first day of school.\nPim: Hi, I’m Pim. You must be the new student.\nJack: Yes, I’m Jack. (1) __________.\nPim: Nice to meet you, too. Where are you from?\nJack: Melbourne, Australia. My family moved here last month.\nPim: Welcome to Thailand! (2) __________ so far?\nJack: I love it, but the weather is much hotter than in Melbourne.\nPim: You’ll get used to it. If you need anything, (3) __________.\nJack: Thanks. That’s very kind of you.",
+    "stem": "",
+    "options": [
+     "don’t ask me",
+     "it’s not my business",
+     "do it yourself",
+     "just let me know"
+    ],
+    "answer": 4,
+    "explain": "เสนอความช่วยเหลือ “If you need anything, just let me know.” Jack จึงตอบว่า “That’s very kind of you.” ตัวเลือกอื่นเป็นการปฏิเสธหรือไม่สุภาพ"
+   },
+   {
+    "n": 4,
+    "part": "Part 1: Listening and Speaking (20 items)",
+    "title": "Conversation 2: Items 4–6",
+    "passage": "Situation: Somchai is asking a woman for directions in London.\nSomchai: (4) __________, but could you tell me how to get to the British Museum?\nWoman: Sure. Go straight along this road and turn left at the traffic lights. It’s on your right, next to a bookshop.\nSomchai: Is it far from here?\nWoman: Not really. (5) __________ about ten minutes on foot.\nSomchai: Great. Thank you very much.\nWoman: (6) __________. Enjoy your visit!",
+    "stem": "",
+    "options": [
+     "Help yourself",
+     "Hurry up",
+     "Sorry to bother you",
+     "Watch out"
+    ],
+    "answer": 3,
+    "explain": "ขัดจังหวะคนแปลกหน้าอย่างสุภาพก่อนขอความช่วยเหลือ “Sorry to bother you, but…” (ขอโทษที่รบกวน)"
+   },
+   {
+    "n": 5,
+    "part": "Part 1: Listening and Speaking (20 items)",
+    "title": "Conversation 2: Items 4–6",
+    "passage": "Situation: Somchai is asking a woman for directions in London.\nSomchai: (4) __________, but could you tell me how to get to the British Museum?\nWoman: Sure. Go straight along this road and turn left at the traffic lights. It’s on your right, next to a bookshop.\nSomchai: Is it far from here?\nWoman: Not really. (5) __________ about ten minutes on foot.\nSomchai: Great. Thank you very much.\nWoman: (6) __________. Enjoy your visit!",
+    "stem": "",
+    "options": [
+     "It takes",
+     "It pays",
+     "It spends",
+     "It costs"
+    ],
+    "answer": 1,
+    "explain": "บอกระยะเวลาเดินทาง ใช้ It takes + เวลา ส่วน spend ต้องมีคนเป็นประธาน (I spend…), cost ใช้กับราคา"
+   },
+   {
+    "n": 6,
+    "part": "Part 1: Listening and Speaking (20 items)",
+    "title": "Conversation 2: Items 4–6",
+    "passage": "Situation: Somchai is asking a woman for directions in London.\nSomchai: (4) __________, but could you tell me how to get to the British Museum?\nWoman: Sure. Go straight along this road and turn left at the traffic lights. It’s on your right, next to a bookshop.\nSomchai: Is it far from here?\nWoman: Not really. (5) __________ about ten minutes on foot.\nSomchai: Great. Thank you very much.\nWoman: (6) __________. Enjoy your visit!",
+    "stem": "",
+    "options": [
+     "You’re welcome",
+     "Same to you",
+     "Never mind",
+     "I’m afraid not"
+    ],
+    "answer": 1,
+    "explain": "ตอบรับคำขอบคุณ ใช้ “You’re welcome.” ส่วน Same to you ใช้ตอบคำอวยพร, Never mind ใช้ตอบคำขอโทษ"
+   },
+   {
+    "n": 7,
+    "part": "Part 1: Listening and Speaking (20 items)",
+    "title": "Conversation 3: Items 7–9",
+    "passage": "Situation: Fah wants to borrow her brother’s laptop.\nFah: Ton, (7) __________ your laptop this evening? Mine is being repaired.\nTon: I’m sorry, but I need it for my online class until eight o’clock.\nFah: Oh, I see. What about after that?\nTon: (8) __________. Just don’t forget to save your work on your own flash drive.\nFah: I won’t. Thanks a lot. (9) __________.\nTon: Anytime. That’s what brothers are for.",
+    "stem": "",
+    "options": [
+     "would you buy",
+     "could I borrow",
+     "could you lend",
+     "should I give"
+    ],
+    "answer": 2,
+    "explain": "ขอยืมของ: Could I borrow + สิ่งของ? ส่วน lend ต้องมีผู้รับ (Could you lend me your laptop?) ในช่องนี้ไม่มี me จึงใช้ lend ไม่ได้"
+   },
+   {
+    "n": 8,
+    "part": "Part 1: Listening and Speaking (20 items)",
+    "title": "Conversation 3: Items 7–9",
+    "passage": "Situation: Fah wants to borrow her brother’s laptop.\nFah: Ton, (7) __________ your laptop this evening? Mine is being repaired.\nTon: I’m sorry, but I need it for my online class until eight o’clock.\nFah: Oh, I see. What about after that?\nTon: (8) __________. Just don’t forget to save your work on your own flash drive.\nFah: I won’t. Thanks a lot. (9) __________.\nTon: Anytime. That’s what brothers are for.",
+    "stem": "",
+    "options": [
+     "It doesn’t matter",
+     "Sure, no problem",
+     "Don’t mention it",
+     "I’m afraid I can’t"
+    ],
+    "answer": 2,
+    "explain": "ตอบรับคำขอ เพราะประโยคต่อไปให้คำแนะนำในการใช้เครื่อง (Just don’t forget to save your work…) แสดงว่าอนุญาตแล้ว"
+   },
+   {
+    "n": 9,
+    "part": "Part 1: Listening and Speaking (20 items)",
+    "title": "Conversation 3: Items 7–9",
+    "passage": "Situation: Fah wants to borrow her brother’s laptop.\nFah: Ton, (7) __________ your laptop this evening? Mine is being repaired.\nTon: I’m sorry, but I need it for my online class until eight o’clock.\nFah: Oh, I see. What about after that?\nTon: (8) __________. Just don’t forget to save your work on your own flash drive.\nFah: I won’t. Thanks a lot. (9) __________.\nTon: Anytime. That’s what brothers are for.",
+    "stem": "",
+    "options": [
+     "I owe you one",
+     "It’s your fault",
+     "I’ll think about it",
+     "You’re too late"
+    ],
+    "answer": 1,
+    "explain": "สำนวน “I owe you one.” = ฉันติดหนี้บุญคุณเธอแล้ว ใช้ขอบคุณ Ton ตอบว่า “Anytime.” (ยินดีเสมอ)"
+   },
+   {
+    "n": 10,
+    "part": "Part 1: Listening and Speaking (20 items)",
+    "title": "Conversation 4: Items 10–12",
+    "passage": "Situation: Two friends are talking about Ben, who has just won a singing contest.\nAnn: Have you heard? Ben won first prize in the school singing contest!\nKate: (10) __________! He has been practicing every day for months.\nAnn: Yes, his hard work has really (11) __________.\nKate: Let’s go and congratulate him.\nAnn and Kate: Congratulations on winning the contest, Ben! You sang beautifully.\nBen: (12) __________. I was so nervous on stage.",
+    "stem": "",
+    "options": [
+     "How awful",
+     "Poor him",
+     "What a pity",
+     "Good for him"
+    ],
+    "answer": 4,
+    "explain": "แสดงความยินดีกับความสำเร็จของผู้อื่น “Good for him!” ตัวเลือกอื่นใช้กับเรื่องร้าย"
+   },
+   {
+    "n": 11,
+    "part": "Part 1: Listening and Speaking (20 items)",
+    "title": "Conversation 4: Items 10–12",
+    "passage": "Situation: Two friends are talking about Ben, who has just won a singing contest.\nAnn: Have you heard? Ben won first prize in the school singing contest!\nKate: (10) __________! He has been practicing every day for months.\nAnn: Yes, his hard work has really (11) __________.\nKate: Let’s go and congratulate him.\nAnn and Kate: Congratulations on winning the contest, Ben! You sang beautifully.\nBen: (12) __________. I was so nervous on stage.",
+    "stem": "",
+    "options": [
+     "given up",
+     "paid off",
+     "run out",
+     "broken down"
+    ],
+    "answer": 2,
+    "explain": "Phrasal verb: pay off = ได้ผลตอบแทน/คุ้มค่า (ความพยายามสำเร็จผล) give up = ยอมแพ้, run out = หมด, break down = เสีย"
+   },
+   {
+    "n": 12,
+    "part": "Part 1: Listening and Speaking (20 items)",
+    "title": "Conversation 4: Items 10–12",
+    "passage": "Situation: Two friends are talking about Ben, who has just won a singing contest.\nAnn: Have you heard? Ben won first prize in the school singing contest!\nKate: (10) __________! He has been practicing every day for months.\nAnn: Yes, his hard work has really (11) __________.\nKate: Let’s go and congratulate him.\nAnn and Kate: Congratulations on winning the contest, Ben! You sang beautifully.\nBen: (12) __________. I was so nervous on stage.",
+    "stem": "",
+    "options": [
+     "Thank you. That means a lot to me",
+     "Never mind",
+     "I’m afraid so",
+     "Don’t worry about it"
+    ],
+    "answer": 1,
+    "explain": "ตอบรับคำชมตามวัฒนธรรมตะวันตก ให้ขอบคุณ ไม่ปฏิเสธคำชม “Thank you. That means a lot to me.”"
+   },
+   {
+    "n": 13,
+    "part": "Part 1: Listening and Speaking (20 items)",
+    "title": "Section B: Short Exchanges and Culture (Items 13–20)",
+    "passage": "Directions: Choose the best answer.",
+    "stem": "A: I’m sorry I broke your ruler.\nB: __________ I have another one.",
+    "options": [
+     "Yes, you did.",
+     "Don’t worry about it.",
+     "You’re welcome.",
+     "I’m sorry, too."
+    ],
+    "answer": 2,
+    "explain": "ตอบคำขอโทษ ใช้ “Don’t worry about it.” (ไม่เป็นไร) You’re welcome ใช้ตอบคำขอบคุณ ไม่ใช่คำขอโทษ"
+   },
+   {
+    "n": 14,
+    "part": "Part 1: Listening and Speaking (20 items)",
+    "title": "Section B: Short Exchanges and Culture (Items 13–20)",
+    "passage": "Directions: Choose the best answer.",
+    "stem": "A: Would you like me to carry that box for you?\nB: __________ It’s really heavy.",
+    "options": [
+     "Help yourself.",
+     "I don’t need you.",
+     "Yes, please. That would be great.",
+     "No, I’d like it."
+    ],
+    "answer": 3,
+    "explain": "ตอบรับข้อเสนอความช่วยเหลือ “Yes, please. That would be great.” เหตุผลคือกล่องหนักมาก"
+   },
+   {
+    "n": 15,
+    "part": "Part 1: Listening and Speaking (20 items)",
+    "title": "Section B: Short Exchanges and Culture (Items 13–20)",
+    "passage": "Directions: Choose the best answer.",
+    "stem": "A: Can you come to my birthday party on Saturday?\nB: __________ I have to visit my grandparents.",
+    "options": [
+     "I’m afraid I can’t.",
+     "Why not?",
+     "Of course I can.",
+     "Sure, I’d love to."
+    ],
+    "answer": 1,
+    "explain": "ปฏิเสธคำเชิญอย่างสุภาพ “I’m afraid I can’t.” แล้วให้เหตุผล ตัวเลือกอื่นเป็นการตอบรับ ซึ่งขัดกับเหตุผลที่ตามมา"
+   },
+   {
+    "n": 16,
+    "part": "Part 1: Listening and Speaking (20 items)",
+    "title": "Section B: Short Exchanges and Culture (Items 13–20)",
+    "passage": "Directions: Choose the best answer.",
+    "stem": "Your teacher is explaining a lesson, and you want to ask a question. What is the most polite thing to say?",
+    "options": [
+     "Hey! Listen to me!",
+     "Stop talking, please.",
+     "Excuse me, may I ask a question?",
+     "I want to talk now."
+    ],
+    "answer": 3,
+    "explain": "การพูดแทรกอย่างสุภาพ (polite interruption) ใช้ Excuse me + May I…?"
+   },
+   {
+    "n": 17,
+    "part": "Part 1: Listening and Speaking (20 items)",
+    "title": "Section B: Short Exchanges and Culture (Items 13–20)",
+    "passage": "Directions: Choose the best answer.",
+    "stem": "In many Western countries, what do people usually do when they meet someone for the first time in a formal situation?",
+    "options": [
+     "Bow and wai at the same time",
+     "Look down at the floor",
+     "Shake hands and make eye contact",
+     "Hug and kiss the person"
+    ],
+    "answer": 3,
+    "explain": "วัฒนธรรมตะวันตก: จับมือและสบตาเมื่อพบกันครั้งแรกในสถานการณ์ทางการ การหลบตาอาจถูกมองว่าไม่จริงใจ (ต่างจากไทยที่ใช้การไหว้)"
+   },
+   {
+    "n": 18,
+    "part": "Part 1: Listening and Speaking (20 items)",
+    "title": "Section B: Short Exchanges and Culture (Items 13–20)",
+    "passage": "Directions: Choose the best answer.",
+    "stem": "A: What do you think about wearing school uniforms?\nB: __________ Students don’t have to worry about what to wear every day.",
+    "options": [
+     "I don’t agree at all.",
+     "It’s up to you.",
+     "I have no idea.",
+     "I think they’re a good idea."
+    ],
+    "answer": 4,
+    "explain": "แสดงความคิดเห็นพร้อมเหตุผล ประโยคหลังเป็นข้อดีของเครื่องแบบ จึงต้องเป็นความเห็นเชิงบวก “I think they’re a good idea.”"
+   },
+   {
+    "n": 19,
+    "part": "Part 1: Listening and Speaking (20 items)",
+    "title": "Section B: Short Exchanges and Culture (Items 13–20)",
+    "passage": "Directions: Choose the best answer.",
+    "stem": "A: I’ve got a terrible headache.\nB: __________ You should take some medicine and get some rest.",
+    "options": [
+     "That sounds fun.",
+     "That’s too bad.",
+     "Congratulations!",
+     "Lucky you!"
+    ],
+    "answer": 2,
+    "explain": "แสดงความเห็นใจ “That’s too bad.” (แย่จัง) แล้วตามด้วยคำแนะนำ should"
+   },
+   {
+    "n": 20,
+    "part": "Part 1: Listening and Speaking (20 items)",
+    "title": "Section B: Short Exchanges and Culture (Items 13–20)",
+    "passage": "Directions: Choose the best answer.",
+    "stem": "Which sentence is the MOST polite way to ask for help?",
+    "options": [
+     "Help me with this form.",
+     "Why don’t you help me with this form now?",
+     "You must help me with this form.",
+     "Could you possibly help me with this form?"
+    ],
+    "answer": 4,
+    "explain": "Could you possibly…? เป็นรูปแบบขอร้องที่สุภาพมาก ส่วนประโยคคำสั่งหรือ must ฟังดูเป็นการบังคับ"
+   }
+  ]
+ },
+ {
+  "id": "p2",
+  "name": "แบบฝึก Part 2: Reading",
+  "items": [
+   {
+    "n": 1,
+    "part": "Part 2: Reading (20 items)",
+    "title": "Section A: Instructions (Items 1–2) · Item 1",
+    "passage": "Directions: Rearrange the steps for using a self-service washing machine in the correct order.\nA. Close the door and choose the water temperature.\nB. Put your dirty clothes into the machine.\nC. Take out your clean clothes when the machine stops.\nD. Insert the coins and press the START button.\nE. Pour the detergent into the small drawer.",
+    "stem": "Which is the correct order?",
+    "options": [
+     "E – B – D – A – C",
+     "B – E – A – D – C",
+     "A – B – E – D – C",
+     "B – A – E – C – D"
+    ],
+    "answer": 2,
+    "explain": "ลำดับตามเหตุผล: ใส่ผ้า (B) → ใส่ผงซักฟอก (E) → ปิดฝาและเลือกอุณหภูมิ (A) → หยอดเหรียญกดเริ่ม (D) → นำผ้าออกเมื่อเครื่องหยุด (C)"
+   },
+   {
+    "n": 2,
+    "part": "Part 2: Reading (20 items)",
+    "title": "Section A: Instructions (Items 1–2) · Item 1 · Item 2",
+    "passage": "Directions: First, read how to plant a tree. Then, rearrange sentences A–E to show the correct steps.\nFirst, dig a hole that is twice as wide as the roots of the young tree. Next, take the tree out of its pot carefully. Then, place it in the middle of the hole and fill the hole with soil. After that, press the soil down gently with your hands. Finally, water the tree well.\nA. Push the soil down softly.\nB. Make a hole in the ground.\nC. Give the tree plenty of water.\nD. Remove the tree from its container.\nE. Put the tree in the hole and cover the roots with soil.",
+    "stem": "Which is the correct order?",
+    "options": [
+     "B – E – D – C – A",
+     "B – D – E – A – C",
+     "D – B – E – A – C",
+     "B – D – A – E – C"
+    ],
+    "answer": 2,
+    "explain": "จับคำเชื่อม First → Next → Then → After that → Finally และคำพ้องความหมาย: dig = make a hole, take out of its pot = remove from its container, press gently = push softly, water well = give plenty of water"
+   },
+   {
+    "n": 3,
+    "part": "Part 2: Reading (20 items)",
+    "title": "Section B: Non-text Information (Items 3–4) · Item 3",
+    "passage": "Directions: Read the description of a line graph and choose the graph it describes.\nThe graph shows the number of visitors to Green Park Library from January to June. The number of visitors rose steadily from January to March. It dropped sharply in April, when the library was closed for two weeks, and then increased again in May. In June, the number of visitors reached its highest point of the six months.",
+    "stem": "Which of the following graphs is described above?",
+    "options": [
+     "Graph 1",
+     "Graph 2",
+     "Graph 3",
+     "Graph 4"
+    ],
+    "answer": 4,
+    "explain": "เงื่อนไข: ม.ค.–มี.ค. เพิ่มขึ้นต่อเนื่อง → เม.ย. ลดลงฮวบ → พ.ค. เพิ่มขึ้น → มิ.ย. สูงที่สุด ตรงกับกราฟ 4 (กราฟ 1 จุดสูงสุดอยู่ที่ มี.ค., กราฟ 2 ลดลงในเดือน พ.ค., กราฟ 3 เดือน ม.ค.–มี.ค. ไม่ได้เพิ่มขึ้นต่อเนื่อง)"
+   },
+   {
+    "n": 4,
+    "part": "Part 2: Reading (20 items)",
+    "title": "Section B: Non-text Information (Items 3–4) · Item 3 · Item 4",
+    "passage": "Directions: Read the notice and answer the question.\nSWIMMING POOL RULES\nOpen: 6:00 a.m. – 8:00 p.m. (Closed on Mondays)\n• Take a shower before entering the pool.\n• Children under 12 must be with an adult.\n• No food or glass bottles in the pool area.\n• Swimming caps must be worn at all times.",
+    "stem": "According to the notice, which of the following is TRUE?",
+    "options": [
+     "You can swim at 9 p.m. on Tuesday.",
+     "You may bring a glass bottle if you are careful.",
+     "You must wear a swimming cap.",
+     "A 10-year-old boy can swim alone."
+    ],
+    "answer": 3,
+    "explain": "“Swimming caps must be worn at all times.” ข้ออื่นผิด: สระปิด 20.00 น., เด็กอายุต่ำกว่า 12 ต้องมีผู้ใหญ่ดูแล, ห้ามขวดแก้วโดยเด็ดขาด (ป้ายประกาศเป็นสื่อที่ไม่ใช่ความเรียงตาม blueprint)"
+   },
+   {
+    "n": 5,
+    "part": "Part 2: Reading (20 items)",
+    "title": "Section C: A Story (Items 5–8)",
+    "passage": "Directions: Read the story and answer the questions.\nNok wanted a new bicycle for her birthday. All her friends had shiny mountain bikes, but she had to ride her mother’s old bicycle to school. It was heavy and rusty, and it made a loud noise every time she used the brakes.\nOn her birthday, her father gave her a small box instead of a bicycle. Inside, there was a bell, a can of paint and a note: “Let’s make it new together.” Nok was disappointed, but she did not want to hurt his feelings, so she smiled and said thank you.\nThat weekend, they cleaned the old bicycle, fixed the brakes and painted it bright yellow. Nok added stickers of her favorite cartoon characters. When she rode it to school on Monday, her friends crowded around it. “Where did you buy it?” they asked. Nok smiled proudly. “I didn’t buy it. My dad and I made it.”",
+    "stem": "Why did Nok want a new bicycle?",
+    "options": [
+     "Her mother needed the old bicycle back.",
+     "Her old bicycle was stolen.",
+     "She wanted to join a cycling race.",
+     "Her bicycle was old and noisy compared with her friends’ bikes."
+    ],
+    "answer": 4,
+    "explain": "ย่อหน้าแรก: เพื่อน ๆ มีจักรยานใหม่ แต่ของเธอ “heavy and rusty … made a loud noise”"
+   },
+   {
+    "n": 6,
+    "part": "Part 2: Reading (20 items)",
+    "title": "Section C: A Story (Items 5–8)",
+    "passage": "Directions: Read the story and answer the questions.\nNok wanted a new bicycle for her birthday. All her friends had shiny mountain bikes, but she had to ride her mother’s old bicycle to school. It was heavy and rusty, and it made a loud noise every time she used the brakes.\nOn her birthday, her father gave her a small box instead of a bicycle. Inside, there was a bell, a can of paint and a note: “Let’s make it new together.” Nok was disappointed, but she did not want to hurt his feelings, so she smiled and said thank you.\nThat weekend, they cleaned the old bicycle, fixed the brakes and painted it bright yellow. Nok added stickers of her favorite cartoon characters. When she rode it to school on Monday, her friends crowded around it. “Where did you buy it?” they asked. Nok smiled proudly. “I didn’t buy it. My dad and I made it.”",
+    "stem": "Why did Nok smile and say thank you when she opened the box?",
+    "options": [
+     "She did not want to make her father feel bad.",
+     "She had already bought a new bicycle.",
+     "She was very happy with the bell.",
+     "She liked painting more than cycling."
+    ],
+    "answer": 1,
+    "explain": "“she did not want to hurt his feelings” = ไม่อยากให้พ่อเสียใจ แม้จะผิดหวังก็ตาม"
+   },
+   {
+    "n": 7,
+    "part": "Part 2: Reading (20 items)",
+    "title": "Section C: A Story (Items 5–8)",
+    "passage": "Directions: Read the story and answer the questions.\nNok wanted a new bicycle for her birthday. All her friends had shiny mountain bikes, but she had to ride her mother’s old bicycle to school. It was heavy and rusty, and it made a loud noise every time she used the brakes.\nOn her birthday, her father gave her a small box instead of a bicycle. Inside, there was a bell, a can of paint and a note: “Let’s make it new together.” Nok was disappointed, but she did not want to hurt his feelings, so she smiled and said thank you.\nThat weekend, they cleaned the old bicycle, fixed the brakes and painted it bright yellow. Nok added stickers of her favorite cartoon characters. When she rode it to school on Monday, her friends crowded around it. “Where did you buy it?” they asked. Nok smiled proudly. “I didn’t buy it. My dad and I made it.”",
+    "stem": "Which of the following did Nok and her father NOT do to the bicycle?",
+    "options": [
+     "Change the wheels",
+     "Fix the brakes",
+     "Clean it",
+     "Paint it yellow"
+    ],
+    "answer": 1,
+    "explain": "ในเรื่องกล่าวถึง cleaned, fixed the brakes, painted it bright yellow แต่ไม่ได้เปลี่ยนล้อ (คำถามแบบ NOT ต้องตรวจทีละตัวเลือก)"
+   },
+   {
+    "n": 8,
+    "part": "Part 2: Reading (20 items)",
+    "title": "Section C: A Story (Items 5–8)",
+    "passage": "Directions: Read the story and answer the questions.\nNok wanted a new bicycle for her birthday. All her friends had shiny mountain bikes, but she had to ride her mother’s old bicycle to school. It was heavy and rusty, and it made a loud noise every time she used the brakes.\nOn her birthday, her father gave her a small box instead of a bicycle. Inside, there was a bell, a can of paint and a note: “Let’s make it new together.” Nok was disappointed, but she did not want to hurt his feelings, so she smiled and said thank you.\nThat weekend, they cleaned the old bicycle, fixed the brakes and painted it bright yellow. Nok added stickers of her favorite cartoon characters. When she rode it to school on Monday, her friends crowded around it. “Where did you buy it?” they asked. Nok smiled proudly. “I didn’t buy it. My dad and I made it.”",
+    "stem": "What is the main lesson of the story?",
+    "options": [
+     "Something old can become special with care and effort.",
+     "New things are always better than old ones.",
+     "Friends are more important than family.",
+     "Children should not ask for birthday presents."
+    ],
+    "answer": 1,
+    "explain": "แก่นเรื่อง (theme): ของเก่าที่ลงมือซ่อมแซมด้วยความใส่ใจกลายเป็นของพิเศษ และ Nok ภูมิใจในสิ่งที่ทำกับพ่อ"
+   },
+   {
+    "n": 9,
+    "part": "Part 2: Reading (20 items)",
+    "title": "Section D: A News Report (Items 9–12)",
+    "passage": "Directions: Read the news report and answer the questions.\n(1) A 12-year-old boy has been praised as a hero after he saved his younger sister from drowning in a hotel swimming pool on Sunday afternoon.\n(2) According to hotel staff, the six-year-old girl slipped into the deep end of the pool while her parents were checking in at the reception. Her brother, Kittipong, who had learned life-saving skills at a summer camp, jumped into the water and pulled her to the side of the pool. He then shouted for help.\n(3) A lifeguard arrived within a minute and gave the girl first aid. She was taken to a nearby hospital as a precaution and was allowed to go home the same evening.\n(4) “I was scared, but I remembered what my coach taught me: stay calm and keep her head above the water,” Kittipong said. The hotel has announced that it will add another lifeguard and put up more warning signs around the pool.",
+    "stem": "What is the news mainly about?",
+    "options": [
+     "A girl who learned to swim in one day",
+     "A hotel that has no lifeguards",
+     "A boy who saved his sister at a swimming pool",
+     "A summer camp that teaches swimming"
+    ],
+    "answer": 3,
+    "explain": "ใจความสำคัญอยู่ในย่อหน้าแรกของข่าว (lead) เด็กชายอายุ 12 ปีช่วยน้องสาวจากการจมน้ำ"
+   },
+   {
+    "n": 10,
+    "part": "Part 2: Reading (20 items)",
+    "title": "Section D: A News Report (Items 9–12)",
+    "passage": "Directions: Read the news report and answer the questions.\n(1) A 12-year-old boy has been praised as a hero after he saved his younger sister from drowning in a hotel swimming pool on Sunday afternoon.\n(2) According to hotel staff, the six-year-old girl slipped into the deep end of the pool while her parents were checking in at the reception. Her brother, Kittipong, who had learned life-saving skills at a summer camp, jumped into the water and pulled her to the side of the pool. He then shouted for help.\n(3) A lifeguard arrived within a minute and gave the girl first aid. She was taken to a nearby hospital as a precaution and was allowed to go home the same evening.\n(4) “I was scared, but I remembered what my coach taught me: stay calm and keep her head above the water,” Kittipong said. The hotel has announced that it will add another lifeguard and put up more warning signs around the pool.",
+    "stem": "Where were the parents when the girl fell into the pool?",
+    "options": [
+     "At the hospital",
+     "At the hotel reception",
+     "At a summer camp",
+     "In the swimming pool"
+    ],
+    "answer": 2,
+    "explain": "“while her parents were checking in at the reception”"
+   },
+   {
+    "n": 11,
+    "part": "Part 2: Reading (20 items)",
+    "title": "Section D: A News Report (Items 9–12)",
+    "passage": "Directions: Read the news report and answer the questions.\n(1) A 12-year-old boy has been praised as a hero after he saved his younger sister from drowning in a hotel swimming pool on Sunday afternoon.\n(2) According to hotel staff, the six-year-old girl slipped into the deep end of the pool while her parents were checking in at the reception. Her brother, Kittipong, who had learned life-saving skills at a summer camp, jumped into the water and pulled her to the side of the pool. He then shouted for help.\n(3) A lifeguard arrived within a minute and gave the girl first aid. She was taken to a nearby hospital as a precaution and was allowed to go home the same evening.\n(4) “I was scared, but I remembered what my coach taught me: stay calm and keep her head above the water,” Kittipong said. The hotel has announced that it will add another lifeguard and put up more warning signs around the pool.",
+    "stem": "Which of the following is TRUE according to the news?",
+    "options": [
+     "The hotel will close the swimming pool.",
+     "The lifeguard came quickly and gave first aid.",
+     "Kittipong learned life-saving skills from the lifeguard.",
+     "The girl stayed in hospital for a week."
+    ],
+    "answer": 2,
+    "explain": "“A lifeguard arrived within a minute and gave the girl first aid.” ข้ออื่นผิด: กลับบ้านได้ในเย็นวันเดียวกัน, เรียนจากค่ายฤดูร้อน, โรงแรมจะเพิ่มเจ้าหน้าที่ ไม่ได้ปิดสระ"
+   },
+   {
+    "n": 12,
+    "part": "Part 2: Reading (20 items)",
+    "title": "Section D: A News Report (Items 9–12)",
+    "passage": "Directions: Read the news report and answer the questions.\n(1) A 12-year-old boy has been praised as a hero after he saved his younger sister from drowning in a hotel swimming pool on Sunday afternoon.\n(2) According to hotel staff, the six-year-old girl slipped into the deep end of the pool while her parents were checking in at the reception. Her brother, Kittipong, who had learned life-saving skills at a summer camp, jumped into the water and pulled her to the side of the pool. He then shouted for help.\n(3) A lifeguard arrived within a minute and gave the girl first aid. She was taken to a nearby hospital as a precaution and was allowed to go home the same evening.\n(4) “I was scared, but I remembered what my coach taught me: stay calm and keep her head above the water,” Kittipong said. The hotel has announced that it will add another lifeguard and put up more warning signs around the pool.",
+    "stem": "What does “as a precaution” in paragraph 3 most likely mean?",
+    "options": [
+     "because it was free",
+     "because she was badly hurt",
+     "as a punishment",
+     "in order to be safe"
+    ],
+    "answer": 4,
+    "explain": "precaution = การป้องกันไว้ก่อน เดาจากบริบท: เธอกลับบ้านได้ในเย็นวันเดียวกัน แสดงว่าไม่ได้บาดเจ็บสาหัส แค่ไปตรวจเพื่อความปลอดภัย"
+   },
+   {
+    "n": 13,
+    "part": "Part 2: Reading (20 items)",
+    "title": "Section E: A Feature Story (Items 13–16)",
+    "passage": "Directions: Read the feature story and answer the questions.\n(1) Afternoon tea is a famous British tradition. It is a light meal served between three and five o’clock in the afternoon, usually with tea, small sandwiches, scones with cream and jam, and cakes.\n(2) The custom is often said to have started in the 1840s with Anna, the Duchess of Bedford. At that time, rich people ate breakfast early and dinner very late, at around eight o’clock. Anna often felt hungry in the afternoon, so she asked her servants to bring her tea with some bread and butter. Soon she began inviting friends to join her, and the idea spread among wealthy families.\n(3) Today, few British people have afternoon tea every day. Instead, it has become a special treat for birthdays or for meeting friends, and many hotels serve it to tourists.\n(4) Thailand has a similar habit. Many Thais enjoy a snack with coffee or tea in the afternoon, but it is usually a quick, informal break rather than a planned social event.",
+    "stem": "What is the passage mainly about?",
+    "options": [
+     "The origin and present form of afternoon tea",
+     "The life of the Duchess of Bedford",
+     "Popular drinks in Thailand",
+     "How to make scones with cream and jam"
+    ],
+    "answer": 1,
+    "explain": "เรื่องเล่าที่มา (ย่อหน้า 2) และรูปแบบในปัจจุบัน (ย่อหน้า 3) ของ afternoon tea ตัวเลือกอื่นเป็นรายละเอียดย่อยหรือไม่ได้กล่าวถึง"
+   },
+   {
+    "n": 14,
+    "part": "Part 2: Reading (20 items)",
+    "title": "Section E: A Feature Story (Items 13–16)",
+    "passage": "Directions: Read the feature story and answer the questions.\n(1) Afternoon tea is a famous British tradition. It is a light meal served between three and five o’clock in the afternoon, usually with tea, small sandwiches, scones with cream and jam, and cakes.\n(2) The custom is often said to have started in the 1840s with Anna, the Duchess of Bedford. At that time, rich people ate breakfast early and dinner very late, at around eight o’clock. Anna often felt hungry in the afternoon, so she asked her servants to bring her tea with some bread and butter. Soon she began inviting friends to join her, and the idea spread among wealthy families.\n(3) Today, few British people have afternoon tea every day. Instead, it has become a special treat for birthdays or for meeting friends, and many hotels serve it to tourists.\n(4) Thailand has a similar habit. Many Thais enjoy a snack with coffee or tea in the afternoon, but it is usually a quick, informal break rather than a planned social event.",
+    "stem": "According to paragraph 2, why did Anna start having afternoon tea?",
+    "options": [
+     "Her servants asked her to try it.",
+     "Her doctor told her to eat more.",
+     "She wanted to sell tea to her friends.",
+     "She felt hungry because dinner was served late."
+    ],
+    "answer": 4,
+    "explain": "“dinner very late … Anna often felt hungry in the afternoon”"
+   },
+   {
+    "n": 15,
+    "part": "Part 2: Reading (20 items)",
+    "title": "Section E: A Feature Story (Items 13–16)",
+    "passage": "Directions: Read the feature story and answer the questions.\n(1) Afternoon tea is a famous British tradition. It is a light meal served between three and five o’clock in the afternoon, usually with tea, small sandwiches, scones with cream and jam, and cakes.\n(2) The custom is often said to have started in the 1840s with Anna, the Duchess of Bedford. At that time, rich people ate breakfast early and dinner very late, at around eight o’clock. Anna often felt hungry in the afternoon, so she asked her servants to bring her tea with some bread and butter. Soon she began inviting friends to join her, and the idea spread among wealthy families.\n(3) Today, few British people have afternoon tea every day. Instead, it has become a special treat for birthdays or for meeting friends, and many hotels serve it to tourists.\n(4) Thailand has a similar habit. Many Thais enjoy a snack with coffee or tea in the afternoon, but it is usually a quick, informal break rather than a planned social event.",
+    "stem": "Which of the following is TRUE about afternoon tea today?",
+    "options": [
+     "It is served after dinner.",
+     "Most British people have it every day.",
+     "It is often enjoyed on special occasions.",
+     "It is only for royal families."
+    ],
+    "answer": 3,
+    "explain": "ย่อหน้า 3: “a special treat for birthdays or for meeting friends” ส่วน few British people have it every day = มีน้อยคนที่ดื่มทุกวัน"
+   },
+   {
+    "n": 16,
+    "part": "Part 2: Reading (20 items)",
+    "title": "Section E: A Feature Story (Items 13–16)",
+    "passage": "Directions: Read the feature story and answer the questions.\n(1) Afternoon tea is a famous British tradition. It is a light meal served between three and five o’clock in the afternoon, usually with tea, small sandwiches, scones with cream and jam, and cakes.\n(2) The custom is often said to have started in the 1840s with Anna, the Duchess of Bedford. At that time, rich people ate breakfast early and dinner very late, at around eight o’clock. Anna often felt hungry in the afternoon, so she asked her servants to bring her tea with some bread and butter. Soon she began inviting friends to join her, and the idea spread among wealthy families.\n(3) Today, few British people have afternoon tea every day. Instead, it has become a special treat for birthdays or for meeting friends, and many hotels serve it to tourists.\n(4) Thailand has a similar habit. Many Thais enjoy a snack with coffee or tea in the afternoon, but it is usually a quick, informal break rather than a planned social event.",
+    "stem": "How is the Thai afternoon snack DIFFERENT from British afternoon tea?",
+    "options": [
+     "It is usually less formal.",
+     "It is eaten only on birthdays.",
+     "It started in the 1840s.",
+     "It is served with alcohol."
+    ],
+    "answer": 1,
+    "explain": "ย่อหน้า 4: “a quick, informal break rather than a planned social event” = เป็นกันเองมากกว่า (ต2.2 เปรียบเทียบวัฒนธรรมเจ้าของภาษากับไทย)"
+   },
+   {
+    "n": 17,
+    "part": "Part 2: Reading (20 items)",
+    "title": "Section F: An Advertisement (Items 17–20)",
+    "passage": "Directions: Read the advertisement and answer the questions.\nSUMMER ENGLISH CAMP 2027\nFun • Friends • English!\nFor students aged 12–15\nDate: April 5–9, 2027 (5 days, 4 nights)\nPlace: Green Hill Resort, Khao Yai\nActivities: drama, cooking class, jungle walk, English quiz show\nFee: 4,500 baht (includes meals and accommodation)\nEarly bird: 10% off if you register before March 1!\nRegister at the English Department office, Building 3.",
+    "stem": "Who is this advertisement for?",
+    "options": [
+     "Parents of young children",
+     "Teenagers who want to improve their English",
+     "Teachers of English",
+     "Tourists in Khao Yai"
+    ],
+    "answer": 2,
+    "explain": "“For students aged 12–15” และชื่อค่ายเป็นค่ายภาษาอังกฤษ"
+   },
+   {
+    "n": 18,
+    "part": "Part 2: Reading (20 items)",
+    "title": "Section F: An Advertisement (Items 17–20)",
+    "passage": "Directions: Read the advertisement and answer the questions.\nSUMMER ENGLISH CAMP 2027\nFun • Friends • English!\nFor students aged 12–15\nDate: April 5–9, 2027 (5 days, 4 nights)\nPlace: Green Hill Resort, Khao Yai\nActivities: drama, cooking class, jungle walk, English quiz show\nFee: 4,500 baht (includes meals and accommodation)\nEarly bird: 10% off if you register before March 1!\nRegister at the English Department office, Building 3.",
+    "stem": "How much will a student pay if he or she registers on February 20?",
+    "options": [
+     "4,500 baht",
+     "4,000 baht",
+     "4,050 baht",
+     "450 baht"
+    ],
+    "answer": 3,
+    "explain": "สมัครก่อน 1 มีนาคม ได้ส่วนลด 10%: 4,500 − 450 = 4,050 บาท"
+   },
+   {
+    "n": 19,
+    "part": "Part 2: Reading (20 items)",
+    "title": "Section F: An Advertisement (Items 17–20)",
+    "passage": "Directions: Read the advertisement and answer the questions.\nSUMMER ENGLISH CAMP 2027\nFun • Friends • English!\nFor students aged 12–15\nDate: April 5–9, 2027 (5 days, 4 nights)\nPlace: Green Hill Resort, Khao Yai\nActivities: drama, cooking class, jungle walk, English quiz show\nFee: 4,500 baht (includes meals and accommodation)\nEarly bird: 10% off if you register before March 1!\nRegister at the English Department office, Building 3.",
+    "stem": "Which activity is NOT mentioned in the advertisement?",
+    "options": [
+     "A quiz show",
+     "Cooking",
+     "Drama",
+     "Swimming"
+    ],
+    "answer": 4,
+    "explain": "กิจกรรมที่ระบุ: drama, cooking class, jungle walk, English quiz show ไม่มีว่ายน้ำ"
+   },
+   {
+    "n": 20,
+    "part": "Part 2: Reading (20 items)",
+    "title": "Section F: An Advertisement (Items 17–20)",
+    "passage": "Directions: Read the advertisement and answer the questions.\nSUMMER ENGLISH CAMP 2027\nFun • Friends • English!\nFor students aged 12–15\nDate: April 5–9, 2027 (5 days, 4 nights)\nPlace: Green Hill Resort, Khao Yai\nActivities: drama, cooking class, jungle walk, English quiz show\nFee: 4,500 baht (includes meals and accommodation)\nEarly bird: 10% off if you register before March 1!\nRegister at the English Department office, Building 3.",
+    "stem": "What does the word “accommodation” mean?",
+    "options": [
+     "a kind of food",
+     "a type of activity",
+     "a place to stay",
+     "a way to travel"
+    ],
+    "answer": 3,
+    "explain": "accommodation = ที่พัก เดาจากบริบทค่าย 5 วัน 4 คืน ที่ค่าสมัครรวมอาหารและ…"
+   }
+  ]
+ },
+ {
+  "id": "p3",
+  "name": "แบบฝึก Part 3: Writing",
+  "items": [
+   {
+    "n": 1,
+    "part": "Part 3: Writing (20 items)",
+    "title": "Section A: A Chart Description (Items 1–4)",
+    "passage": "Directions: Look at the chart. Then, choose the best word/words to complete the text.\nThe bar chart shows how 40 students in Class M.3/1 travel to school. Sixteen students (1) __________ to school by school bus, which is the largest group. The number of students who ride bicycles is (2) __________ than the number of students who walk. (3) __________ students come by car, while only a few take the train. (4) __________, the school bus is the most popular way to travel to school.",
+    "stem": "",
+    "options": [
+     "go",
+     "gone",
+     "going",
+     "goes"
+    ],
+    "answer": 1,
+    "explain": "ประธานพหูพจน์ (Sixteen students) + Present Simple ใช้ go (ข้อเท็จจริงที่เป็นปัจจุบัน)"
+   },
+   {
+    "n": 2,
+    "part": "Part 3: Writing (20 items)",
+    "title": "Section A: A Chart Description (Items 1–4)",
+    "passage": "Directions: Look at the chart. Then, choose the best word/words to complete the text.\nThe bar chart shows how 40 students in Class M.3/1 travel to school. Sixteen students (1) __________ to school by school bus, which is the largest group. The number of students who ride bicycles is (2) __________ than the number of students who walk. (3) __________ students come by car, while only a few take the train. (4) __________, the school bus is the most popular way to travel to school.",
+    "stem": "",
+    "options": [
+     "more high",
+     "high",
+     "higher",
+     "highest"
+    ],
+    "answer": 3,
+    "explain": "เปรียบเทียบสองสิ่งด้วย than ใช้ขั้นกว่า higher (ปั่นจักรยาน 7 คน มากกว่าเดิน 4 คน)"
+   },
+   {
+    "n": 3,
+    "part": "Part 3: Writing (20 items)",
+    "title": "Section A: A Chart Description (Items 1–4)",
+    "passage": "Directions: Look at the chart. Then, choose the best word/words to complete the text.\nThe bar chart shows how 40 students in Class M.3/1 travel to school. Sixteen students (1) __________ to school by school bus, which is the largest group. The number of students who ride bicycles is (2) __________ than the number of students who walk. (3) __________ students come by car, while only a few take the train. (4) __________, the school bus is the most popular way to travel to school.",
+    "stem": "",
+    "options": [
+     "Much",
+     "A little",
+     "Quite a few",
+     "Little"
+    ],
+    "answer": 3,
+    "explain": "students นับได้ ใช้ quantity word สำหรับคำนามนับได้: quite a few = ค่อนข้างมาก (10 คน) ส่วน much, a little, little ใช้กับนามนับไม่ได้"
+   },
+   {
+    "n": 4,
+    "part": "Part 3: Writing (20 items)",
+    "title": "Section A: A Chart Description (Items 1–4)",
+    "passage": "Directions: Look at the chart. Then, choose the best word/words to complete the text.\nThe bar chart shows how 40 students in Class M.3/1 travel to school. Sixteen students (1) __________ to school by school bus, which is the largest group. The number of students who ride bicycles is (2) __________ than the number of students who walk. (3) __________ students come by car, while only a few take the train. (4) __________, the school bus is the most popular way to travel to school.",
+    "stem": "",
+    "options": [
+     "Unless",
+     "In conclusion",
+     "However",
+     "Because"
+    ],
+    "answer": 2,
+    "explain": "ประโยคสุดท้ายสรุปภาพรวม ใช้คำเชื่อมสรุป In conclusion (ปี 68 ข้อ 26 ทดสอบคำเชื่อม However ในการบรรยายแผนภูมิ)"
+   },
+   {
+    "n": 5,
+    "part": "Part 3: Writing (20 items)",
+    "title": "Section B: A School Notice (Items 5–8)",
+    "passage": "Directions: Choose the best word/words to complete the notice.\nNOTICE TO ALL STUDENTS\nThe school library (5) __________ from March 10 to March 14 because new computers (6) __________. During this time, students can borrow books from the reading corner in Building 2. If you (7) __________ help finding a book, please ask Ms. Suda at the reading corner. Students who have library books at home should return them (8) __________ March 7.",
+    "stem": "",
+    "options": [
+     "will be closed",
+     "was closed",
+     "has closed",
+     "close"
+    ],
+    "answer": 1,
+    "explain": "ห้องสมุด “ถูกปิด” ในอนาคต (March 10–14) ใช้ Future Passive: will be + V3"
+   },
+   {
+    "n": 6,
+    "part": "Part 3: Writing (20 items)",
+    "title": "Section B: A School Notice (Items 5–8)",
+    "passage": "Directions: Choose the best word/words to complete the notice.\nNOTICE TO ALL STUDENTS\nThe school library (5) __________ from March 10 to March 14 because new computers (6) __________. During this time, students can borrow books from the reading corner in Building 2. If you (7) __________ help finding a book, please ask Ms. Suda at the reading corner. Students who have library books at home should return them (8) __________ March 7.",
+    "stem": "",
+    "options": [
+     "have installed",
+     "will install",
+     "will be installed",
+     "installing"
+    ],
+    "answer": 3,
+    "explain": "คอมพิวเตอร์ “ถูกติดตั้ง” (ประธานไม่ได้ทำกริยาเอง) ใช้ Passive: will be installed"
+   },
+   {
+    "n": 7,
+    "part": "Part 3: Writing (20 items)",
+    "title": "Section B: A School Notice (Items 5–8)",
+    "passage": "Directions: Choose the best word/words to complete the notice.\nNOTICE TO ALL STUDENTS\nThe school library (5) __________ from March 10 to March 14 because new computers (6) __________. During this time, students can borrow books from the reading corner in Building 2. If you (7) __________ help finding a book, please ask Ms. Suda at the reading corner. Students who have library books at home should return them (8) __________ March 7.",
+    "stem": "",
+    "options": [
+     "needed",
+     "needing",
+     "need",
+     "will need"
+    ],
+    "answer": 3,
+    "explain": "If-clause แบบที่ 1 (เป็นไปได้จริง): If + Present Simple, (ประโยคคำสั่ง/will) ห้ามใช้ will ใน if-clause"
+   },
+   {
+    "n": 8,
+    "part": "Part 3: Writing (20 items)",
+    "title": "Section B: A School Notice (Items 5–8)",
+    "passage": "Directions: Choose the best word/words to complete the notice.\nNOTICE TO ALL STUDENTS\nThe school library (5) __________ from March 10 to March 14 because new computers (6) __________. During this time, students can borrow books from the reading corner in Building 2. If you (7) __________ help finding a book, please ask Ms. Suda at the reading corner. Students who have library books at home should return them (8) __________ March 7.",
+    "stem": "",
+    "options": [
+     "by",
+     "in",
+     "at",
+     "since"
+    ],
+    "answer": 1,
+    "explain": "by + วันที่ = ภายใน/ไม่เกินวันนั้น (กำหนดส่ง) ส่วน in ใช้กับเดือน/ปี, at ใช้กับเวลา, since ใช้กับ Present Perfect"
+   },
+   {
+    "n": 9,
+    "part": "Part 3: Writing (20 items)",
+    "title": "Section C: A Restaurant Review (Items 9–13)",
+    "passage": "Directions: Choose the best word/words to complete the review.\nBaan Rim Nam is the (9) __________ restaurant in our town. I went there last weekend with my family. The restaurant is beside a river, and the view at sunset is (10) __________ beautiful that we took lots of photos. We sat at (11) __________ next to the window. The food was delicious, (12) __________ the service was a little slow because there were so many customers. If you go there on a weekend, I suggest (13) __________ a table in advance.",
+    "stem": "",
+    "options": [
+     "better",
+     "most good",
+     "good",
+     "best"
+    ],
+    "answer": 4,
+    "explain": "the + ขั้นสูงสุด: good → better → best (คำคุณศัพท์ไม่ปกติ)"
+   },
+   {
+    "n": 10,
+    "part": "Part 3: Writing (20 items)",
+    "title": "Section C: A Restaurant Review (Items 9–13)",
+    "passage": "Directions: Choose the best word/words to complete the review.\nBaan Rim Nam is the (9) __________ restaurant in our town. I went there last weekend with my family. The restaurant is beside a river, and the view at sunset is (10) __________ beautiful that we took lots of photos. We sat at (11) __________ next to the window. The food was delicious, (12) __________ the service was a little slow because there were so many customers. If you go there on a weekend, I suggest (13) __________ a table in advance.",
+    "stem": "",
+    "options": [
+     "such",
+     "too",
+     "very",
+     "so"
+    ],
+    "answer": 4,
+    "explain": "so + adjective + that (สวยมากจนกระทั่ง…) such ต้องตามด้วยคำนาม"
+   },
+   {
+    "n": 11,
+    "part": "Part 3: Writing (20 items)",
+    "title": "Section C: A Restaurant Review (Items 9–13)",
+    "passage": "Directions: Choose the best word/words to complete the review.\nBaan Rim Nam is the (9) __________ restaurant in our town. I went there last weekend with my family. The restaurant is beside a river, and the view at sunset is (10) __________ beautiful that we took lots of photos. We sat at (11) __________ next to the window. The food was delicious, (12) __________ the service was a little slow because there were so many customers. If you go there on a weekend, I suggest (13) __________ a table in advance.",
+    "stem": "",
+    "options": [
+     "a round wooden large table",
+     "a wooden large round table",
+     "a large round wooden table",
+     "a wooden round large table"
+    ],
+    "answer": 3,
+    "explain": "ลำดับคุณศัพท์: ขนาด (large) → รูปร่าง (round) → วัสดุ (wooden) → คำนาม (table)"
+   },
+   {
+    "n": 12,
+    "part": "Part 3: Writing (20 items)",
+    "title": "Section C: A Restaurant Review (Items 9–13)",
+    "passage": "Directions: Choose the best word/words to complete the review.\nBaan Rim Nam is the (9) __________ restaurant in our town. I went there last weekend with my family. The restaurant is beside a river, and the view at sunset is (10) __________ beautiful that we took lots of photos. We sat at (11) __________ next to the window. The food was delicious, (12) __________ the service was a little slow because there were so many customers. If you go there on a weekend, I suggest (13) __________ a table in advance.",
+    "stem": "",
+    "options": [
+     "because",
+     "so",
+     "or",
+     "but"
+    ],
+    "answer": 4,
+    "explain": "อาหารอร่อย (ข้อดี) แต่บริการช้า (ข้อเสีย) เป็นความขัดแย้ง ใช้ but"
+   },
+   {
+    "n": 13,
+    "part": "Part 3: Writing (20 items)",
+    "title": "Section C: A Restaurant Review (Items 9–13)",
+    "passage": "Directions: Choose the best word/words to complete the review.\nBaan Rim Nam is the (9) __________ restaurant in our town. I went there last weekend with my family. The restaurant is beside a river, and the view at sunset is (10) __________ beautiful that we took lots of photos. We sat at (11) __________ next to the window. The food was delicious, (12) __________ the service was a little slow because there were so many customers. If you go there on a weekend, I suggest (13) __________ a table in advance.",
+    "stem": "",
+    "options": [
+     "book",
+     "booked",
+     "to book",
+     "booking"
+    ],
+    "answer": 4,
+    "explain": "suggest + V-ing (คำกริยาที่ตามด้วย gerund เช่น enjoy, finish, suggest, look forward to ปี 66 ข้อ 26 looking forward to going)"
+   },
+   {
+    "n": 14,
+    "part": "Part 3: Writing (20 items)",
+    "title": "Section D: Grammar and Word Order (Items 14–20)",
+    "passage": "Directions: Choose the best answer.",
+    "stem": "Mount Everest is __________ mountain in the world.",
+    "options": [
+     "higher",
+     "high",
+     "more high",
+     "the highest"
+    ],
+    "answer": 4,
+    "explain": "เปรียบเทียบขั้นสูงสุด in the world ใช้ the + adj-est"
+   },
+   {
+    "n": 15,
+    "part": "Part 3: Writing (20 items)",
+    "title": "Section D: Grammar and Word Order (Items 14–20)",
+    "passage": "Directions: Choose the best answer.",
+    "stem": "There isn’t __________ milk left in the fridge. Can you buy some?",
+    "options": [
+     "many",
+     "any",
+     "a few",
+     "some"
+    ],
+    "answer": 2,
+    "explain": "ประโยคปฏิเสธ + นามนับไม่ได้ (milk) ใช้ any ส่วน many/a few ใช้กับนามนับได้"
+   },
+   {
+    "n": 16,
+    "part": "Part 3: Writing (20 items)",
+    "title": "Section D: Grammar and Word Order (Items 14–20)",
+    "passage": "Directions: Choose the best answer.",
+    "stem": "If it rains tomorrow, we __________ the football match.",
+    "options": [
+     "would cancelled",
+     "will cancel",
+     "cancelled",
+     "cancel"
+    ],
+    "answer": 2,
+    "explain": "If-clause แบบที่ 1: If + Present Simple, S + will + V1"
+   },
+   {
+    "n": 17,
+    "part": "Part 3: Writing (20 items)",
+    "title": "Section D: Grammar and Word Order (Items 14–20)",
+    "passage": "Directions: Choose the best answer.",
+    "stem": "It was __________ a hot day that we stayed indoors all afternoon.",
+    "options": [
+     "such",
+     "very",
+     "too",
+     "so"
+    ],
+    "answer": 1,
+    "explain": "such + a/an + adj + noun + that (a hot day เป็นนามวลี จึงใช้ such)"
+   },
+   {
+    "n": 18,
+    "part": "Part 3: Writing (20 items)",
+    "title": "Section D: Grammar and Word Order (Items 14–20)",
+    "passage": "Directions: Choose the best answer.",
+    "stem": "English __________ in many countries around the world.",
+    "options": [
+     "is speaking",
+     "is spoken",
+     "speaks",
+     "spoke"
+    ],
+    "answer": 2,
+    "explain": "ภาษาอังกฤษ “ถูกพูด” ใช้ Passive Present Simple: is/are + V3 (ตรงกับ blueprint: is/are + past participle)"
+   },
+   {
+    "n": 19,
+    "part": "Part 3: Writing (20 items)",
+    "title": "Section D: Grammar and Word Order (Items 14–20)",
+    "passage": "Directions: Choose the best answer.",
+    "stem": "I __________ at this school since 2023.",
+    "options": [
+     "studied",
+     "have studied",
+     "am study",
+     "study"
+    ],
+    "answer": 2,
+    "explain": "since + จุดเวลาเริ่มต้น ใช้ Present Perfect: have/has + V3"
+   },
+   {
+    "n": 20,
+    "part": "Part 3: Writing (20 items)",
+    "title": "Section D: Grammar and Word Order (Items 14–20)",
+    "passage": "Directions: Choose the best answer.",
+    "stem": "Which sentence has the correct word order?",
+    "options": [
+     "She always goes to school by bus.",
+     "She goes to school always by bus.",
+     "She goes always to school by bus.",
+     "Always she goes to school by bus."
+    ],
+    "answer": 1,
+    "explain": "adverb of frequency (always) วางหน้ากริยาแท้ (goes) และลำดับ ประธาน + กริยา + สถานที่ + วิธีการ (ต2.2 การลำดับคำตามโครงสร้างประโยคภาษาอังกฤษ)"
+   }
+  ]
+ }
+]
