@@ -13,6 +13,10 @@
 | `boss2.png` | โกเลมน้ำแข็งโบราณ | 1024×1024 โปร่งใส หันขวา |
 | `boss3.png` | อสูรปีกเพลิง | 1024×1024 โปร่งใส หันขวา |
 | `boss4.png` | ลิชแห่งพายุ | 1024×1024 โปร่งใส หันขวา |
+| `boss1b.png` | ราชาสไลม์หนองมรณะ (บอสคลาสสิก ด่าน 1) | 1024×1024 โปร่งใส หันขวา |
+| `boss2b.png` | ปูเกราะน้ำแข็ง (ด่าน 2) | 1024×1024 โปร่งใส หันขวา |
+| `boss3b.png` | มังกรลาวาโลกันตร์ (ด่าน 3) | 1024×1024 โปร่งใส หันขวา |
+| `boss4b.png` | นกฮูกอสนีบาต (ด่าน 4) | 1024×1024 โปร่งใส หันขวา |
 
 ตัวละครนักเรียนไม่ต้องทำ (นักเรียนแต่งสีเอง) ส่วนของตกแต่งตัวละครดูไฟล์ `สเปกชิ้นส่วนตกแต่ง.md`
 
@@ -41,6 +45,10 @@ facing right, centered, transparent background, single creature only, original d
 - **boss2 โกเลมน้ำแข็งโบราณ:** `An ancient stone golem covered in jagged blue ice crystals, glowing cyan core in its chest, massive fists.`
 - **boss3 อสูรปีกเพลิง:** `A horned winged demon with a bone skull face, dark bat wings, glowing lava cracks on its body, sharp claws.`
 - **boss4 ลิชแห่งพายุ:** `A hooded skeletal lich in a tattered indigo robe with gold trim, holding a staff topped with a crackling lightning orb.`
+- **boss1b ราชาสไลม์หนองมรณะ:** `A huge toxic swamp slime with a rusted broken crown, three glowing yellow eyes, a jagged mouth full of teeth, bones sunk inside its dark green ooze.`
+- **boss2b ปูเกราะน้ำแข็ง:** `A giant armored crab with an ice-crystal spiked shell, one oversized raised claw, glowing eyestalks, steel-blue carapace.`
+- **boss3b มังกรลาวาโลกันตร์:** `A dark obsidian dragon with glowing lava cracks, curved horns, small wings, fire glowing in its open jaws.`
+- **boss4b นกฮูกอสนีบาต:** `A giant storm owl with wings spread, glowing electric yellow eyes, sharp talons gripping a branch, lightning crackling on its wings.`
 
 **เคล็ดลับ**
 - ถ้าพื้นหลังบอสไม่โปร่งใส พิมพ์เพิ่ม `remove the background, export as transparent PNG`
