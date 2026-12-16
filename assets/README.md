@@ -1,54 +1,51 @@
-# ภาพประกอบ Exam Raid (สไตล์พิกเซล 16-bit น่ารัก)
+# ภาพประกอบ Exam Raid (ฉากภาพวาดสวย + มอนสเตอร์พิกเซล)
 
-เกมวาดภาพพิกเซลในตัวอยู่แล้ว ไม่ต้องใส่อะไรก็เล่นได้
-ถ้าอยากได้ภาพสวยขึ้น ให้ GPT วาดแล้วอัปโหลดไฟล์ไว้ในโฟลเดอร์ `assets/` นี้ ชื่อไฟล์ต้องตรงตามตาราง เกมจะใช้ภาพนั้นแทนภาพในตัวทันที
+เกมวาดฉากและบอสในตัวอยู่แล้ว ไม่ต้องใส่อะไรก็เล่นได้
+ถ้าอยากได้ฉากสวยระดับเกม MMO 2D ให้ GPT วาดแล้วอัปโหลดไว้ในโฟลเดอร์ `assets/` นี้ ชื่อไฟล์ต้องตรงตามตาราง เกมจะใช้ภาพนั้นแทนทันที
 
 | ไฟล์ | ใช้ทำอะไร | ขนาดแนะนำ |
 |---|---|---|
-| `bg1.jpg` | ฉากด่านป่า (Part 1) | 1920×1080 แนวนอน |
-| `bg2.jpg` | ฉากด่านทะเล (Part 2) | 1920×1080 |
-| `bg3.jpg` | ฉากด่านภูเขาไฟ (Part 3) | 1920×1080 |
-| `bg4.jpg` | ฉากด่านท้องฟ้า (ด่านเสริม) | 1920×1080 |
-| `boss1.png` | ราชาสไลม์แห่งป่า | 1024×1024 พื้นหลังโปร่งใส หันขวา |
-| `boss2.png` | ราชาปูพายุ | 1024×1024 โปร่งใส หันขวา |
-| `boss3.png` | มังกรลาวาจอมงอแง | 1024×1024 โปร่งใส หันขวา |
-| `boss4.png` | นกฮูกสายฟ้า | 1024×1024 โปร่งใส หันขวา |
-| `class_warrior.png` … | ตัวละครแต่ละอาชีพ (ไม่แนะนำ ดูหมายเหตุ) | 512×512 โปร่งใส หันซ้าย |
+| `bg1.jpg` | ป่าเงาแห่งบทสนทนา (Part 1) | 1920×1080 แนวนอน |
+| `bg2.jpg` | ถ้ำน้ำแข็งแห่งการอ่าน (Part 2) | 1920×1080 |
+| `bg3.jpg` | ป้อมลาวาแห่งไวยากรณ์ (Part 3) | 1920×1080 |
+| `bg4.jpg` | ซากวิหารพายุ (ด่านเสริม) | 1920×1080 |
+| `boss1.png` | หมาป่าเงาพงไพร | 1024×1024 พื้นหลังโปร่งใส หันขวา |
+| `boss2.png` | โกเลมน้ำแข็งโบราณ | 1024×1024 โปร่งใส หันขวา |
+| `boss3.png` | อสูรปีกเพลิง | 1024×1024 โปร่งใส หันขวา |
+| `boss4.png` | ลิชแห่งพายุ | 1024×1024 โปร่งใส หันขวา |
 
-**หมายเหตุตัวละคร:** ตัวละครในเกมให้นักเรียนเลือกสีผม สีผิว สีชุดเองได้ ถ้าใส่ `class_*.png` ทุกคนในอาชีพนั้นจะหน้าตาเหมือนกันหมด จึงแนะนำให้ใช้ GPT วาดแค่ **ฉากกับบอส** ก็พอ
-
-## ข้อความคุมสไตล์ (ใส่ต้นทุก prompt ให้ภาพเข้าชุดกัน)
-
-```
-Cute 16-bit pixel art in the style of classic SNES-era RPGs, chunky visible pixels,
-limited soft pastel palette (about 24 colors), clean 1-pixel dark purple outline (#2b1d3c),
-simple 2-tone cel shading, kawaii proportions, cheerful and friendly, no text, no logo,
-no watermark, original design (not from any existing game).
-```
+ตัวละครนักเรียนไม่ต้องทำ (นักเรียนแต่งสีเอง) ส่วนของตกแต่งตัวละครดูไฟล์ `สเปกชิ้นส่วนตกแต่ง.md`
 
 ## Prompt ฉาก (bg1–bg4)
-
-ให้ฉากด้านซ้ายโล่งไว้ตั้งบอส ด้านขวาเว้นที่ให้ตัวละครยืน และครึ่งล่างไม่ต้องมีรายละเอียดมาก (กล่องคำถามจะทับ)
-
-- **bg1 ป่า:** `[style] Wide 16:9 side-view background of a sunny enchanted forest clearing, big round trees, mushrooms, flowers, soft clouds, light blue sky, open grassy ground, left side empty for a boss, calm and simple lower third.`
-- **bg2 ทะเล:** `[style] Wide 16:9 side-view background of a tropical beach at the edge of a stormy sea, sand, palm trees, rocks, waves, a few dark clouds with light rain, left side open, simple lower third.`
-- **bg3 ภูเขาไฟ:** `[style] Wide 16:9 side-view background of a cute volcano land at dusk, orange-purple sky, glowing lava rivers in the distance, dark rocks, small embers floating, left side open, simple lower third.`
-- **bg4 ท้องฟ้า:** `[style] Wide 16:9 side-view background of floating sky islands above the clouds, pastel sunset, small waterfalls, distant castle silhouette, left side open, simple lower third.`
+ใส่ข้อความนี้ต้นทุก prompt ฉาก:
+```
+Beautiful hand-painted 2D side-scrolling fantasy MMORPG background, rich atmospheric lighting,
+soft painterly brushwork, layered depth (foreground, midground, far background), slightly dark
+and mysterious mood suitable for teenagers, 16:9, no characters, no text, no logo, no UI,
+original design. Keep the left third fairly open (a boss stands there) and keep the lower
+third simple and darker (a question panel covers it).
+```
+- **bg1:** `A misty dark forest at night, giant twisted ancient trees, glowing fireflies, moonlight shafts through the canopy, hanging vines, blue-green fog.`
+- **bg2:** `A vast frozen ice cavern, huge glowing blue icicles hanging from the ceiling, crystal ice pillars, light beams from a crack above, snow floor, cold blue palette.`
+- **bg3:** `A volcanic fortress, dark stone towers with glowing windows, rivers of lava, a smoking volcano in the distance, ember particles, red-orange palette.`
+- **bg4:** `Ancient temple ruins during a thunderstorm, broken stone pillars and arches, floating rock fragments, lightning in dark clouds, rain, teal-grey palette.`
 
 ## Prompt บอส (boss1–boss4)
-
-ทุกตัว: `full body, facing right, centered, transparent background, single character only, chubby and cute but a little mischievous, big shiny eyes`
-
-- **boss1 ราชาสไลม์แห่งป่า:** `[style] A giant green jelly slime king with a tiny golden crown, leaf cape, blushing cheeks, small vine scepter, [ทุกตัว]`
-- **boss2 ราชาปูพายุ:** `[style] A big red crab king with one oversized claw, a seashell crown, little storm cloud floating above his head, [ทุกตัว]`
-- **boss3 มังกรลาวาจอมงอแง:** `[style] A round baby lava dragon with tiny wings, glowing orange belly, puffing a small smoke cloud, grumpy pout, [ทุกตัว]`
-- **boss4 นกฮูกสายฟ้า:** `[style] A fluffy purple thunder owl with huge round eyes, lightning-shaped feather tufts, tiny sparks around its wings, [ทุกตัว]`
+ใส่ต้นทุก prompt บอส:
+```
+Detailed 16-bit pixel art boss monster sprite, menacing and powerful but not gory, strong
+silhouette, limited palette with dithering, dark 1-pixel outline, glowing eyes, full body,
+facing right, centered, transparent background, single creature only, original design.
+```
+- **boss1 หมาป่าเงาพงไพร:** `A huge shadow wolf with thorny spikes along its back, glowing green eyes, dark purple fur, faint green runes on its shoulder.`
+- **boss2 โกเลมน้ำแข็งโบราณ:** `An ancient stone golem covered in jagged blue ice crystals, glowing cyan core in its chest, massive fists.`
+- **boss3 อสูรปีกเพลิง:** `A horned winged demon with a bone skull face, dark bat wings, glowing lava cracks on its body, sharp claws.`
+- **boss4 ลิชแห่งพายุ:** `A hooded skeletal lich in a tattered indigo robe with gold trim, holding a staff topped with a crackling lightning orb.`
 
 **เคล็ดลับ**
-- ถ้า GPT ทำพื้นหลังไม่โปร่งใส พิมพ์เพิ่มว่า `remove the background, export as transparent PNG`
-- ถ้าภาพออกมาเนียนเกินไปไม่เป็นพิกเซล เพิ่ม `low resolution pixel art upscaled with nearest neighbor, pixels must be clearly visible`
-- ถ้าบอสหันผิดด้าน ให้ขอ `flip horizontally so it faces right`
-- ทำให้ครบทุกตัวในแชตเดียวกัน แล้วบอก GPT ว่า `use the exact same style as the previous image` ภาพจะเข้าชุดกัน
+- ถ้าพื้นหลังบอสไม่โปร่งใส พิมพ์เพิ่ม `remove the background, export as transparent PNG`
+- ถ้าบอสหันผิดด้าน ขอ `flip horizontally so it faces right`
+- ทำทุกภาพในแชตเดียวกัน แล้วบอก `use the exact same style as the previous image` ภาพจะเข้าชุดกัน
 
 ## วิธีอัปโหลด
 1. เปิด https://github.com/rkawin240/exam-raid/tree/main/assets
