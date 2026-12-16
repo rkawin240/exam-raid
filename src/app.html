@@ -415,14 +415,20 @@ const CLASSES=[
  {id:"sage",th:"นักปราชญ์",wpn:5,atk:"ranged",fx:"light"},
  {id:"brawler",th:"นักสู้ค้อน",wpn:6,atk:"melee",fx:"smash"},
 ];
-const ASSETS={bg:{},boss:{},cls:{}};
+const ASSETS={bg:{},boss:{},cls:{},fx:{}};
+/* optional effect sprites: assets/fx_<name>.webp|png, drawn pointing RIGHT, transparent bg */
+const FX_SPR={fireball:70,acid:48,shard:64,bubble:46,feather:60,orb:48,dark:54,arrow:64,puddle:130,claw:120,impact:120};
+function applyFxSprites(){let css="";for(const[k,u]of Object.entries(ASSETS.fx)){const w=FX_SPR[k];if(!w||k==="claw"||k==="impact")continue;const r=(u.h/u.w)||1;
+ css+=`.${k==="puddle"?"puddle":"proj2."+k}{background:url("${u.src}") center/contain no-repeat!important;border:0!important;border-radius:0!important;clip-path:none!important;box-shadow:none!important;width:${w}px!important;height:${Math.round(w*r)}px!important}`}
+ let st=document.getElementById("fxspr");if(!st){st=document.createElement("style");st.id="fxspr";document.head.append(st)}st.textContent=css}
 function loadAssets(full){
  const tryImg=src=>new Promise(res=>{const i=new Image();i.onload=()=>res(i.naturalWidth?src:null);i.onerror=()=>res(null);i.src=src;setTimeout(()=>res(null),6000)});
  const tryAny=async(base,exts)=>{for(const e of exts){const u=await tryImg(base+e);if(u)return u}return null};
  const jobs=[];
  if(full)for(let k=1;k<=4;k++){jobs.push(tryAny(`assets/bg${k}`,[".webp",".jpg"]).then(u=>{if(u)ASSETS.bg[k]=u}));for(const s of["","b"])jobs.push(tryAny(`assets/boss${k}${s}`,[".webp",".png"]).then(u=>{if(u){ASSETS.boss[k+s]=u;return buildRig(k+s,u)}}))}
+ if(full)for(const k of Object.keys(FX_SPR))jobs.push(tryAny(`assets/fx_${k}`,[".webp",".png"]).then(u=>u&&new Promise(r=>{const i=new Image();i.onload=()=>{ASSETS.fx[k]={src:u,w:i.naturalWidth,h:i.naturalHeight};r()};i.onerror=r;i.src=u})));
  for(const c of CLASSES)jobs.push(tryImg(`assets/class_${c.id}.png`).then(u=>{if(u)ASSETS.cls[c.id]=u}));
- return Promise.all(jobs);
+ return Promise.all(jobs).then(applyFxSprites);
 }
 function avatarHTML(a){const c=CLASSES[(a&&a.w)|0]||CLASSES[0];if(ASSETS.cls[c.id])return `<img class="cimg" src="${ASSETS.cls[c.id]}" alt="" draggable="false">`;return `<img class="pxa" src="${heroURL(a)}" alt="" draggable="false">`}
 function randAvatar(){const r=a=>Math.floor(Math.random()*a.length);return{s:r(AV.skin),hc:r(AV.hairC),o:r(AV.outfit),h:r(AV.hair),t:r(AV.hat),w:r(CLASSES),e:r(AV.eyes)}}
@@ -832,7 +838,7 @@ function rigPart(n){return document.querySelector(`#boss .part[data-n="${n}"]`)}
 const ATK_NAME={wolf:"กระโดดตะปบ!",slime:"พ่นกรดพิษ!",golem:"ทุบพื้นน้ำแข็ง!",crab:"ก้ามบดขยี้!",demon:"ฝนอุกกาบาต!",dragon:"ลมหายใจลาวา!",lich:"สายฟ้าลูกโซ่!",owl:"พายุขนนกสายฟ้า!"};
 const animP=(e,kf,o)=>e?e.animate(kf,o).finished.catch(()=>{}):Promise.resolve();
 function fxDiv(cls,x,y,style=""){const sc=$("#scene");const d=el("div",{class:"bfx "+cls,style:`left:${x}px;top:${y}px;${style}`});sc.append(d);return d}
-function clawAt(x,y,color="#e8ffd0"){for(let i=0;i<3;i++){const d=fxDiv("claw",x+(i-1)*14,y,`--cc:${color}`);d.animate([{transform:"translate(-50%,-50%) rotate(28deg) scaleY(0)",opacity:1},{transform:"translate(-50%,-50%) rotate(28deg) scaleY(1)",opacity:1,offset:.45},{transform:"translate(-50%,-50%) rotate(28deg) scaleY(1.05)",opacity:0}],{duration:520,delay:i*45,easing:"ease-out"}).onfinish=()=>d.remove()}}
+function clawAt(x,y,color="#e8ffd0"){const cs=ASSETS.fx.claw;if(cs){const w=FX_SPR.claw,h=Math.round(w*cs.h/cs.w);const d=fxDiv("",x,y,`width:${w}px;height:${h}px;background:url("${cs.src}") center/contain no-repeat`);d.animate([{transform:"translate(-50%,-50%) scale(.6)",opacity:0,clipPath:"inset(0 0 100% 0)"},{transform:"translate(-50%,-50%) scale(1)",opacity:1,clipPath:"inset(0 0 0 0)",offset:.35},{transform:"translate(-50%,-50%) scale(1.08)",opacity:0,clipPath:"inset(0 0 0 0)"}],{duration:560,easing:"ease-out"}).onfinish=()=>d.remove();return}for(let i=0;i<3;i++){const d=fxDiv("claw",x+(i-1)*14,y,`--cc:${color}`);d.animate([{transform:"translate(-50%,-50%) rotate(28deg) scaleY(0)",opacity:1},{transform:"translate(-50%,-50%) rotate(28deg) scaleY(1)",opacity:1,offset:.45},{transform:"translate(-50%,-50%) rotate(28deg) scaleY(1.05)",opacity:0}],{duration:520,delay:i*45,easing:"ease-out"}).onfinish=()=>d.remove()}}
 function boltAt(x0,y0,x1,y1,color="#bff4ff"){const sc=$("#scene");const W=sc.clientWidth,H=sc.clientHeight;const ns="http://www.w3.org/2000/svg";const s=document.createElementNS(ns,"svg");s.setAttribute("class","bfx bolt");s.setAttribute("viewBox",`0 0 ${W} ${H}`);s.style.cssText=`left:0;top:0;width:${W}px;height:${H}px`;
  let pts=[[x0,y0]];const n=7;for(let i=1;i<n;i++){const t=i/n;pts.push([x0+(x1-x0)*t+(Math.random()-.5)*50,y0+(y1-y0)*t+(Math.random()-.5)*20])}pts.push([x1,y1]);
  const pl=document.createElementNS(ns,"polyline");pl.setAttribute("points",pts.map(p=>p.join(",")).join(" "));pl.setAttribute("fill","none");pl.setAttribute("stroke",color);pl.setAttribute("stroke-width","5");pl.setAttribute("stroke-linejoin","round");s.append(pl);
@@ -847,7 +853,6 @@ async function bossAttack2(targets,full){
  const pids=full?Object.keys(H.cards):targets;
  const pts=pids.map(pid=>H.cards[pid]).filter(Boolean).map(c=>({x:+c.dataset.cx,y:+c.dataset.cy}));
  if(!pts.length)return;
- floatText(bp.mx,bp.my-40,ATK_NAME[kind]||"โจมตี!","#ffd0d8",1.3,1400);
  const head=rigPart("head"),tail=rigPart("tail"),wl=rigPart("wingL")||rigPart("wing"),wr=rigPart("wingR"),arm=rigPart("arm")||rigPart("claw")||rigPart("staff"),armL=rigPart("armL");
  const each=async(fn,gap=70)=>Promise.all(pts.map((p,i)=>sleep(i*gap).then(()=>fn(p,i))));
  const party=pts.reduce((a,p)=>({x:a.x+p.x/pts.length,y:a.y+p.y/pts.length}),{x:0,y:0});
@@ -1264,7 +1269,8 @@ const FX={cv:null,ctx:null,parts:[],amb:"",raf:0,w:0,h:0,
    else if(p.kind==="spark"){const a=Math.sin(p.life/p.max*Math.PI);c.globalAlpha=a*.8;c.fillStyle="#fff";const z=Math.round(p.size*1.5);c.fillRect(Math.round(p.x),Math.round(p.y),z,z)}
    keep.push(p)}
   c.globalAlpha=1;this.parts=keep}
-};
+};{const _b=FX.burst;FX.burst=function(x,y,col,n,...a){const im=ASSETS.fx.impact;if(im&&(n??18)>=12&&$("#scene")){const w=FX_SPR.impact,h=Math.round(w*im.h/im.w);const d=fxDiv("",x,y,`width:${w}px;height:${h}px;background:url("${im.src}") center/contain no-repeat`);d.animate([{transform:"translate(-50%,-50%) scale(.3) rotate(0deg)",opacity:1},{transform:"translate(-50%,-50%) scale(1.15) rotate(25deg)",opacity:0}],{duration:420,easing:"ease-out"}).onfinish=()=>d.remove()}return _b.call(this,x,y,col,n,...a)}}
+
 window.addEventListener("resize",()=>{FX.resize();if(H.G&&$("#scene"))placeParty()});
 /* ---------- build scene ---------- */
 function renderPlay(box,animate){
