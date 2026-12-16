@@ -352,9 +352,10 @@ body.pxq .passage,body.pxq .stem,body.pxq .opt>span:not(.num):not(.cnt),body.pxq
 #scene.reading::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#141836f2,#07081af8);z-index:55;pointer-events:none}
 #scene.reading .qp2{z-index:60;top:5.2em;bottom:1em;max-height:none;width:min(1800px,96%);font-size:1.22em;transition:none}
 #scene.reading .qp2 .passage{font-size:1.25em;line-height:1.55}
+#scene.reading .qp2.shortp .passage{font-size:1.75em;line-height:1.6;padding-top:1.2em}
 #scene.reading .qp2.two .passage{flex-basis:58%}#scene.reading .qp2.two .qright{flex-basis:42%}
 #scene.reading .centerhud,#scene.reading .righthud{z-index:61}
-#scene.reading .bosshud,#scene.reading .roster{visibility:hidden}
+#scene.reading .bosshud,#scene.reading .roster,#scene.reading .top3,#scene.reading .party2,#scene.reading #boss,#scene.reading .topdmg{visibility:hidden}
 /* ===== v7 decoration ===== */
 .pxframe{border:0!important;border-radius:0!important;background:linear-gradient(180deg,#1f2150f2,#121330f7)!important;box-shadow:0 -4px 0 #f2c14e,0 4px 0 #9a6414,-4px 0 0 #f2c14e,4px 0 0 #9a6414,0 -8px 0 #0b0b1e,0 8px 0 #0b0b1e,-8px 0 0 #0b0b1e,8px 0 0 #0b0b1e,-4px -4px 0 #0b0b1e,4px -4px 0 #0b0b1e,-4px 4px 0 #0b0b1e,4px 4px 0 #0b0b1e,10px 14px 0 4px #0006,inset 0 0 0 2px #ffffff10!important}
 button.primary{box-shadow:0 4px 0 #a35f00,0 6px 0 #0006;border-radius:8px;text-shadow:0 1px 0 #fff6}
@@ -425,6 +426,15 @@ table.stats .bar{display:inline-block;min-width:60px;padding:2px 6px;background:
 @keyframes conf{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),110vh) rotate(var(--r))}}
 @media (max-width:900px){.end-board{grid-template-columns:1fr}}
 
+
+body.cleanfont{--px:Mitr,Sarabun,Tahoma,sans-serif;--px2:Mitr,Sarabun,Tahoma,sans-serif}
+body.cleanfont .logo,body.cleanfont .et-big{letter-spacing:0}
+.timer.paused{animation:pzblink 1s steps(2) infinite}
+.timer.hold::after{content:"READING"!important}
+.timer.paused::after{content:"PAUSED";position:absolute;top:100%;margin-top:.25em;font-family:var(--px2);font-size:.32em;color:#ffe9a8;background:#0b0b1ecc;padding:.2em .5em;white-space:nowrap}
+@keyframes pzblink{50%{filter:brightness(.55)}}
+.p-timer.paused>div{background:#8fb8ff!important}
+.p-timer.paused{overflow:visible!important;margin-bottom:1.1rem}.p-timer.paused::after{content:"⏸ PAUSED";position:absolute;left:0;right:0;top:100%;text-align:center;font-size:.8rem;color:#8fb8ff;margin-top:2px}.p-timer{position:relative}
 </style>
 </head>
 <body>
@@ -1028,7 +1038,7 @@ function netBadge(c,elm){if(!c)return;const set=ok=>{elm.textContent=ok?"● Onl
    HOST (teacher / projector)
    ==================================================================== */
 const H={client:null,G:null,pubT:0,pubPending:false,timerI:null,bots:{},anim:false};
-const CFG_DEF={bossMode:"random",timeMode:"auto",timeMul:1,fixed:30,hearts:3,counter:0.4,revive:2,hp:1,shuffle:false,explain:true,autoReveal:true,readMode:"long",pxq:false,phoneQ:true,sound:true,stageSel:{}};
+const CFG_DEF={bossMode:"random",timeMode:"auto",timeMul:1,fixed:30,hearts:3,counter:0.4,revive:2,hp:1,shuffle:false,explain:true,autoReveal:true,readMode:"long",readHold:true,font:"pixel",pxq:false,phoneQ:true,sound:true,stageSel:{}};
 function loadCfg(){let c={};try{c=JSON.parse(localStorage.getItem("onetraid_cfg")||"{}")||{}}catch(e){}return{...CFG_DEF,...c,stageSel:{...(c.stageSel||{})}}}
 function saveCfg(){try{localStorage.setItem("onetraid_cfg",JSON.stringify(H.G.cfg))}catch(e){}saveHost()}
 function applyCfg(){const c=H.G.cfg||(H.G.cfg=loadCfg());RULES.hearts=clamp(c.hearts|0,1,5);RULES.counterBelow=+c.counter||0;RULES.reviveStreak=clamp(c.revive|0,1,5);RULES.reviveHearts=Math.min(2,RULES.hearts);RULES.hpMul=+c.hp||1;SFX.on=c.sound!==false;H.G.timeMul=+c.timeMul||1}
@@ -1092,7 +1102,7 @@ function publicState(){
    ...(last&&G.phase!=="question"?{c:last.c?1:0,d:last.d,lh:last.lh,rv:last.rv?1:0,a:last.a?toDisp(G.qi,last.a):0,gn:last.gain?1:0}:{})};
  }
  const S={v:1,code:G.code,phase:G.phase,set:G.setId,setName:(getSet(G.setId)||{}).name,qi:G.qi,total:G.order.length,
-  item:G.qi>=0?G.order[G.qi]:-1,rem:G.phase==="question"?Math.max(0,G.qStart+G.qDur-Date.now()):0,dur:G.qDur,res,
+  item:G.qi>=0?G.order[G.qi]:-1,rem:G.phase==="question"?Math.max(0,G.qStart+G.qDur-(G.paused?G.pauseAt:Date.now())):0,pz:G.phase==="question"&&G.paused?1:0,fn:G.cfg&&G.cfg.font==="clean"?1:0,dur:G.qDur,res,
   boss:G.boss?{i:G.boss.idx,hp:G.boss.hp,max:G.boss.max}:null,stg:G.boss&&G.stages?{i:G.boss.stage,n:G.stages.length,name:themeOf(G.boss.stage).name,boss:themeOf(G.boss.stage).boss.name}:null,bd:G.bossesDefeated,np:Object.keys(G.players).length,H:RULES.hearts,RV:RULES.reviveStreak,CB:RULES.counterBelow,pq:G.cfg&&G.cfg.phoneQ===false?0:1,perm:G.qi>=0?permOf(G.qi):null};
  if(G.lastReveal&&(G.phase==="reveal"||G.phase==="board"))S.rv={ans:toDisp(G.qi,G.lastReveal.ans),counter:G.lastReveal.counter?1:0,acc:G.lastReveal.acc,killed:G.lastReveal.killed?1:0};
  return S;
@@ -1120,7 +1130,7 @@ function hostOnMsg(d){
  if(d.t==="ans"){
   const p=G.players[d.pid];if(!p||G.phase!=="question"||d.qi!==G.qi||p.answers[G.qi])return;
   const da=d.a|0;if(da<1||da>4)return;const pm=permOf(G.qi),a=pm?pm[da-1]:da;
-  const t=Date.now()-G.qStart;if(t>G.qDur+1500)return;
+  const t=(G.paused?G.pauseAt:Date.now())-G.qStart;if(t>G.qDur+1500)return;
   p.answers[G.qi]={a,t,d:da};
   const card=H.cards&&H.cards[d.pid];if(card)card.classList.add("ans");
   SFX.tick();updateCounts();publish();
@@ -1140,7 +1150,7 @@ function timeFor(item,prev){
 }
 function computeStages(set){
  const items=set.items,n=items.length,base={mock:0,p1:0,p2:1,p3:2}[set.id]||0,out=[];
- if(set.id==="mock"){let cur=null;items.forEach((it,i)=>{const key=it.part.split(":")[0];if(!cur||cur.key!==key){cur={key,start:i,end:i+1};out.push(cur)}else cur.end=i+1})}
+ if(set.id==="mock"||set.id==="quick"){let cur=null;items.forEach((it,i)=>{const key=it.part.split(":")[0];if(!cur||cur.key!==key){cur={key,start:i,end:i+1};out.push(cur)}else cur.end=i+1})}
  else{const target=Math.ceil(n/3);let cur={start:0,end:0};out.push(cur);items.forEach((it,i)=>{const newGroup=i>0&&items[i-1].title!==it.title;if(newGroup&&cur.end-cur.start>=target-1&&out.length<3){cur={start:i,end:i};out.push(cur)}cur.end=i+1})}
  return out.map((s,k)=>({start:s.start,end:s.end,theme:(base+k)%THEMES.length}));
 }
@@ -1173,19 +1183,22 @@ function hostNext(){
 function hostStartQuestion(){
  const G=H.G,set=getSet(G.setId),item=set.items[G.order[G.qi]],prev=G.qi>0?set.items[G.order[G.qi-1]]:null;
  G.perms=G.perms||{};if(G.cfg&&G.cfg.shuffle&&!G.perms[G.qi]){const a=item.options.map((_,i)=>i+1);for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}G.perms[G.qi]=a}
- H.reading=readFirst(item);G.phase="question";G.qDur=timeFor(item,prev)*1000;G.qStart=Date.now();G.lastReveal=null;
+ H.reading=readFirst(item);G.phase="question";G.qDur=timeFor(item,prev)*1000;G.qStart=Date.now();G.paused=false;G.hold=false;if(H.reading&&(!G.cfg||G.cfg.readHold!==false)){G.paused=true;G.hold=true;G.pauseAt=G.qStart}G.lastReveal=null;
  renderHost();publish(true);hostRunTimer();
 }
 function hostRunTimer(){
  clearInterval(H.timerI);
  H.timerI=setInterval(()=>{
   const G=H.G;if(G.phase!=="question"){clearInterval(H.timerI);return}
-  const rem=G.qStart+G.qDur-Date.now();
+  const rem=G.qStart+G.qDur-(G.paused?G.pauseAt:Date.now());const tw=$("#h-timer");if(tw){tw.classList.toggle("paused",!!G.paused);tw.classList.toggle("hold",!!G.hold)}if(G.paused)return;
   const t=$("#h-timer");if(t){const s=Math.max(0,Math.ceil(rem/1000));t.querySelector("span").textContent=s;t.style.setProperty("--p",clamp(rem/G.qDur*100,0,100)+"%");if(s<=5&&s>0&&rem%1000>750)SFX.tick()}
   if(rem<=0){clearInterval(H.timerI);hostReveal()}
  },250);
  botsAct();
 }
+function setPause(on){const G=H.G;if(G.phase!=="question"||!!G.paused===on)return;const now=Date.now();if(on){G.paused=true;G.pauseAt=now}else{G.qStart+=now-G.pauseAt;G.paused=false;G.hold=false}
+ const b=$("#btn-pause");if(b)b.textContent=G.paused?"▶ Resume":"⏸ Pause";const tw=$("#h-timer");if(tw)tw.classList.toggle("paused",!!G.paused);publish(true)}
+function togglePause(){setPause(!H.G.paused)}
 function addTime(sec){const G=H.G;if(G.phase!=="question")return;G.qDur+=sec*1000;publish(true)}
 function hostReveal(){
  const G=H.G;if(G.phase!=="question")return;clearInterval(H.timerI);
@@ -1269,9 +1282,9 @@ function topbar(){
  );
  return bar;
 }
-function readFirst(item){const m=(H.G.cfg&&H.G.cfg.readMode)||"long";if(m==="always")return true;if(m==="off")return false;return !!item.img||((item.passage||"").length+(item.stem||"").length)>=420}
-function applyReading(){const sc=$("#scene"),on=!!H.reading&&H.G&&H.G.phase==="question";if(sc)sc.classList.toggle("reading",on);const b=$("#btn-read");if(b)b.textContent=on?"⚔️ Battle view":"📖 Read view";document.body.classList.toggle("pxq",!!(H.G&&H.G.cfg&&H.G.cfg.pxq))}
-function toggleReading(){H.reading=!H.reading;applyReading();SFX.on&&SFX.click&&SFX.click()}
+function readFirst(item){const m=(H.G.cfg&&H.G.cfg.readMode)||"long";if(m==="always")return true;if(m==="off")return false;if(m==="passage")return !!(item.passage||item.img);return !!item.img||((item.passage||"").length+(item.stem||"").length)>=420}
+function applyReading(){const sc=$("#scene"),on=!!H.reading&&H.G&&H.G.phase==="question";if(sc)sc.classList.toggle("reading",on);const b=$("#btn-read");if(b)b.textContent=on?"⚔️ Battle view":"📖 Read view";document.body.classList.toggle("pxq",!!(H.G&&H.G.cfg&&H.G.cfg.pxq));document.body.classList.toggle("cleanfont",!!(H.G&&H.G.cfg&&H.G.cfg.font==="clean"))}
+function toggleReading(){H.reading=!H.reading;applyReading();if(!H.reading&&H.G.hold)setPause(false);SFX.on&&SFX.click&&SFX.click()}
 function renderHost(animate){const r=renderHost0(animate);try{$("#host").dataset.ph=H.G.phase}catch(e){}try{applyReading()}catch(e){}return r}
 function renderHost0(animate){
  const G=H.G,box=$("#host");box.innerHTML="";H.cards={};H.chips={};H.animTok=(H.animTok||0)+1;H.anim=false;
@@ -1385,7 +1398,7 @@ function renderPlay(box,animate){
  const top3=ps.slice().sort((a,b)=>b.score-a.score).slice(0,3).filter(p=>p.score>0);
  sc.append(el("div",{class:"centerhud"},
   el("div",{class:"qno"},`Q ${G.qi+1} / ${G.order.length}`),
-  G.phase==="question"?el("div",{class:"timer big",id:"h-timer"},el("span",{},Math.ceil((G.qStart+G.qDur-Date.now())/1000))):null,
+  G.phase==="question"?el("div",{class:"timer big"+(G.paused?" paused":""),id:"h-timer"},el("span",{},Math.ceil((G.qStart+G.qDur-(G.paused?G.pauseAt:Date.now()))/1000))):null,
   top3.length?el("div",{class:"top3"},"👑 "+top3.map(p=>`${p.name} ${p.score.toLocaleString()}`).join("  /  ")):null));
  sc.append(el("div",{class:"righthud",id:"h-count2"}));
  // party
@@ -1442,7 +1455,9 @@ function openSettings(done){
   box.append(el("h3",{},"Display"));
   box.append(tog("Shuffle answer options","shuffle","Stops copying · CSV still uses the original option numbers"));
   box.append(tog("Show questions on phones","phoneQ","Off = phones show only colored 1–4 buttons; students read the big screen"));
-  box.append(seg("Big reading view first","readMode",[["off","Off"],["long","Long passages"],["always","Always"]],"Starts the question as a full-screen reading page. Press R or the Read/Battle button to switch views; answers still come in."));
+  box.append(seg("Font style","font",[["pixel","Pixel 8-bit"],["clean","Clean"]],"Changes menus, buttons and labels on the big screen and phones"));
+   box.append(seg("Big reading view first","readMode",[["off","Off"],["long","Long passages"],["passage","Every passage"],["always","Always"]],"Starts the question as a full-screen reading page. Press R or the Read/Battle button to switch views."));
+   box.append(tog("Timer waits while reading","readHold","The clock starts when you switch to Battle view (R). Press P any time to pause or resume."));
    box.append(tog("Pixel font for passages","pxq","Off = passages and options use a plain font that is easier to read"));
    box.append(tog("Show answer explanations","explain"));
   box.append(tog("Auto-reveal when everyone has answered","autoReveal"));
@@ -1452,7 +1467,7 @@ function openSettings(done){
 }
 function buildQPanel(item,R){
  const G=H.G,hasP=!!(item.passage||item.img);
- const qp=el("div",{class:"qp2"+(hasP?" two":""),id:"qp"});
+ const qp=el("div",{class:"qp2"+(hasP?" two":"")+(hasP&&!item.img&&(item.passage||"").length<420?" shortp":""),id:"qp"});
  if(hasP){const ps=el("div",{class:"passage"});ps.innerHTML=blankHTML(item.passage,item.stem?-1:item.n);if(item.img)ps.append(el("img",{src:IMGS[item.img],alt:"chart"}));qp.append(ps)}
  const right=el("div",{class:"qright"});
  right.append(el("div",{class:"ptitle"},`${item.part.replace(/\s*\(.*\)/,"")} · ${item.title.replace(/\s*\(.*\)/,"")}`));
@@ -1466,7 +1481,7 @@ function buildQPanel(item,R){
  right.append(opts);
  if(R&&(G.cfg?G.cfg.explain!==false:true))right.append(el("div",{class:"explain"},el("b",{},`Answer ${toDisp(G.qi,R.ans)}. ${item.options[R.ans-1]}  `),el("span",{},item.explain||"")));
  const ctr=el("div",{class:"row ctr"});
- if(G.phase==="question")ctr.append(el("button",{id:"btn-read",onclick:toggleReading},H.reading?"⚔️ Battle view":"📖 Read view"),el("span",{class:"kbd"},"R"),el("button",{onclick:()=>addTime(10)},"+10 sec"),el("button",{class:"primary",onclick:hostReveal},"REVEAL ▶"),el("span",{class:"muted"},el("span",{class:"kbd"},"Space")));
+ if(G.phase==="question")ctr.append(el("button",{id:"btn-pause",onclick:togglePause},G.paused?"▶ Resume":"⏸ Pause"),el("span",{class:"kbd"},"P"),el("button",{id:"btn-read",onclick:toggleReading},H.reading?"⚔️ Battle view":"📖 Read view"),el("span",{class:"kbd"},"R"),el("button",{onclick:()=>addTime(10)},"+10 sec"),el("button",{class:"primary",onclick:hostReveal},"REVEAL ▶"),el("span",{class:"muted"},el("span",{class:"kbd"},"Space")));
  else if(G.phase==="reveal")ctr.append(el("button",{class:"primary",id:"btn-next",onclick:()=>{if(!H.anim)hostNext()}},"RANKING ▶"),el("span",{class:"muted"},`Class accuracy ${Math.round(R.acc*100)}%`));
  right.append(ctr);qp.append(right);
  return qp;
@@ -1493,7 +1508,7 @@ function fitScene(){const sc=$("#scene");if(!sc)return 16;const W=sc.clientWidth
 function placeParty(){
  const sc=$("#scene"),layer=$("#party2");if(!sc||!layer)return;
  fitRig();const fs=fitScene(),W=sc.clientWidth,Hh=sc.clientHeight,list=[...layer.children].filter(e=>e.classList.contains("ch")),n=list.length;
- const qp=$("#qp"),bottom=(qp?qp.offsetTop:Hh-90)-16,top=Hh*0.2,band=Math.max(120,bottom-top);
+ const qp=$("#qp"),rd=sc.classList.contains("reading");if(rd)sc.classList.remove("reading");const qTop=qp?qp.offsetTop:Hh-90;if(rd)sc.classList.add("reading");const bottom=qTop-16,top=Hh*0.2,band=Math.max(120,bottom-top);
  const bw=$("#boss");if(bw){bw.style.height=Math.max(140,bottom-Hh*0.06+20)+"px";bw.style.top=Hh*0.06+"px"}
  if(!n)return;
  const rows=n<=10?1:n<=24?2:3,per=Math.ceil(n/rows);
@@ -1712,7 +1727,8 @@ function exportStudentsCSV(){
 }
 document.addEventListener("keydown",e=>{
  if(!H.G||document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
- if(e.code==="KeyR"&&H.G.phase==="question"){e.preventDefault();toggleReading();return}
+ if(e.code==="KeyP"&&H.G.phase==="question"){e.preventDefault();togglePause();return}
+  if(e.code==="KeyR"&&H.G.phase==="question"){e.preventDefault();toggleReading();return}
   if(e.code==="Space"){e.preventDefault();const G=H.G;if(G.phase==="question")hostReveal();else if((G.phase==="reveal"&&!H.anim)||G.phase==="board")hostNext()}
  if(e.code==="KeyF"&&!e.repeat){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}
 });
@@ -1770,8 +1786,9 @@ function pOnState(S){
  const key=S.phase+":"+S.qi;
  if(S.phase==="question"&&me&&me.ans)P.picked[S.qi]=me.ans;
  if(key!==P.lastPhaseKey||S.phase==="lobby"||S.phase==="board"||S.phase==="end"){P.lastPhaseKey=key;pRender()}
- else pHeader();
+ else{pHeader();if(S.phase==="question"&&prevS&&(prevS.pz!==S.pz||prevS.dur!==S.dur))pTimerUpd(S)}
 }
+function pTimerUpd(S){const tb=document.querySelector(".p-timer");if(!tb)return;clearInterval(P.timerI);tb.classList.toggle("paused",!!S.pz);const deadline=Date.now()+S.rem;const f=()=>{tb.firstChild.style.width=clamp((deadline-Date.now())/S.dur*100,0,100)+"%"};f();if(!S.pz)P.timerI=setInterval(()=>{f();if(deadline<=Date.now())clearInterval(P.timerI)},250)}
 function pHeaderEl(){
  const S=P.S,me=S.res[P.pid]||{h:RULES.hearts,g:0,s:0,r:0};
  const av=el("div",{class:"av"});av.innerHTML=avatarHTML(P.av);
@@ -1794,6 +1811,7 @@ function pRender(){
   box.append(el("div",{class:"card center",style:"gap:10px;padding:24px"},el("div",{class:"bigmsg"},S.bd?`VICTORY! Bosses defeated: ${S.bd} `:"End game"),el("div",{},`Your total damage `,el("b",{style:"color:var(--gold)"},(me.s||0).toLocaleString())),el("div",{class:"muted"},`Rank ${me.r||"-"} of ${S.np} `)));
   return;
  }
+ document.body.classList.toggle("cleanfont",S.fn===1);
  if(S.phase==="intro"&&S.stg){
   box.append(el("div",{class:"card center",style:"gap:8px;padding:28px"},el("div",{class:"muted"},`Stage ${S.stg.i+1}/${S.stg.n}`),el("div",{class:"bigmsg"},S.stg.name),el("div",{style:"color:var(--red)"},`Boss: ${S.stg.boss}`),el("div",{class:"muted"},"Get ready! The first question is coming")));
   return;
@@ -1808,8 +1826,8 @@ function pRender(){
  }else read.append(el("div",{class:"pq-look"},"👀 Read the big screen, then choose"));
  if(S.phase==="question"){
   box.classList.add("qmode");if(!showQ)box.classList.add("noq");
-  const deadline=Date.now()+S.rem;const tb=el("div",{class:"p-timer"},el("div",{style:"width:100%"}));
-  P.timerI=setInterval(()=>{const r=deadline-Date.now();tb.firstChild.style.width=clamp(r/S.dur*100,0,100)+"%";if(r<=0)clearInterval(P.timerI)},250);
+  const deadline=Date.now()+S.rem;const tb=el("div",{class:"p-timer"+(S.pz?" paused":"")},el("div",{style:`width:${clamp(S.rem/S.dur*100,0,100)}%`}));
+  if(!S.pz)P.timerI=setInterval(()=>{const r=deadline-Date.now();tb.firstChild.style.width=clamp(r/S.dur*100,0,100)+"%";if(r<=0)clearInterval(P.timerI)},250);
   const picked=P.picked[S.qi];
   const short=!showQ||pm.every(oi=>(item.options[oi-1]||"").length<=18);
   const opts=el("div",{class:"opts"+(short?" g2":"")});
