@@ -2948,8 +2948,8 @@ const HERO_FR={
 };
 function heroLayers(a){
  const skin=AV.skin[a.s|0]||AV.skin[0],hair=AV.hairC[a.hc|0]||AV.hairC[0],o=AV.outfit[a.o|0]||AV.outfit[0],ac=AV.accC[a.ac|0]||AV.accC[0];
- const T=c=>({d:shade(c,-.38),m:c,l:shade(c,.38)});
- const BC={O:H_OUT,S:skin,s:shade(skin,-.16),L:shade(skin,.3),R:shade(skin,-.35),M:"#a8424f",Z:"#ff9fb0",C:o,c:shade(o,-.32),K:shade(o,.3),P:"#3b3553",p:"#2a2540",B:"#8B5A3C",b:"#4E3826",Y:"#ffd166"};
+ const T=c=>({d:shade(c,-.38),m:c,l:c}); // standard: max 2 shades per material
+ const BC={O:H_OUT,S:skin,s:shade(skin,-.2),L:skin,R:shade(skin,-.2),M:"#a8424f",Z:"#ff9fb0",C:o,c:shade(o,-.32),K:o,P:"#3b3553",p:"#2a2540",B:"#8B5A3C",b:"#4E3826",Y:"#ffd166"};
  const mk=f=>{const g=new Pix(HFW,HFW);const put=(x,y,c)=>g.set(x+HBX,y+HBY,c);
   const stamp=(rows,x0,y0,tint,skip,isBase)=>{const tc=tint?T(tint):{};rows.forEach((r,j)=>{for(let i=0;i<r.length;i++){const ch=r[i];if(ch==="."||ch==="+"||ch===" ")continue;const X=x0+i,Y=y0+j;if(skip&&skip(X,Y))continue;const c=isBase?BC[ch]:(tc[ch]||H_FIX[ch]);if(c)put(X,Y,c)}})};
   f(put,stamp);return g};
@@ -2994,9 +2994,9 @@ function heroFrame(Ls,fr){
 const HERO_FRAMES=["idle0","idle1","wind","strike","hurt","cast"];
 function heroPix(a){return heroFrame(heroLayers(a),"idle0")}
 function heroKey(a){return JSON.stringify([a.s,a.hc,a.o,a.ac,a.w,a.wv,a.e,a.hh,a.hd,a.fa,a.bd,a.bk])}
-function heroSheetURL(a){a=a||{};return pxCached("S5"+heroKey(a),()=>{const Ls=heroLayers(a),c=document.createElement("canvas");c.width=HFW*HERO_FRAMES.length;c.height=HFW;const x=c.getContext("2d");
+function heroSheetURL(a){a=a||{};return pxCached("S6"+heroKey(a),()=>{const Ls=heroLayers(a),c=document.createElement("canvas");c.width=HFW*HERO_FRAMES.length;c.height=HFW;const x=c.getContext("2d");
  HERO_FRAMES.forEach((f,i)=>{const im=heroFrame(Ls,f);for(let y=0;y<HFW;y++)for(let X=0;X<HFW;X++){const v=im.d[y*HFW+X];if(v){x.fillStyle=v;x.fillRect(i*HFW+X,y,1,1)}}});return c.toDataURL()})}
-function heroURL(a){a=a||{};return pxCached("H5"+heroKey(a),()=>heroPix(a).url())}
+function heroURL(a){a=a||{};return pxCached("H6"+heroKey(a),()=>heroPix(a).url())}
 /* ---------- bosses (64x64, facing right) ---------- */
 /* ---------- v4 art: shaded pixel monsters + painted backgrounds ---------- */
 const BAYER4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
