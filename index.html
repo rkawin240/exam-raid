@@ -311,6 +311,16 @@ img.pxa{width:100%;height:auto;display:block}
 .lobby>.card{gap:6px!important}
 .lobby .bigcode{font-size:clamp(2.2rem,7vh,4rem)}
 .bossw:not(.rage) .bossimg img.pxb{filter:drop-shadow(1px 0 0 #fff5) drop-shadow(-1px 0 0 #fff3) drop-shadow(0 -1px 0 #fff4) drop-shadow(0 0 16px var(--bglow,#fff)) drop-shadow(0 18px 30px #000a)}
+.bossimg img.asset{filter:drop-shadow(0 0 18px var(--bglow,#fff)) drop-shadow(0 20px 26px #000c)}
+.bossw.rage .bossimg img.asset{animation:ragepulse 1.4s ease-in-out infinite}
+@keyframes ragepulse{0%,100%{filter:drop-shadow(0 0 14px #ff2a4a) drop-shadow(0 20px 26px #000c) saturate(1.1)}50%{filter:drop-shadow(0 0 34px #ff2a4a) drop-shadow(0 20px 26px #000c) saturate(1.5) brightness(1.12)}}
+.bossw[data-k=owl] .bossimg,.bossw[data-k=demon] .bossimg,.bossw[data-k=lich] .bossimg{animation:hover 3.4s ease-in-out infinite}
+.bossw[data-k=slime] .bossimg{animation:squish 2.6s ease-in-out infinite}
+.bossw[data-k=wolf] .bossimg,.bossw[data-k=dragon] .bossimg,.bossw[data-k=golem] .bossimg,.bossw[data-k=crab] .bossimg{animation:prowl 3.8s ease-in-out infinite}
+@keyframes hover{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-16px) rotate(-1.2deg)}60%{transform:translateY(-6px) rotate(.8deg)}}
+@keyframes squish{0%,100%{transform:scale(1,1)}45%{transform:scale(1.05,.94)}70%{transform:scale(.97,1.04)}}
+@keyframes prowl{0%,100%{transform:translateX(0) scale(1)}40%{transform:translateX(6px) scale(1.015,1.025)}70%{transform:translateX(-3px) scale(1.01)}}
+#boss.hit .bossimg{animation:bosshit2 .35s!important}#boss.roar .bossimg{animation:roar .9s ease-in-out!important}#boss.dead .bossimg{animation:bossdie 1.6s forwards!important}
 .cfgsum{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;font-size:.85rem}
 
 </style>
@@ -2705,10 +2715,11 @@ const CLASSES=[
  {id:"brawler",th:"นักสู้ค้อน",wpn:6,atk:"melee",fx:"smash"},
 ];
 const ASSETS={bg:{},boss:{},cls:{}};
-function loadAssets(){
- const tryImg=src=>new Promise(res=>{const i=new Image();i.onload=()=>res(i.naturalWidth?src:null);i.onerror=()=>res(null);i.src=src;setTimeout(()=>res(null),4000)});
+function loadAssets(full){
+ const tryImg=src=>new Promise(res=>{const i=new Image();i.onload=()=>res(i.naturalWidth?src:null);i.onerror=()=>res(null);i.src=src;setTimeout(()=>res(null),6000)});
+ const tryAny=async(base,exts)=>{for(const e of exts){const u=await tryImg(base+e);if(u)return u}return null};
  const jobs=[];
- for(let k=1;k<=4;k++){jobs.push(tryImg(`assets/bg${k}.jpg`).then(u=>{if(u)ASSETS.bg[k]=u}));jobs.push(tryImg(`assets/boss${k}.png`).then(u=>{if(u)ASSETS.boss[k]=u}));jobs.push(tryImg(`assets/boss${k}b.png`).then(u=>{if(u)ASSETS.boss[k+"b"]=u}))}
+ if(full)for(let k=1;k<=4;k++){jobs.push(tryAny(`assets/bg${k}`,[".webp",".jpg"]).then(u=>{if(u)ASSETS.bg[k]=u}));for(const s of["","b"])jobs.push(tryAny(`assets/boss${k}${s}`,[".webp",".png"]).then(u=>{if(u)ASSETS.boss[k+s]=u}))}
  for(const c of CLASSES)jobs.push(tryImg(`assets/class_${c.id}.png`).then(u=>{if(u)ASSETS.cls[c.id]=u}));
  return Promise.all(jobs);
 }
@@ -3397,7 +3408,7 @@ const THEMES=[
   decor:`<g fill="#241a52">${[300,1500].map(x=>`<rect x="${x}" y="300" width="60" height="380"/><path d="M${x-15} 300 L${x+30} 200 L${x+75} 300Z"/><rect x="${x+90}" y="380" width="80" height="300"/><path d="M${x+75} 380 L${x+130} 270 L${x+185} 380Z"/>`).join("")}</g><g fill="#fff" opacity=".12">${Array.from({length:6},(_,i)=>`<ellipse cx="${i*350+150}" cy="${560+(i%2)*60}" rx="260" ry="50"/>`).join("")}</g>`,
   front:`<g fill="#e9e2ff" opacity=".18">${Array.from({length:6},(_,i)=>`<ellipse cx="${i*380+100}" cy="1040" rx="300" ry="80"/>`).join("")}</g>`},
 ];
-function bossArt(th,rage){const k=THEMES.indexOf(th.base||th)+1,ak=th.isAlt?k+"b":k;if(ASSETS.boss[ak])return `<img src="${ASSETS.boss[ak]}" alt="" draggable="false">`;return `<img class="pxb" src="${bossURL(th.boss.kind,rage)}" alt="" draggable="false">`}
+function bossArt(th,rage){const k=THEMES.indexOf(th.base||th)+1,ak=th.isAlt?k+"b":k;if(ASSETS.boss[ak])return `<img class="asset" src="${ASSETS.boss[ak]}" alt="" draggable="false">`;return `<img class="pxb" src="${bossURL(th.boss.kind,rage)}" alt="" draggable="false">`}
 /* ---------- particles ---------- */
 const FX={cv:null,ctx:null,parts:[],amb:"",raf:0,w:0,h:0,
  start(cv,amb){this.cv=cv;this.ctx=cv.getContext("2d");this.amb=amb;this.parts=[];this.resize();cancelAnimationFrame(this.raf);let last=performance.now();
@@ -3437,7 +3448,7 @@ function renderPlay(box,animate){
  // boss
  const R=G.lastReveal,rev=(G.phase==="reveal"||G.phase==="board")&&R;
  const hpPrev=animate&&R?Math.min(G.boss.max,G.boss.hp+R.dmgSum):G.boss.hp;
- const bossEl=el("div",{class:"bossw"+(rage?" rage":""),id:"boss"});const bi=el("div",{class:"bossimg"});bi.innerHTML=bossArt(th,rage);bossEl.append(bi);sc.append(bossEl);
+ const bossEl=el("div",{class:"bossw"+(rage?" rage":""),id:"boss","data-k":th.boss.kind});const bi=el("div",{class:"bossimg"});bi.innerHTML=bossArt(th,rage);bossEl.append(bi);sc.append(bossEl);
  if(!(G.boss.hp<=0&&!animate))bossEl.classList.add("alive");else bossEl.classList.add("gone");
  // hud
  const fill=el("div",{class:"fill",style:`width:${hpPrev/G.boss.max*100}%`}),gf=el("div",{class:"ghostfill",style:`width:${hpPrev/G.boss.max*100}%`});
@@ -3882,7 +3893,7 @@ function pRender(){
 /* ====================== boot ====================== */
 function show(id){for(const s of["landing","player","host"])$("#"+s).classList.toggle("hidden",s!==id)}
 (async function boot(){
- await loadAssets();
+ const isHost=QS.has("host")||location.hash==="#host";await loadAssets(isHost);
  const room=(QS.get("room")||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
  if(QS.has("host")||location.hash==="#host"){hostStart();return}
  if(room.length===5){playerStart(room);return}
