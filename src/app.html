@@ -417,7 +417,7 @@ const CLASSES=[
 ];
 const ASSETS={bg:{},boss:{},cls:{},fx:{}};
 /* optional effect sprites: assets/fx_<name>.webp|png, drawn pointing RIGHT, transparent bg */
-const FX_SPR={fireball:70,acid:48,shard:64,bubble:46,feather:60,orb:48,dark:54,arrow:64,puddle:130,claw:120,impact:120};
+const FX_SPR={fireball:84,acid:64,shard:72,bubble:40,feather:64,orb:70,dark:54,arrow:80,puddle:130,claw:110,impact:100};
 function applyFxSprites(){let css="";for(const[k,u]of Object.entries(ASSETS.fx)){const w=FX_SPR[k];if(!w||k==="claw"||k==="impact")continue;const r=(u.h/u.w)||1;
  css+=`.${k==="puddle"?"puddle":"proj2."+k}{background:url("${u.src}") center/contain no-repeat!important;border:0!important;border-radius:0!important;clip-path:none!important;box-shadow:none!important;width:${w}px!important;height:${Math.round(w*r)}px!important}`}
  let st=document.getElementById("fxspr");if(!st){st=document.createElement("style");st.id="fxspr";document.head.append(st)}st.textContent=css}
