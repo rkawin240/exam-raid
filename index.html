@@ -44,6 +44,22 @@ input,select{font-family:inherit;font-size:1.1rem;padding:.6em .8em;border-radiu
 .p-top .av{width:54px}
 .hearts{letter-spacing:2px;font-size:1.15rem}
 .builder-prev{width:150px;margin:0 auto}
+.cr-stage{position:relative;margin:-4px -4px 0;padding:14px 0 6px;border-radius:12px;background:radial-gradient(ellipse at 50% 85%,#3d5a3a 0,#22304a 55%,#171c33 100%);overflow:hidden}
+.cr-ground{position:absolute;left:50%;bottom:12px;width:120px;height:14px;margin-left:-60px;border-radius:50%;background:#0006}
+.cr-stage .builder-prev{position:relative;z-index:1}
+.cr-bob{animation:crbob 1.2s steps(2) infinite}
+@keyframes crbob{50%{transform:translateY(-3%)}}
+.cr-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 10px}
+.cr-tab{font-family:var(--px2);font-size:.62rem;padding:.7em .7em;border-radius:6px;background:var(--panel2);border:2px solid transparent;letter-spacing:.02em}
+.cr-tab.sel{border-color:var(--gold);color:var(--gold)}
+.cr-panel{min-height:200px}
+.cr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.cr-opt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:10px;background:var(--panel2);border:2px solid transparent;font-size:.8rem;line-height:1.1}
+.cr-opt img{width:64px;height:64px;image-rendering:pixelated}
+.cr-opt small{opacity:.6;font-size:.68rem}
+.cr-opt.sel{border-color:var(--gold);box-shadow:0 0 0 2px #ffd16655;background:#3a3350}
+.cr-lbl{color:var(--muted,#aab);font-size:.85rem;margin-top:6px}
+
 .swatches{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
 .sw{width:40px;height:40px;border-radius:10px;border:2px solid transparent;padding:0;display:flex;align-items:center;justify-content:center;font-size:.75rem;background:var(--panel2)}
 .sw.sel{border-color:var(--gold);box-shadow:0 0 0 2px #ffd16655}
@@ -2832,10 +2848,11 @@ const AV={
  skin:["#ffe0c2","#f6c79f","#e0a679","#b9774e","#8a5232"],
  hairC:["#2b1d14","#6b3e1f","#c8862b","#f2d16b","#e8e8f0","#ff6fa5","#5aa9ff","#7a4dff","#2fbf71","#e63e62"],
  outfit:["#e63e62","#2f7de1","#e0a100","#22a861","#7a4dff","#ff7a2f","#1fb5c9","#3a3a4e","#f2f2f2","#ff6fa5"],
- hair:["Short","Long","Topknot"],
- hat:["None","Wizard hat","Helmet","Crown","Cat ears","Headband","Cap","Devil horns"],
-
- eyes:["Big eyes","Smile","Determined"],
+ hair:["Short","Long","Topknot","Spiky","Twin tails","Bob","Ponytail"],
+ hat:["Class gear","None","Crown","Cat ears","Headband","Cap","Horns","Flower"],
+ back:["None","Cape","Scarf","Wings","Backpack"],
+ accC:["#e63e62","#2f7de1","#ffd166","#22a861","#7a4dff","#f2f2f2","#3a3a4e","#ff7a2f"],
+ eyes:["Big","Smile","Fierce","Sleepy","Glasses","Sparkle"],
 };
 const CLASSES=[
  {id:"warrior",th:"Warrior",wpn:1,atk:"melee",fx:"slash"},
@@ -2861,7 +2878,7 @@ function loadAssets(full){
  return Promise.all(jobs).then(applyFxSprites);
 }
 function avatarHTML(a){const c=CLASSES[(a&&a.w)|0]||CLASSES[0];if(ASSETS.cls[c.id])return `<img class="cimg" src="${ASSETS.cls[c.id]}" alt="" draggable="false">`;return `<img class="pxa" src="${heroURL(a)}" alt="" draggable="false">`}
-function randAvatar(){const r=a=>Math.floor(Math.random()*a.length);return{s:r(AV.skin),hc:r(AV.hairC),o:r(AV.outfit),h:r(AV.hair),t:r(AV.hat),w:r(CLASSES),e:r(AV.eyes)}}
+function randAvatar(){const r=a=>Math.floor(Math.random()*a.length);return{s:r(AV.skin),hc:r(AV.hairC),o:r(AV.outfit),h:r(AV.hair),hg:Math.random()<.55?0:r(AV.hat),b:Math.random()<.5?0:r(AV.back),ac:r(AV.accC),w:r(CLASSES),e:r(AV.eyes)}}
 function shade(hex,f){let n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;const m=v=>clamp(Math.round(f<0?v*(1+f):v+(255-v)*f),0,255);return"#"+((1<<24)|(m(r)<<16)|(m(g)<<8)|m(b)).toString(16).slice(1)}
 /* ====================== PIXEL ART ENGINE ====================== */
 class Pix{
@@ -2882,15 +2899,21 @@ function pxCached(key,fn){if(!PXC.has(key))PXC.set(key,fn());return PXC.get(key)
 const INK="#2b1d3c";
 /* ---------- heroes (32x32, facing left) ---------- */
 function heroPix(a){
- const cls=(CLASSES[a.w|0]||CLASSES[0]).id;
+ const cls=(CLASSES[a.w|0]||CLASSES[0]).id, hs=a.h|0, hg=a.hg|0, bk=a.b|0, e=a.e|0;
  const skin=AV.skin[a.s|0]||AV.skin[0],skinS=shade(skin,-.14),hair=AV.hairC[a.hc|0]||AV.hairC[0],hairS=shade(hair,-.25),hairL=shade(hair,.3);
  const o=AV.outfit[a.o|0]||AV.outfit[0],oS=shade(o,-.28),oL=shade(o,.25);
+ const ac=AV.accC[a.ac|0]||AV.accC[0],acS=shade(ac,-.3),acL=shade(ac,.3);
  const metal="#e6ebf7",metalS="#9ea8c6",gold="#ffd166",goldS="#d9941e",wood="#a8672e",woodS="#74441c",pants="#3d3a5c",boot="#6b3e2a";
  const g=new Pix(32,32);
- const back=[];
- // long hair / bun behind
- if((a.h|0)===1)g.ell(21,15,5,8,hairS);
- if((a.h|0)===2)g.ell(24,6,3.5,3.5,hairS);
+ // ---- back item (behind everything) ----
+ if(bk===1){g.poly([[17,16],[25,16],[31,31],[14,31]],acS);g.poly([[18,16],[24,16],[28,30],[17,30]],ac);g.line(22,18,26,29,acL);g.line(20,18,21,29,acS)}
+ else if(bk===3){g.poly([[20,19],[27,9],[31,5],[31,12],[30,17],[31,21],[27,24],[21,24]],"#f4f6ff");g.line(22,21,29,10,"#c9d2f0");g.line(22,22,30,16,"#c9d2f0");g.line(22,23,29,21,"#c9d2f0")}
+ else if(bk===4){g.rect(20,16,8,11,acS).rect(21,17,6,9,ac).rect(21,21,6,1,acS).rect(23,22,2,2,gold).rect(22,18,2,1,acL)}
+ // ---- hair behind head ----
+ if(hs===1)g.ell(21,15,5,8,hairS);
+ if(hs===2)g.ell(24,6,3.5,3.5,hairS);
+ if(hs===4)g.ell(24.5,16,3,6.5,hairS);
+ if(hs===6){g.poly([[21,6],[27,8],[29,15],[26,21],[25,14],[22,10]],hairS)}
  // legs & boots
  g.rect(12,26,3,2,pants).rect(17,26,3,2,pants).rect(11,28,4,2,boot).rect(16,28,4,2,boot);
  // back arm
@@ -2898,46 +2921,57 @@ function heroPix(a){
  // body
  g.rect(12,18,9,8,o).rect(11,19,11,6,o).rect(19,19,2,6,oS).rect(11,24,11,1,oS).rect(13,19,2,2,oL);
  g.rect(15,24,3,1,gold);
+ if(bk===1)g.rect(12,18,8,1,acS).set(12,19,gold);
+ if(bk===4)g.line(14,18,18,25,acS);
  // head
  g.ell(16,11,8.6,8.2,skin);g.ell(19,14,4,3,skinS,(x,y)=>g.get(x,y)===skin&&x>=21);
  // hair cap + fringe
  g.ell(16.5,8.5,9.2,6.6,hair,(x,y)=>y<=8||x>=21);
- for(let x=8;x<=21;x++){if(x%3!==1)g.set(x,9,hair);if(x%3===0&&x>9)g.set(x,10,hair)}
+ if(hs===3){ // spiky
+  for(const[x0,h]of[[9,4],[12,6],[15,7],[18,6],[21,5],[24,3]])g.poly([[x0-2,5],[x0+1,5-h],[x0+2,5]],hair);
+  for(let x=8;x<=21;x++){g.set(x,9,hair);if(x%2===0)g.set(x,10,hair)}
+ }else if(hs===5){ // bob
+  g.ell(16.5,9.5,9.8,7.6,hair,(x,y)=>y<=17&&(x<=8||x>=20||y<=9));for(let x=8;x<=21;x++)g.set(x,9,hair);g.rect(8,10,1,6,hair);
+ }else{for(let x=8;x<=21;x++){if(x%3!==1)g.set(x,9,hair);if(x%3===0&&x>9)g.set(x,10,hair)}}
  g.ell(22,12,3.5,6,hair,(x,y)=>x>=20&&y<=17);
- g.rect(12,4,4,1,hairL).rect(11,5,2,1,hairL);
+ if(hs===4)g.ell(7.5,15,2.2,4.5,hair);
+ if(hs!==3)g.rect(12,4,4,1,hairL).rect(11,5,2,1,hairL);
  // face
- const e=a.e|0;
  if(e===1){for(const ex of[10,15]){g.set(ex,12,INK);g.set(ex+1,11,INK);g.set(ex+2,12,INK)}}
+ else if(e===3){for(const ex of[10,15]){g.rect(ex,12,3,1,INK)}}
+ else if(e===5){for(const ex of[10,15]){g.rect(ex,11,2,3,INK);g.set(ex,11,"#ffffff");g.set(ex+1,13,"#7dd3fc")}g.set(9,10,"#fff7a8").set(18,10,"#fff7a8")}
  else{for(const ex of[10,15]){g.rect(ex,11,2,3,INK);g.set(ex,11,"#ffffff");if(e===2){g.set(ex-1,10,INK);g.set(ex,10,INK)}}}
+ if(e===4){for(const ex of[9,14]){g.rect(ex,10,4,1,INK).rect(ex,14,4,1,INK).rect(ex,10,1,5,INK).rect(ex+3,10,1,5,INK)}g.rect(13,11,1,1,INK).rect(18,11,3,1,INK)}
  g.set(8,14,"#ff8fa3").set(9,14,"#ff8fa3").set(17,14,"#ff8fa3").set(18,14,"#ff8fa3");
  g.set(13,15,"#b04a5a").set(12,15,"#b04a5a");
+ if(bk===2){g.rect(10,17,13,2,ac).rect(10,18,13,1,acS).rect(21,19,3,4,ac).rect(23,19,1,4,acS).rect(24,21,2,3,ac).rect(24,23,3,1,acS)}
  // front arm + hand
  g.rect(8,19,4,3,o).rect(8,21,2,2,skin);
- // class gear
- if(cls==="warrior"){
-  for(let x=7;x<=25;x++)for(let y=7;y<=8;y++)if(g.get(x,y))g.set(x,y,"#e63e62");
-  g.set(25,9,"#e63e62").set(26,10,"#e63e62").set(27,10,"#c9184a").set(26,11,"#c9184a");
-  g.rect(5,8,2,13,metal).rect(6,8,1,13,metalS).set(5,7,metal);g.rect(3,21,6,1,gold).rect(5,22,2,3,wood);g.rect(6,21,3,2,skin);
- }else if(cls==="mage"){
-  g.ell(16,7,11,2.2,"#5b3fd1");g.poly([[9,6],[23,6],[21,1],[26,-1],[18,-2]],"#6d4ff0");g.rect(10,5,13,1,gold,(x,y)=>g.get(x,y)==="#6d4ff0");g.set(16,2,gold).set(15,3,gold).set(17,3,gold).set(16,3,"#fff7c2");
-  g.rect(5,7,2,23,wood).rect(6,7,1,23,woodS);g.ell(6,5,2.8,2.8,"#7dd3fc");g.set(5,4,"#ffffff");g.rect(6,21,3,2,skin);
- }else if(cls==="archer"){
-  g.ell(16.5,9,10,8,"#3f9e5a",(x,y)=>y<=8||x>=21);g.rect(9,8,13,1,"#2f7a44",(x,y)=>g.get(x,y)==="#3f9e5a");g.set(24,3,"#ffd166").set(25,2,"#ffd166").set(26,1,"#ff8fa3");
-  for(let y=10;y<=29;y++){const x=Math.round(6-3.4*Math.sin(Math.PI*(y-10)/19));g.set(x,y,wood);g.set(x+1,y,woodS)}g.line(6,10,6,29,"#efe6d0");g.rect(6,20,3,2,skin);
- }else if(cls==="guardian"){
-  g.ell(16,8.5,9.6,7.6,metal,(x,y)=>y<=9);g.rect(7,9,19,1,metalS,(x,y)=>g.get(x,y)!==null);g.ell(19,6,4,3,metalS,(x,y)=>g.get(x,y)===metal&&x>=20);g.rect(15,-1,3,4,"#e63e62").rect(17,0,3,2,"#c9184a");g.set(12,4,"#ffffff");
-  g.rect(2,16,9,10,"#2f7de1").rect(3,26,7,1,"#2f7de1").rect(4,27,5,1,"#2f7de1");g.rect(2,16,9,1,gold).rect(2,16,1,10,gold).rect(10,16,1,10,gold);g.rect(6,18,1,7,"#ffffff").rect(4,20,5,1,"#ffffff");
- }else if(cls==="sage"){
-  g.ell(18,4.5,8,3,"#ff7a9a");g.set(18,1,"#ffd166");g.rect(11,5,14,1,"#e0567a",(x,y)=>g.get(x,y)==="#ff7a9a");
-  g.rect(2,19,9,6,"#7a4dff").rect(3,20,7,4,"#fff4d6").rect(6,20,1,4,"#7a4dff");g.set(4,21,"#b9a7ff").set(8,22,"#b9a7ff");g.set(1,15,"#fff7a8").set(3,14,"#fff7a8").set(2,13,"#ffffff");
- }else{ // brawler
-  g.poly([[10,6],[12,0],[15,4]],hair);g.poly([[18,4],[21,0],[23,6]],hair);g.set(12,3,"#ffb3c7").set(21,3,"#ffb3c7");
-  g.rect(6,11,2,18,wood).rect(7,11,1,18,woodS);g.rect(1,6,11,6,metal).rect(1,11,11,1,metalS).rect(10,6,2,6,metalS).rect(2,7,2,1,"#ffffff");g.rect(6,21,3,2,skin);
- }
+ // ---- headgear ----
+ const cg=hg===0;
+ if(cg&&cls==="warrior"){for(let x=7;x<=25;x++)for(let y=7;y<=8;y++)if(g.get(x,y))g.set(x,y,"#e63e62");g.set(25,9,"#e63e62").set(26,10,"#e63e62").set(27,10,"#c9184a").set(26,11,"#c9184a")}
+ else if(cg&&cls==="mage"){g.ell(16,7,11,2.2,"#5b3fd1");g.poly([[9,6],[23,6],[21,1],[26,-1],[18,-2]],"#6d4ff0");g.rect(10,5,13,1,gold,(x,y)=>g.get(x,y)==="#6d4ff0");g.set(16,2,gold).set(15,3,gold).set(17,3,gold).set(16,3,"#fff7c2")}
+ else if(cg&&cls==="archer"){g.ell(16.5,9,10,8,"#3f9e5a",(x,y)=>y<=8||x>=21);g.rect(9,8,13,1,"#2f7a44",(x,y)=>g.get(x,y)==="#3f9e5a");g.set(24,3,"#ffd166").set(25,2,"#ffd166").set(26,1,"#ff8fa3")}
+ else if(cg&&cls==="guardian"){g.ell(16,8.5,9.6,7.6,metal,(x,y)=>y<=9);g.rect(7,9,19,1,metalS,(x,y)=>g.get(x,y)!==null);g.ell(19,6,4,3,metalS,(x,y)=>g.get(x,y)===metal&&x>=20);g.rect(15,-1,3,4,"#e63e62").rect(17,0,3,2,"#c9184a");g.set(12,4,"#ffffff")}
+ else if(cg&&cls==="sage"){g.ell(18,4.5,8,3,"#ff7a9a");g.set(18,1,"#ffd166");g.rect(11,5,14,1,"#e0567a",(x,y)=>g.get(x,y)==="#ff7a9a")}
+ else if(cg&&cls==="brawler"){g.poly([[10,6],[12,0],[15,4]],hair);g.poly([[18,4],[21,0],[23,6]],hair);g.set(12,3,"#ffb3c7").set(21,3,"#ffb3c7")}
+ else if(hg===2){g.rect(11,1,11,3,gold).rect(11,3,11,1,goldS);for(const x of[11,14,17,20])g.rect(x,-1,2,2,gold);g.set(16,2,"#e63e62").set(13,2,"#7dd3fc").set(19,2,"#22a861")}
+ else if(hg===3){g.poly([[9,6],[10,0],[14,3]],hair);g.poly([[18,3],[22,0],[23,6]],hair);g.set(11,3,"#ffb3c7").set(11,4,"#ffb3c7").set(21,3,"#ffb3c7").set(21,4,"#ffb3c7")}
+ else if(hg===4){for(let x=7;x<=25;x++)for(let y=6;y<=7;y++)if(g.get(x,y))g.set(x,y,ac);g.set(25,8,ac).set(26,9,acS).set(27,10,acS)}
+ else if(hg===5){g.ell(16.5,5.5,8.5,4,ac,(x,y)=>y<=6);g.rect(4,6,11,2,acS);g.rect(5,6,10,1,ac);g.set(17,2,acL).set(18,2,acL)}
+ else if(hg===6){g.poly([[8,6],[6,2],[6,-1],[9,2],[13,4]],"#3a3a4e");g.poly([[19,4],[23,2],[26,-1],[26,3],[24,6]],"#3a3a4e");g.set(7,1,"#6b6b85").set(8,2,"#6b6b85").set(25,1,"#6b6b85").set(24,2,"#6b6b85")}
+ else if(hg===7){g.ell(22,5,2.6,2.6,"#ff6fa5");g.set(22,5,gold);g.set(20,3,"#ff9ac2").set(24,7,"#ffb3c7");g.rect(23,8,2,1,"#2fbf71")}
+ // ---- weapon ----
+ if(cls==="warrior"){g.rect(5,8,2,13,metal).rect(6,8,1,13,metalS).set(5,7,metal);g.rect(3,21,6,1,gold).rect(5,22,2,3,wood);g.rect(6,21,3,2,skin)}
+ else if(cls==="mage"){g.rect(5,7,2,23,wood).rect(6,7,1,23,woodS);g.ell(6,5,2.8,2.8,"#7dd3fc");g.set(5,4,"#ffffff");g.rect(6,21,3,2,skin)}
+ else if(cls==="archer"){for(let y=10;y<=29;y++){const x=Math.round(6-3.4*Math.sin(Math.PI*(y-10)/19));g.set(x,y,wood);g.set(x+1,y,woodS)}g.line(6,10,6,29,"#efe6d0");g.rect(6,20,3,2,skin)}
+ else if(cls==="guardian"){g.rect(2,16,9,10,"#2f7de1").rect(3,26,7,1,"#2f7de1").rect(4,27,5,1,"#2f7de1");g.rect(2,16,9,1,gold).rect(2,16,1,10,gold).rect(10,16,1,10,gold);g.rect(6,18,1,7,"#ffffff").rect(4,20,5,1,"#ffffff")}
+ else if(cls==="sage"){g.rect(2,19,9,6,"#7a4dff").rect(3,20,7,4,"#fff4d6").rect(6,20,1,4,"#7a4dff");g.set(4,21,"#b9a7ff").set(8,22,"#b9a7ff");g.set(1,15,"#fff7a8").set(3,14,"#fff7a8").set(2,13,"#ffffff")}
+ else{g.rect(6,11,2,18,wood).rect(7,11,1,18,woodS);g.rect(1,6,11,6,metal).rect(1,11,11,1,metalS).rect(10,6,2,6,metalS).rect(2,7,2,1,"#ffffff");g.rect(6,21,3,2,skin)}
  g.outline(INK);
  return g;
 }
-function heroURL(a){a=a||{};return pxCached("h"+JSON.stringify([a.s,a.hc,a.o,a.h,a.w,a.e]),()=>heroPix(a).url())}
+function heroURL(a){a=a||{};return pxCached("h"+JSON.stringify([a.s,a.hc,a.o,a.h,a.w,a.e,a.hg,a.b,a.ac]),()=>heroPix(a).url())}
 /* ---------- bosses (64x64, facing right) ---------- */
 /* ---------- v4 art: shaded pixel monsters + painted backgrounds ---------- */
 const BAYER4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
@@ -3470,7 +3504,7 @@ function hostOnMsg(d){
   if((!G.cfg||G.cfg.autoReveal!==false)&&Object.values(G.players).every(pp=>pp.answers[G.qi]))setTimeout(()=>{if(G.phase==="question")hostReveal()},700);
  }
 }
-function sanitizeAv(a){a=a&&typeof a==="object"?a:{};const o={};for(const[k,arr]of[["s",AV.skin],["hc",AV.hairC],["o",AV.outfit],["h",AV.hair],["t",AV.hat],["w",CLASSES],["e",AV.eyes]])o[k]=clamp(a[k]|0,0,arr.length-1);return o}
+function sanitizeAv(a){a=a&&typeof a==="object"?a:{};const o={};for(const[k,arr]of[["s",AV.skin],["hc",AV.hairC],["o",AV.outfit],["h",AV.hair],["hg",AV.hat],["b",AV.back],["ac",AV.accC],["w",CLASSES],["e",AV.eyes]])o[k]=clamp(a[k]|0,0,arr.length-1);return o}
 /* ---------- game flow ---------- */
 function timeFor(item,prev){
  const hasPassage=item.passage&&item.passage.length>60, newPassage=!prev||prev.passage!==item.passage;
@@ -4082,17 +4116,28 @@ function playerStart(code){
 }
 function pRenderJoin(){
  const box=$("#player");box.innerHTML="";
- const prev=el("div",{class:"av builder-prev"});const redraw=()=>prev.innerHTML=avatarHTML(P.av);redraw();
+ const prev=el("div",{class:"av builder-prev"});const redraw=()=>{prev.innerHTML=avatarHTML(P.av);prev.firstChild&&prev.firstChild.classList.add("cr-bob")};redraw();
  const name=el("input",{placeholder:"Nickname shown on screen",maxlength:14,value:P.name,style:"width:100%;text-align:center;font-size:1.3rem"});
  box.append(el("div",{class:"center",style:"margin-bottom:8px"},el("div",{class:"logo disp",style:"font-size:2rem"},"Exam Raid"),el("div",{class:"pill"},"Room "+P.code)));
  const card=el("div",{class:"card"});
- card.append(prev,el("div",{class:"row",style:"justify-content:center;margin:8px 0 14px"},el("button",{onclick:()=>{P.av=randAvatar();redraw();rebuild()}},"🎲 Random hero")));
+ card.append(el("div",{class:"cr-stage"},prev,el("div",{class:"cr-ground"})),el("div",{class:"row",style:"justify-content:center;margin:8px 0 14px"},el("button",{onclick:()=>{P.av=randAvatar();redraw();rebuild()}},"🎲 Random hero")));
  card.append(name);
- const groups=el("div",{style:"margin-top:12px"});card.append(groups);
- const rebuild=()=>{groups.innerHTML="";
-  const colorRow=(label,key,arr)=>{groups.append(el("div",{class:"muted"},label));const r=el("div",{class:"swatches"});arr.forEach((c,i)=>r.append(el("button",{class:"sw"+(P.av[key]===i?" sel":""),style:`background:${c}`,"aria-label":label+" "+(i+1),onclick:()=>{P.av[key]=i;redraw();rebuild()}})));groups.append(r)};
-  const txtRow=(label,key,arr)=>{groups.append(el("div",{class:"muted"},label));const r=el("div",{class:"swatches"});arr.forEach((t,i)=>r.append(el("button",{class:"sw txt"+(P.av[key]===i?" sel":""),onclick:()=>{P.av[key]=i;redraw();rebuild()}},t)));groups.append(r)};
-  txtRow("Class (attack style)","w",CLASSES.map(c=>c.th));colorRow("Outfit","o",AV.outfit);txtRow("Hair","h",AV.hair);colorRow("Hair color","hc",AV.hairC);colorRow("Skin","s",AV.skin);txtRow("Eyes","e",AV.eyes);
+ const tabs=el("div",{class:"cr-tabs"}),panel=el("div",{class:"cr-panel"});card.append(tabs,panel);
+ const TABS=[["CLASS","w"],["HAIR","h"],["FACE","e"],["HEAD","hg"],["BACK","b"],["COLORS",null]];
+ P.crTab=P.crTab||0;
+ const thumb=(mod)=>{const t=Object.assign({},P.av,mod);return `<img class="pxa" src="${heroURL(t)}" alt="" draggable="false">`};
+ const rebuild=()=>{tabs.innerHTML="";panel.innerHTML="";
+  TABS.forEach(([lb],i)=>tabs.append(el("button",{class:"cr-tab"+(P.crTab===i?" sel":""),onclick:()=>{P.crTab=i;rebuild()}},lb)));
+  const[ ,key]=TABS[P.crTab];
+  if(key){const arr=key==="w"?CLASSES.map(c=>c.th):key==="h"?AV.hair:key==="e"?AV.eyes:key==="hg"?AV.hat:AV.back;
+   const grid=el("div",{class:"cr-grid"});
+   arr.forEach((lb,i)=>{const b=el("button",{class:"cr-opt"+((P.av[key]|0)===i?" sel":""),onclick:()=>{P.av[key]=i;redraw();rebuild()}});
+    b.innerHTML=thumb({[key]:i});b.append(el("span",{},lb));if(key==="w")b.append(el("small",{},CLASSES[i].atk==="melee"?"melee":"ranged"));grid.append(b)});
+   panel.append(grid);
+  }else{
+   const colorRow=(label,k,arr)=>{panel.append(el("div",{class:"cr-lbl"},label));const r=el("div",{class:"swatches"});arr.forEach((c,i)=>r.append(el("button",{class:"sw"+((P.av[k]|0)===i?" sel":""),style:`background:${c}`,"aria-label":label+" "+(i+1),onclick:()=>{P.av[k]=i;redraw();rebuild()}})));panel.append(r)};
+   colorRow("Outfit","o",AV.outfit);colorRow("Hair","hc",AV.hairC);colorRow("Skin","s",AV.skin);colorRow("Accessory (headband, cap, cape, scarf, bag)","ac",AV.accC);
+  }
  };rebuild();
  box.append(card);
  const go=el("button",{class:"primary",style:"position:fixed;left:14px;right:14px;bottom:14px;max-width:532px;margin:0 auto;font-size:1.3rem;padding:.8em"},"⚔️ JOIN THE BATTLE");
