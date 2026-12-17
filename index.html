@@ -261,6 +261,15 @@ img.pxa,img.pxb,.px{image-rendering:pixelated;image-rendering:crisp-edges}
 img.pxa{width:100%;height:auto;display:block}
 .hsp{width:100%;aspect-ratio:1;background-size:600% 100%;background-repeat:no-repeat;image-rendering:pixelated;animation:hidle 1.1s steps(1) infinite}
 @keyframes hidle{0%{background-position:0 0}50%{background-position:20% 0}}
+.ghero{width:100%;aspect-ratio:1}
+.ghero img,img.gimg{image-rendering:auto}
+.ghero img{width:100%;height:100%;display:block;transform-origin:50% 96%;animation:gbreath 1.7s ease-in-out infinite;transition:transform .12s ease-out,filter .12s}
+@keyframes gbreath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.025,.972)}}
+@keyframes gshake{0%,100%{transform:translateX(0)}25%{transform:translateX(5%)}75%{transform:translateX(-3%)}}
+.ghero.f-wind img{animation:none;transform:translateX(9%) rotate(7deg)}
+.ghero.f-strike img{animation:none;transform:translateX(-16%) rotate(-9deg) scale(1.05)}
+.ghero.f-hurt img{animation:gshake .25s linear 2;filter:brightness(1.5) sepia(.6) hue-rotate(-30deg) saturate(3)}
+.ghero.f-cast img{animation:none;transform:translateY(-6%) scale(1.04);filter:drop-shadow(0 0 6px #9fd0ff) brightness(1.15)}
 .hsp.f-wind{animation:none;background-position:40% 0}.hsp.f-strike{animation:none;background-position:60% 0}.hsp.f-hurt{animation:none;background-position:80% 0}.hsp.f-cast{animation:none;background-position:100% 0}
 .ch .body{animation:none!important}
 
@@ -2893,7 +2902,21 @@ const CLASSES=[
  {id:"sage",th:"Sage",wpn:5,atk:"ranged",fx:"light"},
  {id:"brawler",th:"Hammer",wpn:6,atk:"melee",fx:"smash"},
 ];
-const ASSETS={bg:{},boss:{},cls:{},fx:{}};
+const ASSETS={bg:{},boss:{},cls:{},fx:{},heroes:[]};
+/* whole-body hero pictures: assets/hero_<class>_<n>.webp|png (any framing; plain or transparent bg) */
+function normHero(src){return new Promise(res=>{const im=new Image();im.onload=()=>{try{
+ const W=im.naturalWidth,H=im.naturalHeight,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.drawImage(im,0,0);
+ const D=x.getImageData(0,0,W,H),d=D.data;
+ if(d[3]>200){const r0=d[0],g0=d[1],b0=d[2],seen=new Uint8Array(W*H),st=[];
+  for(let i=0;i<W;i++)st.push(i,(H-1)*W+i);for(let j=0;j<H;j++)st.push(j*W,j*W+W-1);
+  while(st.length){const q=st.pop();if(seen[q])continue;seen[q]=1;const o=q*4;if(Math.abs(d[o]-r0)+Math.abs(d[o+1]-g0)+Math.abs(d[o+2]-b0)>48)continue;d[o+3]=0;
+   const px=q%W;if(px>0)st.push(q-1);if(px<W-1)st.push(q+1);if(q>=W)st.push(q-W);if(q<W*(H-1))st.push(q+W)}
+  x.putImageData(D,0,0)}
+ let x0=W,y0=H,x1=-1,y1=-1;for(let j=0;j<H;j++)for(let i=0;i<W;i++)if(d[(j*W+i)*4+3]>40){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}
+ if(x1<0)return res(null);const bw=x1-x0+1,bh=y1-y0+1,S=144,k=Math.min(128/bh,136/bw),o=document.createElement("canvas");o.width=o.height=S;
+ const ox=o.getContext("2d");ox.imageSmoothingQuality="high";ox.drawImage(c,x0,y0,bw,bh,Math.round(S/2-bw*k/2),Math.round(140-bh*k),Math.round(bw*k),Math.round(bh*k));res(o.toDataURL())}catch(e){res(null)}};
+ im.onerror=()=>res(null);im.src=src})}
+function galHero(id){return id?ASSETS.heroes.find(h=>h.id===id):null}
 /* optional effect sprites: assets/fx_<name>.webp|png, drawn pointing RIGHT, transparent bg */
 const FX_SPR={fireball:84,acid:64,shard:72,bubble:40,feather:64,orb:70,dark:54,arrow:80,puddle:130,claw:110,impact:100};
 function applyFxSprites(){let css="";for(const[k,u]of Object.entries(ASSETS.fx)){const w=FX_SPR[k];if(!w||k==="claw"||k==="impact")continue;const r=(u.h/u.w)||1;
@@ -2906,12 +2929,13 @@ function loadAssets(full){
  if(full)for(let k=1;k<=4;k++){jobs.push(tryAny(`assets/bg${k}`,[".webp",".jpg"]).then(u=>{if(u)ASSETS.bg[k]=u}));for(const s of["","b"])jobs.push(tryAny(`assets/boss${k}${s}`,[".webp",".png"]).then(u=>{if(u){ASSETS.boss[k+s]=u;return buildRig(k+s,u)}}))}
  if(full)for(const k of Object.keys(FX_SPR))jobs.push(tryAny(`assets/fx_${k}`,[".webp",".png"]).then(u=>u&&new Promise(r=>{const i=new Image();i.onload=()=>{ASSETS.fx[k]={src:u,w:i.naturalWidth,h:i.naturalHeight};r()};i.onerror=r;i.src=u})));
  for(const c of CLASSES)jobs.push(tryImg(`assets/class_${c.id}.png`).then(u=>{if(u)ASSETS.cls[c.id]=u}));
- return Promise.all(jobs).then(applyFxSprites);
+ CLASSES.forEach((c,ci)=>jobs.push((async()=>{for(let n=1;n<=30;n++){const u=await tryAny(`assets/hero_${c.id}_${n}`,[".webp",".png"]);if(!u)break;const url=await normHero(u);if(url)ASSETS.heroes.push({id:c.id+"_"+n,c:ci,n,url})}})()));
+ return Promise.all(jobs).then(()=>{ASSETS.heroes.sort((a,b)=>a.c-b.c||a.n-b.n);applyFxSprites()});
 }
-function avatarAnimHTML(a){const c=CLASSES[(a&&a.w)|0]||CLASSES[0];if(ASSETS.cls[c.id])return avatarHTML(a);return `<div class="hsp" style="background-image:url(${heroSheetURL(a)})"></div>`}
-function heroPose(ch,pose,ms){const e=ch&&ch.querySelector(".hsp");if(!e)return;e.className="hsp f-"+pose;clearTimeout(e._pt);if(ms)e._pt=setTimeout(()=>{e.className="hsp"},ms)}
-function avatarHTML(a){const c=CLASSES[(a&&a.w)|0]||CLASSES[0];if(ASSETS.cls[c.id])return `<img class="cimg" src="${ASSETS.cls[c.id]}" alt="" draggable="false">`;return `<img class="pxa" src="${heroURL(a)}" alt="" draggable="false">`}
-function randAvatar(){const r=a=>Math.floor(Math.random()*a.length),m=(p,a)=>Math.random()<p?0:r(a);return{s:r(AV.skin),hc:r(AV.hairC),o:r(AV.outfit),ac:r(AV.accC),w:r(CLASSES),wv:r([0,1]),e:r(AV.eyes),hh:1+Math.floor(Math.random()*(AV.hair.length-1)),hd:m(.5,AV.hat),fa:m(.8,AV.facc),bd:m(.4,AV.armor),bk:m(.5,AV.back)}}
+function avatarAnimHTML(a){const G=galHero(a&&a.g);if(G)return `<div class="ghero"><img src="${G.url}" alt="" draggable="false"></div>`;const c=CLASSES[(a&&a.w)|0]||CLASSES[0];if(ASSETS.cls[c.id])return avatarHTML(a);return `<div class="hsp" style="background-image:url(${heroSheetURL(a)})"></div>`}
+function heroPose(ch,pose,ms){const e=ch&&ch.querySelector(".hsp,.ghero");if(!e)return;const b=e.classList.contains("ghero")?"ghero":"hsp";e.className=b+" f-"+pose;clearTimeout(e._pt);if(ms)e._pt=setTimeout(()=>{e.className=b},ms)}
+function avatarHTML(a){const G=galHero(a&&a.g);if(G)return `<img class="pxa gimg" src="${G.url}" alt="" draggable="false">`;const c=CLASSES[(a&&a.w)|0]||CLASSES[0];if(ASSETS.cls[c.id])return `<img class="cimg" src="${ASSETS.cls[c.id]}" alt="" draggable="false">`;return `<img class="pxa" src="${heroURL(a)}" alt="" draggable="false">`}
+function randAvatar(){const r=a=>Math.floor(Math.random()*a.length),m=(p,a)=>Math.random()<p?0:r(a);return{s:r(AV.skin),hc:r(AV.hairC),o:r(AV.outfit),ac:r(AV.accC),w:r(CLASSES),wv:r([0,1]),e:r(AV.eyes),hh:1+Math.floor(Math.random()*(AV.hair.length-1)),hd:m(.5,AV.hat),fa:m(.8,AV.facc),bd:m(.4,AV.armor),bk:m(.5,AV.back),g:ASSETS.heroes.length&&Math.random()<.5?ASSETS.heroes[Math.random()*ASSETS.heroes.length|0].id:""}}
 function shade(hex,f){let n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;const m=v=>clamp(Math.round(f<0?v*(1+f):v+(255-v)*f),0,255);return"#"+((1<<24)|(m(r)<<16)|(m(g)<<8)|m(b)).toString(16).slice(1)}
 /* ====================== PIXEL ART ENGINE ====================== */
 class Pix{
@@ -2996,7 +3020,7 @@ function heroPix(a){return heroFrame(heroLayers(a),"idle0")}
 function heroKey(a){return JSON.stringify([a.s,a.hc,a.o,a.ac,a.w,a.wv,a.e,a.hh,a.hd,a.fa,a.bd,a.bk])}
 function heroSheetURL(a){a=a||{};return pxCached("S7"+heroKey(a),()=>{const Ls=heroLayers(a),c=document.createElement("canvas");c.width=HFW*HERO_FRAMES.length;c.height=HFW;const x=c.getContext("2d");
  HERO_FRAMES.forEach((f,i)=>{const im=heroFrame(Ls,f);for(let y=0;y<HFW;y++)for(let X=0;X<HFW;X++){const v=im.d[y*HFW+X];if(v){x.fillStyle=v;x.fillRect(i*HFW+X,y,1,1)}}});return c.toDataURL()})}
-function heroURL(a){a=a||{};return pxCached("H7"+heroKey(a),()=>heroPix(a).url())}
+function heroURL(a){a=a||{};const G=galHero(a.g);if(G)return G.url;return pxCached("H7"+heroKey(a),()=>heroPix(a).url())}
 /* ---------- bosses (64x64, facing right) ---------- */
 /* ---------- v4 art: shaded pixel monsters + painted backgrounds ---------- */
 const BAYER4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
@@ -3532,7 +3556,8 @@ function hostOnMsg(d){
 }
 function sanitizeAv(a){a=a&&typeof a==="object"?a:{};a=Object.assign({},a);
  if(a.hh===undefined){a.hh=[1,2,8,5,4,6,3][a.h|0]||1;a.hd=a.hg===undefined?0:[0,0,4,7,6,5,1,0][a.hg|0]||0;a.bk=[0,1,0,4,7][a.b|0]||0;const oe=a.e|0;a.fa=oe===4?1:0;a.e=oe===4?0:oe===5?7:oe}
- const o={};for(const[k,arr]of[["s",AV.skin],["hc",AV.hairC],["o",AV.outfit],["ac",AV.accC],["w",CLASSES],["wv",[0,1]],["e",AV.eyes],["hh",AV.hair],["hd",AV.hat],["fa",AV.facc],["bd",AV.armor],["bk",AV.back]])o[k]=clamp(a[k]|0,0,arr.length-1);return o}
+ const o={};for(const[k,arr]of[["s",AV.skin],["hc",AV.hairC],["o",AV.outfit],["ac",AV.accC],["w",CLASSES],["wv",[0,1]],["e",AV.eyes],["hh",AV.hair],["hd",AV.hat],["fa",AV.facc],["bd",AV.armor],["bk",AV.back]])o[k]=clamp(a[k]|0,0,arr.length-1);
+ o.g=typeof a.g==="string"&&/^[a-z]{3,9}_\d{1,2}$/.test(a.g)?a.g:"";if(o.g){const ci=CLASSES.findIndex(c=>c.id===o.g.split("_")[0]);if(ci<0)o.g="";else o.w=ci}return o}
 /* ---------- game flow ---------- */
 function timeFor(item,prev){
  const hasPassage=item.passage&&item.passage.length>60, newPassage=!prev||prev.passage!==item.passage;
@@ -4197,17 +4222,22 @@ function pRenderJoin(){
  card.append(el("div",{class:"cr-stage"},prev,el("div",{class:"cr-ground"})),el("div",{class:"row",style:"justify-content:center;margin:8px 0 14px"},el("button",{onclick:()=>{P.av=randAvatar();redraw();rebuild()}},"🎲 Random hero")));
  card.append(name);
  const tabs=el("div",{class:"cr-tabs"}),panel=el("div",{class:"cr-panel"});card.append(tabs,panel);
- const TABS=[["CLASS","w"],["HAIR","hh"],["FACE","e"],["HEAD","hd"],["OUTFIT","bd"],["BACK","bk"],["COLORS",null]];
- P.crTab=P.crTab||0;
- const thumb=(mod)=>{const t=Object.assign({},P.av,mod);return `<img class="pxa" src="${heroURL(t)}" alt="" draggable="false">`};
+ const TABS=[...(ASSETS.heroes.length?[["HERO","g"]]:[]),["CLASS","w"],["HAIR","hh"],["FACE","e"],["HEAD","hd"],["OUTFIT","bd"],["BACK","bk"],["COLORS",null]];
+ P.crTab=Math.min(P.crTab||0,TABS.length-1);
+ const thumb=(mod)=>{const t=Object.assign({},P.av,{g:""},mod);return `<img class="pxa" src="${heroURL(t)}" alt="" draggable="false">`};
  const rebuild=()=>{tabs.innerHTML="";panel.innerHTML="";
   TABS.forEach(([lb],i)=>tabs.append(el("button",{class:"cr-tab"+(P.crTab===i?" sel":""),onclick:()=>{P.crTab=i;rebuild()}},lb)));
   const[ ,key]=TABS[P.crTab];
   const optGrid=(k,arr,sub)=>{const grid=el("div",{class:"cr-grid"});
-   arr.forEach((lb,i)=>{const b=el("button",{class:"cr-opt"+((P.av[k]|0)===i?" sel":""),onclick:()=>{P.av[k]=i;redraw();rebuild()}});
+   arr.forEach((lb,i)=>{const b=el("button",{class:"cr-opt"+((P.av[k]|0)===i?" sel":""),onclick:()=>{P.av[k]=i;P.av.g="";redraw();rebuild()}});
     b.innerHTML=thumb({[k]:i});b.append(el("span",{},lb));if(sub)b.append(el("small",{},sub(i)));grid.append(b)});return grid};
-  if(key==="w"){const grid=el("div",{class:"cr-grid"});
-   CLASSES.forEach((c,ci)=>[0,1].forEach(v=>{const sel=(P.av.w|0)===ci&&(P.av.wv|0)===v;const b=el("button",{class:"cr-opt"+(sel?" sel":""),onclick:()=>{P.av.w=ci;P.av.wv=v;redraw();rebuild()}});
+  if(key==="g"){const grid=el("div",{class:"cr-grid"});
+   ASSETS.heroes.forEach(h=>{const c=CLASSES[h.c];const b=el("button",{class:"cr-opt"+(P.av.g===h.id?" sel":""),onclick:()=>{P.av.g=h.id;P.av.w=h.c;redraw();rebuild()}});
+    b.innerHTML=`<img class="pxa gimg" src="${h.url}" alt="" draggable="false">`;b.append(el("span",{},c.th),el("small",{},c.atk==="melee"?"melee":"ranged"));grid.append(b)});
+   const cu=el("button",{class:"cr-opt"+(!P.av.g?" sel":""),onclick:()=>{P.av.g="";redraw();rebuild()}});cu.innerHTML=thumb({});cu.append(el("span",{},"Custom"),el("small",{},"build your own"));grid.append(cu);
+   panel.append(grid)}
+  else if(key==="w"){const grid=el("div",{class:"cr-grid"});
+   CLASSES.forEach((c,ci)=>[0,1].forEach(v=>{const sel=(P.av.w|0)===ci&&(P.av.wv|0)===v;const b=el("button",{class:"cr-opt"+(sel?" sel":""),onclick:()=>{P.av.w=ci;P.av.wv=v;P.av.g="";redraw();rebuild()}});
     b.innerHTML=thumb({w:ci,wv:v});b.append(el("span",{},c.th),el("small",{},AV.wpn[ci][v]+" · "+(c.atk==="melee"?"melee":"ranged")));grid.append(b)}));panel.append(grid)}
   else if(key==="e"){panel.append(optGrid("e",AV.eyes),el("div",{class:"cr-lbl"},"Face accessory"),optGrid("fa",AV.facc))}
   else if(key){const arr={hh:AV.hair,hd:AV.hat,bd:AV.armor,bk:AV.back}[key];panel.append(optGrid(key,arr))}

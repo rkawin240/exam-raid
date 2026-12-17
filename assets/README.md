@@ -61,3 +61,8 @@ facing right, centered, transparent background, single creature only, original d
 1. เปิด https://github.com/rkawin240/exam-raid/tree/main/assets
 2. กด **Add file → Upload files** ลากไฟล์ที่ตั้งชื่อถูกแล้วมาวาง แล้วกด **Commit changes**
 3. รอ 1–2 นาที แล้วรีเฟรชหน้าเกม
+
+## Whole-body heroes (students pick on the HERO tab)
+`assets/hero_<class>_<n>.webp|png`, class = warrior, mage, archer, guardian, sage, brawler; n = 1,2,3… with no gaps.
+One character per file, full body, facing LEFT, transparent or flat single-colour background (the game removes it, trims and scales).
+GPT prompt: project file parts/prompt_GPT_ฮีโร่ทั้งตัว.md
