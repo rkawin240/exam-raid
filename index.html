@@ -3039,12 +3039,12 @@ function ghTint(L,hair,skin,key){if(GH_C[key])return GH_C[key];const im=L.im,c=d
 function ghClipHair(head,hl,hat,ht,crown,key){if(GH_C[key])return GH_C[key];const W=head.width,H=head.height,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.drawImage(hl.im,0,0);
  const S=x.getImageData(0,0,W,H).data;x.clearRect(0,0,W,H);x.drawImage(head,0,0);const D=x.getImageData(0,0,W,H),d=D.data;
  const hc=document.createElement("canvas");hc.width=hat.naturalWidth;hc.height=hat.naturalHeight;const hx=hc.getContext("2d");hx.drawImage(hat,0,0);const hd=hx.getImageData(0,0,hc.width,hc.height).data;
- const k=GH.fr/400,ex=(130+71)*k,ey=(250-74)*k,rx=80*k,ry=78*k,brim=ht[2]+hc.height*(crown?1:.86);
+ const helm=crown===2,k=GH.fr/400,ex=(130+71)*k,ey=(250-74)*k,rx=80*k,ry=78*k,brim=ht[2]+hc.height*(helm?.5:crown?1:.86),xr=ht[1]+hc.width*.86;
  const inHat=(X,Y)=>{const u=X-ht[1],v=Y-ht[2];return u>=0&&v>=0&&u<hc.width&&v<hc.height&&hd[(v*hc.width+u)*4+3]>40};
  const keep=new Uint8Array(W*H),cut=new Uint8Array(W*H);
  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const o=(j*W+i)*4;if(d[o+3]<20)continue;const X=i+hl[1],Y=j+hl[2],r=S[o],g=S[o+1],b=S[o+2];
   const skin=r>150&&r-b>45&&r>=g;const sk=((X-ex)/rx)**2+((Y-ey)/ry)**2<=1;
-  const ok=skin||inHat(X,Y)||(sk&&(crown||Y>brim));if(ok)keep[j*W+i]=1;else{d[o+3]=0;cut[j*W+i]=1}}
+  const ok=helm?(inHat(X,Y)||(Y>brim&&X<=xr)):(skin||inHat(X,Y)||(sk&&(crown||Y>brim)));if(ok)keep[j*W+i]=1;else{d[o+3]=0;cut[j*W+i]=1}}
  for(let j=1;j<H-1;j++)for(let i=1;i<W-1;i++){const q=j*W+i;if(!keep[q])continue;if(cut[q-1]||cut[q+1]||cut[q-W]||cut[q+W]){const o=q*4;d[o]=38;d[o+1]=22;d[o+2]=48}}
  x.putImageData(D,0,0);return GH_C[key]=c}
 const GH_FR={idle0:{},idle1:{up:2},wind:{dx:4,wa:45,wx:3,wy:-2},strike:{dx:-8,up:-1,wa:-95,wx:-6,wy:2},hurt:{dx:6,hurt:1},cast:{up:-1,wa:-10,wx:-2,wy:-10,glow:1}};
@@ -3053,7 +3053,7 @@ function ghDraw(x,a,f,ox){const P=GH_FR[f]||{},dx=(P.dx||0)+ox,up=P.up||0,sk=AV.
  const bk=(a.bk|0)-1,hd=(a.hd|0)-1,fa=(a.fa|0)-1,bd=Math.min(5,a.bd|0),hh=GH_HELM.includes(a.hd|0)?0:(a.hh|0);
  const ac=AV.accC[a.ac|0];if(bk>=0&&GH.back[bk]){const L=GH.back[bk];put(L,up,ghTint(L,ac,null,"k"+bk+ac))}
  const B=GH.body[bd];put(B,0,ghTint(B,null,sk,"b"+bd+sk));
- const Hd=GH.head[hh]||GH.head[0];let hi=ghTint(Hd,hh?hc:null,sk,"h"+hh+hc+sk);const HT=hd>=0&&GH.hat[hd];if(HT&&hh&&HT.im.naturalWidth)hi=ghClipHair(hi,Hd,HT.im,HT,(a.hd|0)===8,"c"+hh+hc+sk+"_"+hd);put(Hd,up,hi);
+ const Hd=GH.head[hh]||GH.head[0];let hi=ghTint(Hd,hh?hc:null,sk,"h"+hh+hc+sk);const HT=hd>=0&&GH.hat[hd];const isHelm=GH_HELM.includes(a.hd|0);if(HT&&(hh||isHelm)&&HT.im.naturalWidth)hi=ghClipHair(hi,Hd,HT.im,HT,isHelm?2:(a.hd|0)===8?1:0,"c"+hh+hc+sk+"_"+hd);put(Hd,up,hi);
  if(fa>=0&&GH.face[fa]){const L=GH.face[fa];put(L,up,ghTint(L,ac,null,"f"+fa+ac))}
  if(HT)put(HT,up,ghTint(HT,ac,null,"t"+hd+ac));
  const wi=((a.w|0)*2+(a.wv|0))%12,W=GH.wpn[wi];if(W){const[,gx,gy,ang,flat]=W;let A=flat?(f==="strike"?-25:f==="wind"?10:0):-(ang)+(P.wa||0)*(f==="wind"||f==="strike"?1:0)+(f==="cast"?-(ang)*0:0);
