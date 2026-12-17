@@ -4445,7 +4445,7 @@ function show(id){for(const s of["landing","player","host"])$("#"+s).classList.t
  const inp=$("#l-code");inp.value=room;
  const go=()=>{const c=inp.value.toUpperCase().replace(/[^A-Z0-9]/g,"");if(c.length!==5){toast("Room codes have 5 letters");return}const u=new URL(location.href);u.searchParams.set("room",c);history.replaceState(null,"",u);playerStart(c)};
  $("#l-go").onclick=go;decorLanding();inp.addEventListener("keydown",e=>{if(e.key==="Enter")go()});
- $("#l-host").onclick=()=>{const u=new URL(location.href);u.searchParams.set("host","1");history.replaceState(null,"",u);hostStart()};
+ $("#l-host").onclick=async e=>{const u=new URL(location.href);u.searchParams.set("host","1");history.replaceState(null,"",u);e.target.disabled=true;e.target.textContent="Loading…";await loadAssets(true);hostStart()};
 })();
 </script>
 </body>
