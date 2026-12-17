@@ -394,6 +394,10 @@ svg.bolt{filter:drop-shadow(0 0 8px #9fe0ff);z-index:45}
 body.pxq .passage,body.pxq .stem,body.pxq .opt>span:not(.num):not(.cnt),body.pxq .explain{font-family:var(--px)}
 .logo{font-family:var(--px2)!important;letter-spacing:1px}
 
+#scene.clean .qp2{display:none}#scene.clean.showq .qp2{display:flex}#scene.clean.showq .revbar{display:none}
+.revbar{position:absolute;left:50%;transform:translateX(-50%);bottom:5.4em;width:min(1500px,94%);z-index:21;display:flex;align-items:center;gap:1em;padding:.55em 1em;border-radius:1em;background:#12142ee0;border:1px solid #ffffff30;font-size:max(1em,12px)}
+.revbar .ra{flex:1;min-width:0;display:flex;flex-direction:column;gap:.2em}.revbar .ra b{font-size:1.25em;color:#7cf29a}.revbar .rx{font-size:.92em;color:#d6d9f5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.revbar .rb{display:flex;align-items:center;gap:.6em;flex:none}
 #scene.reading::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#141836f2,#07081af8);z-index:55;pointer-events:none}
 #scene.reading .qp2{z-index:60;top:5.2em;bottom:1em;max-height:none;width:min(1800px,96%);font-size:1.22em;transition:none}
 #scene.reading .qp2 .passage{font-size:1.25em;line-height:1.55}
@@ -3498,7 +3502,7 @@ function netBadge(c,elm){if(!c)return;const set=ok=>{elm.textContent=ok?"● Onl
    HOST (teacher / projector)
    ==================================================================== */
 const H={client:null,G:null,pubT:0,pubPending:false,timerI:null,bots:{},anim:false};
-const CFG_DEF={bossMode:"random",timeMode:"auto",timeMul:1,fixed:30,hearts:3,counter:0.4,revive:2,hp:1,shuffle:false,explain:true,autoReveal:true,readMode:"long",readHold:true,font:"pixel",pxq:false,phoneQ:true,sound:true,rpg:true,rst:0,stageSel:{}};
+const CFG_DEF={bossMode:"random",timeMode:"auto",timeMul:1,fixed:30,hearts:3,counter:0.4,revive:2,hp:1,shuffle:false,explain:true,autoReveal:true,readMode:"long",readHold:true,bigQ:true,font:"pixel",pxq:false,phoneQ:true,sound:true,rpg:true,rst:0,stageSel:{}};
 function loadCfg(){let c={};try{c=JSON.parse(localStorage.getItem("onetraid_cfg")||"{}")||{}}catch(e){}return{...CFG_DEF,...c,stageSel:{...(c.stageSel||{})}}}
 function saveCfg(){try{localStorage.setItem("onetraid_cfg",JSON.stringify(H.G.cfg))}catch(e){}saveHost()}
 function applyCfg(){const c=H.G.cfg||(H.G.cfg=loadCfg());RULES.hearts=clamp(c.hearts|0,1,5);RULES.counterBelow=+c.counter||0;RULES.reviveStreak=clamp(c.revive|0,1,5);RULES.reviveHearts=Math.min(2,RULES.hearts);RULES.hpMul=+c.hp||1;SFX.on=c.sound!==false;H.G.timeMul=+c.timeMul||1}
@@ -3647,7 +3651,7 @@ function hostNext(){
 function hostStartQuestion(){
  const G=H.G,set=getSet(G.setId),item=set.items[G.order[G.qi]],prev=G.qi>0?set.items[G.order[G.qi-1]]:null;
  G.perms=G.perms||{};if(G.cfg&&G.cfg.shuffle&&!G.perms[G.qi]){const a=item.options.map((_,i)=>i+1);for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}G.perms[G.qi]=a}
- H.reading=readFirst(item);G.phase="question";G.qDur=timeFor(item,prev)*1000;G.qStart=Date.now();G.paused=false;G.hold=false;if(H.reading&&(!G.cfg||G.cfg.readHold!==false)){G.paused=true;G.hold=true;G.pauseAt=G.qStart}G.lastReveal=null;
+ const rf=readFirst(item);H.reading=rf||(!G.cfg||G.cfg.bigQ!==false);G.phase="question";G.qDur=timeFor(item,prev)*1000;G.qStart=Date.now();G.paused=false;G.hold=false;if(rf&&(!G.cfg||G.cfg.readHold!==false)){G.paused=true;G.hold=true;G.pauseAt=G.qStart}G.lastReveal=null;
  renderHost();publish(true);hostRunTimer();
 }
 function hostRunTimer(){
@@ -3874,9 +3878,14 @@ function renderPlay(box,animate){
   top3.length?el("div",{class:"top3"},"👑 "+top3.map(p=>`${p.name} ${p.score.toLocaleString()}`).join("  /  ")):null));
  sc.append(el("div",{class:"righthud",id:"h-count2"}));
  // party
+ if(animate&&R&&G.phase==="reveal")for(const[pid,r]of Object.entries(R.per)){const P=G.players[pid];if(!P)continue;if(r.ko&&!R.killed)P._koP=1;if(r.rv)P._rvP=1}
  const layer=el("div",{class:"party2",id:"party2"});sc.append(layer);
  // question panel
  if(G.phase!=="intro")sc.append(buildQPanel(item,rev?R:null));
+ if(G.phase==="reveal"&&R&&(!G.cfg||G.cfg.bigQ!==false)){sc.classList.add("clean");
+  const pm=permOf(G.qi)||item.options.map((_,i)=>i+1),ex=(G.cfg?G.cfg.explain!==false:true)&&item.explain;
+  sc.append(el("div",{class:"revbar",id:"revbar"},el("div",{class:"ra"},el("b",{},`✔ ${toDisp(G.qi,R.ans)}. ${item.options[R.ans-1]}`),ex?el("span",{class:"rx"},item.explain):null),
+   el("div",{class:"rb"},el("span",{class:"muted"},`Accuracy ${Math.round(R.acc*100)}%`),el("button",{onclick:()=>sc.classList.toggle("showq"),title:"Q"},"📖 Question"),el("button",{class:"primary",id:"btn-next2",onclick:()=>{if(!H.anim)hostNext()}},"RANKING ▶"))))}
  // roster
  sc.append(el("div",{class:"roster",id:"roster"},el("div",{class:"track",id:"rtrack"})));
  sc.append(el("div",{class:"flash",id:"flash"}),el("div",{class:"banner",id:"banner"}));
@@ -3933,6 +3942,7 @@ function openSettings(done){
   box.append(tog("Show questions on phones","phoneQ","Off = phones show only colored 1–4 buttons; students read the big screen"));
   box.append(seg("Font style","font",[["pixel","Pixel 8-bit"],["clean","Clean"]],"Changes menus, buttons and labels on the big screen and phones"));
    box.append(seg("Big reading view first","readMode",[["off","Off"],["long","Long passages"],["passage","Every passage"],["always","Always"]],"Starts the question as a full-screen reading page. Press R or the Read/Battle button to switch views."));
+   box.append(tog("Big question screen while answering","bigQ","Every question fills the screen until everyone has answered. At the reveal the question panel goes away so the battle has the whole screen (press Q to see it again)."));
    box.append(tog("Timer waits while reading","readHold","The clock starts when you switch to Battle view (R). Press P any time to pause or resume."));
    box.append(tog("Pixel font for passages","pxq","Off = passages and options use a plain font that is easier to read"));
    box.append(tog("Show answer explanations","explain"));
@@ -3963,11 +3973,12 @@ function buildQPanel(item,R){
  return qp;
 }
 function partyOrder(){return Object.entries(H.G.players).sort((a,b)=>(a[1].no||0)-(b[1].no||0))}
+function dispGhost(p){return p.ghost?!p._koP:!!p._rvP}
 function buildParty(){
  const layer=$("#party2");if(!layer)return;layer.innerHTML="";H.cards={};
  const list=partyOrder();
  for(const[pid,p]of list){
-  const ch=el("div",{class:"ch"+(p.ghost?" ghost":""),"data-pid":pid});
+  const ch=el("div",{class:"ch"+(dispGhost(p)?" ghost":""),"data-pid":pid});
   const cls=CLASSES[p.av.w|0]||CLASSES[0];
   ch.append(el("div",{class:"tag"},el("span",{class:"ok"},"✓"),String(p.no||"")));
   ch.append(el("div",{class:"aura",style:`--ac:${AV.outfit[p.av.o|0]}`}));
@@ -3988,7 +3999,7 @@ function fitQP(){const qp=$("#qp");if(!qp)return;const rd=$("#scene").classList.
 function placeParty(){
  const sc=$("#scene"),layer=$("#party2");if(!sc||!layer)return;
  fitRig();const fs=fitScene(),W=sc.clientWidth,Hh=sc.clientHeight,list=[...layer.children].filter(e=>e.classList.contains("ch")),n=list.length;
- fitQP();const qp=$("#qp"),rd=sc.classList.contains("reading");if(rd)sc.classList.remove("reading");const qTop=qp?qp.offsetTop:Hh-90;if(rd)sc.classList.add("reading");const bottom=qTop-16,top=Hh*0.2,band=Math.max(120,bottom-top);
+ fitQP();const qp=$("#qp"),rd=sc.classList.contains("reading");if(rd)sc.classList.remove("reading");const rb=sc.classList.contains("clean")&&$("#revbar"),qTop=rb?rb.offsetTop:qp?qp.offsetTop:Hh-90;if(rd)sc.classList.add("reading");const bottom=qTop-16,top=Hh*0.2,band=Math.max(120,bottom-top);
  const bw=$("#boss");if(bw){bw.style.height=Math.max(140,bottom-Hh*0.06+20)+"px";bw.style.top=Hh*0.06+"px"}
  if(!n)return;
  const rows=n<=10?1:n<=24?2:3,per=Math.ceil(n/rows);
@@ -4007,7 +4018,7 @@ function buildRoster(){
  requestAnimationFrame(()=>{const ro=$("#roster");if(!ro)return;const over=tr.scrollWidth-ro.clientWidth;
   if(over>0){tr.animate([{transform:"translateX(0)"},{transform:`translateX(${-over-20}px)`}],{duration:Math.max(8000,over*40),direction:"alternate",iterations:Infinity,easing:"ease-in-out"})}});
 }
-function fillChip(c,p){c.className="chip"+(p.ghost?" ghost":"");c.innerHTML="";
+function fillChip(c,p){c.className="chip"+(dispGhost(p)?" ghost":"");c.innerHTML="";
  const cls=CLASSES[p.av.w|0]||CLASSES[0];
  c.append(el("div",{class:"cn"},el("b",{},(p.no||"")+" "),p.name),
   el("div",{class:"cs"},p.ghost?el("span",{class:"gh"},"👻 GHOST"):el("span",{class:"hh"},"♥".repeat(p.hearts)+"♡".repeat(Math.max(0,maxH(p)-p.hearts)))),
@@ -4024,7 +4035,7 @@ function addPlayerCard(pid){
 }
 function updatePlayerCard(pid,full){
  const c=H.cards&&H.cards[pid],p=H.G.players[pid];if(!c||!p)return;
- c.classList.toggle("ghost",!!p.ghost);
+ c.classList.toggle("ghost",dispGhost(p));
  if(c.classList.contains("ch")){if(full){c.querySelector(".body").innerHTML=avatarAnimHTML(p.av);c.querySelector(".cname").textContent=(rpgOn()&&p.hs&&p.hs.lv>1?`Lv${p.hs.lv} `:"")+p.name}const chip=H.chips&&H.chips[pid];if(chip)fillChip(chip,p);return}
  const ht=c.querySelector(".ht");if(ht)ht.textContent=CLASSES[p.av.w|0].th;
  if(full){c.querySelector(".nm").textContent=`${p.no||""}. ${p.name}`;c.querySelector(".av").innerHTML=avatarHTML(p.av)}
@@ -4081,6 +4092,7 @@ async function animateReveal(R,fill,gf,hpTxt,bossEl){
  const G=H.G,sc=$("#scene");if(!sc)return;H.anim=true;const tok=H.animTok=(H.animTok||0)+1;
  const alive=()=>H.animTok===tok&&sc.isConnected;
  try{await animateReveal2(R,fill,gf,hpTxt,bossEl,G,sc,alive)}catch(e){console.warn(e)}
+ for(const p of Object.values(G.players)){if(p._koP||p._rvP){delete p._koP;delete p._rvP;}}
  if(H.animTok===tok)H.anim=false;
 }
 async function animateReveal2(R,fill,gf,hpTxt,bossEl,G,sc,alive){
@@ -4112,11 +4124,11 @@ async function animateReveal2(R,fill,gf,hpTxt,bossEl,G,sc,alive){
   for(const pid of hurt){const c=H.cards[pid];if(!c)continue;const r=R.per[pid];
    heroPose(c,"hurt",700);c.animate([{transform:"none",filter:"none"},{transform:"translate(18px,-6px) rotate(8deg)",filter:"brightness(2) sepia(1) hue-rotate(-50deg) saturate(6)",offset:.25},{transform:"translate(-6px,0)",offset:.6},{transform:"none",filter:"none"}],{duration:650});
    floatText(+c.dataset.cx,+c.dataset.cy-30,"-1♥","#ff5d73",1.2,1100);
-   if(r.ko){setTimeout(()=>{if(!c.isConnected)return;FX.burst(+c.dataset.cx,+c.dataset.cy,"#bfe6ff",14,140,3,.9,-80);floatText(+c.dataset.cx,+c.dataset.cy-60,"DOWN!","#bfe6ff",1,1200)},500)}
+   if(r.ko){setTimeout(()=>{if(!c.isConnected)return;const P=G.players[pid];if(P){delete P._koP;updatePlayerCard(pid)}FX.burst(+c.dataset.cx,+c.dataset.cy,"#bfe6ff",14,140,3,.9,-80);floatText(+c.dataset.cx,+c.dataset.cy-60,"DOWN!","#bfe6ff",1,1200)},500)}
   }
   await sleep(700);
  }
- for(const pid of pids){const r=R.per[pid],c=H.cards[pid];if(!c)continue;
+ for(const pid of pids){const r=R.per[pid],c=H.cards[pid],P=G.players[pid];if(P){delete P._koP;delete P._rvP}if(!c)continue;
   if(r.rv){FX.burst(+c.dataset.cx,+c.dataset.cy,"#8fd3ff",22,200,4,1,-120);floatText(+c.dataset.cx,+c.dataset.cy-40,"REVIVED!","#8fd3ff",1.1,1500)}
   if(r.gain)floatText(+c.dataset.cx,+c.dataset.cy-40,"+1♥","#3ddc97",1.1,1300);
   if(r.cr)floatText(+c.dataset.cx,+c.dataset.cy-70,"CRIT!","#ffd166",1.2,1400);
@@ -4211,6 +4223,7 @@ document.addEventListener("keydown",e=>{
  if(!H.G||document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
  if(e.code==="KeyP"&&H.G.phase==="question"){e.preventDefault();togglePause();return}
   if(e.code==="KeyR"&&H.G.phase==="question"){e.preventDefault();toggleReading();return}
+  if((e.code==="KeyQ"||e.code==="KeyR")&&H.G.phase==="reveal"){const sc=$("#scene");if(sc){e.preventDefault();sc.classList.toggle("showq")}return}
   if(e.code==="Space"){e.preventDefault();const G=H.G;if(G.phase==="question")hostReveal();else if((G.phase==="reveal"&&!H.anim)||G.phase==="board")hostNext()}
  if(e.code==="KeyF"&&!e.repeat){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}
 });
