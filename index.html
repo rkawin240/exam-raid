@@ -58,7 +58,7 @@ input,select{font-family:inherit;font-size:1.1rem;padding:.6em .8em;border-radiu
 .p-gold{color:var(--gold);font-weight:700;white-space:nowrap}
 .p-items{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:.85rem}.p-it{font-size:1.3rem;padding:4px 10px;display:flex;align-items:center;gap:4px}.p-it small{font-size:.75rem}
 .sh-ph{gap:4px;padding:12px}.sh-gold{color:var(--gold);font-weight:700;font-size:1.2rem}.sh-list{display:flex;flex-direction:column;gap:6px;margin-top:10px}.sh-sec{font-weight:700;color:#bcd0ff}
-.sh-row{display:flex;align-items:center;gap:8px;background:#ffffff0d;border-radius:10px;padding:6px 8px}.sh-row.on{outline:2px solid var(--gold)}.sh-row .ic{font-size:1.6rem}.icimg{width:1.7em;height:1.7em;display:block;image-rendering:auto}.p-it .icimg{width:2rem;height:2rem}.sh-row .nm{flex:1;min-width:0;display:flex;flex-direction:column}.sh-row .nm small{color:var(--muted);font-size:.78rem}
+.sh-row{display:flex;align-items:center;gap:8px;background:#ffffff0d;border-radius:10px;padding:6px 8px}.sh-row.on{outline:2px solid var(--gold)}.sh-row .ic{font-size:1.6rem}.advb i{font-style:normal;font-size:.78em;margin-left:.6em;padding:.1em .5em;border-radius:6px;background:#0003;white-space:nowrap}.advsel{width:auto;padding:.45em .5em;font:inherit;color:inherit;background:#2a2750;border:1px solid #ffffff22;border-radius:10px}.p-rdy{position:sticky;bottom:10px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:12px}.p-rdy button{width:100%;font-size:1.2rem;padding:.75em}.p-rdy small{background:#14122bcc;border-radius:8px;padding:1px 8px}.icimg{width:1.7em;height:1.7em;display:block;image-rendering:auto}.p-it .icimg{width:2rem;height:2rem}.sh-row .nm{flex:1;min-width:0;display:flex;flex-direction:column}.sh-row .nm small{color:var(--muted);font-size:.78rem}
 .sh-slot{color:var(--muted);font-size:.85rem;margin-top:4px}.sh-prev{width:120px;margin:8px auto 0}
 .p-lv{display:flex;align-items:center;gap:6px;font-size:.75rem;margin-top:2px}.p-lv b{font-family:var(--px2);font-size:.6rem;color:var(--gold)}.p-lv .xpbar{height:7px;border-width:1px;max-width:110px}.p-pt{color:var(--gold);font-weight:700}
 .xpgain{color:#3ddc97;font-family:var(--px2);font-size:.85rem;margin-top:4px}
@@ -3524,7 +3524,7 @@ function netBadge(c,elm){if(!c)return;const set=ok=>{elm.textContent=ok?"● Onl
    HOST (teacher / projector)
    ==================================================================== */
 const H={client:null,G:null,pubT:0,pubPending:false,timerI:null,bots:{},anim:false};
-const CFG_DEF={bossMode:"random",timeMode:"auto",timeMul:1,fixed:30,hearts:3,counter:0.4,revive:2,hp:1,shuffle:false,explain:true,autoReveal:true,readMode:"long",readHold:true,bigQ:true,shop:"5",shopSec:40,font:"pixel",pxq:false,phoneQ:true,sound:true,rpg:true,lvScale:true,rst:0,stageSel:{}};
+const CFG_DEF={bossMode:"random",timeMode:"auto",timeMul:1,fixed:30,hearts:3,counter:0.4,revive:2,hp:1,shuffle:false,explain:true,autoReveal:true,readMode:"long",readHold:true,bigQ:true,shop:"5",shopSec:40,font:"pixel",pxq:false,phoneQ:true,sound:true,rpg:true,lvScale:true,adv:"teacher",advSec:8,rst:0,stageSel:{}};
 function loadCfg(){let c={};try{c=JSON.parse(localStorage.getItem("onetraid_cfg")||"{}")||{}}catch(e){}return{...CFG_DEF,...c,stageSel:{...(c.stageSel||{})}}}
 function saveCfg(){try{localStorage.setItem("onetraid_cfg",JSON.stringify(H.G.cfg))}catch(e){}saveHost()}
 function applyCfg(){const c=H.G.cfg||(H.G.cfg=loadCfg());RULES.hearts=clamp(c.hearts|0,1,5);RULES.counterBelow=+c.counter||0;RULES.reviveStreak=clamp(c.revive|0,1,5);RULES.reviveHearts=Math.min(2,RULES.hearts);RULES.hpMul=+c.hp||1;SFX.on=c.sound!==false;H.G.timeMul=+c.timeMul||1}
@@ -3590,7 +3590,7 @@ function publicState(){
  }
  const S={v:1,code:G.code,gid:G.gameId||"",phase:G.phase,set:G.setId,setName:(getSet(G.setId)||{}).name,qi:G.qi,total:G.order.length,
   item:G.qi>=0?G.order[G.qi]:-1,rem:G.phase==="question"?Math.max(0,G.qStart+G.qDur-(G.paused?G.pauseAt:Date.now())):0,pz:G.phase==="question"&&G.paused?1:0,fn:G.cfg&&G.cfg.font==="clean"?1:0,dur:G.qDur,res,
-  boss:G.boss?{i:G.boss.idx,hp:G.boss.hp,max:G.boss.max}:null,stg:G.boss&&G.stages?{i:G.boss.stage,n:G.stages.length,name:themeOf(G.boss.stage).name,boss:themeOf(G.boss.stage).boss.name}:null,bd:G.bossesDefeated,np:Object.keys(G.players).length,H:RULES.hearts,RV:RULES.reviveStreak,CB:RULES.counterBelow,pq:G.cfg&&G.cfg.phoneQ===false?0:1,rpg:rpgOn()?1:0,rst:(G.cfg&&G.cfg.rst)||0,perm:G.qi>=0?permOf(G.qi):null,...(G.phase==="shop"?{srem:Math.max(0,G.shopEnd-Date.now())}:{})};
+  boss:G.boss?{i:G.boss.idx,hp:G.boss.hp,max:G.boss.max}:null,stg:G.boss&&G.stages?{i:G.boss.stage,n:G.stages.length,name:themeOf(G.boss.stage).name,boss:themeOf(G.boss.stage).boss.name}:null,bd:G.bossesDefeated,np:Object.keys(G.players).length,H:RULES.hearts,RV:RULES.reviveStreak,CB:RULES.counterBelow,pq:G.cfg&&G.cfg.phoneQ===false?0:1,...(advMode()==="ready"&&(G.phase==="reveal"||G.phase==="shop")?{rdy:advNeed()}:{}),rpg:rpgOn()?1:0,rst:(G.cfg&&G.cfg.rst)||0,perm:G.qi>=0?permOf(G.qi):null,...(G.phase==="shop"?{srem:Math.max(0,G.shopEnd-Date.now())}:{})};
  if(G.lastReveal&&(G.phase==="reveal"||G.phase==="board"))S.rv={ans:toDisp(G.qi,G.lastReveal.ans),counter:G.lastReveal.counter?1:0,acc:G.lastReveal.acc,killed:G.lastReveal.killed?1:0};
  return S;
 }
@@ -3615,6 +3615,7 @@ function hostOnMsg(d){
   updateCounts();publish();return;
  }
  if(d.t==="hello"){publish();return}
+ if(d.t==="ready"){if(G.players[d.pid]&&d.qi===G.qi&&advMode()==="ready"&&(G.phase==="reveal"||G.phase==="board"||G.phase==="shop")){advRd()[d.pid]=1;publish()}return}
  if(d.t==="buy"){const p=G.players[d.pid],it=itemOf(d.id)||eqOf(d.id);if(!p||!it||G.phase!=="shop")return;shopLog(p,it);return}
  if(d.t==="item"){
   const p=G.players[d.pid],it=itemOf(d.id);if(!p||!it||G.phase!=="question"||d.qi!==G.qi||p.itemQ===G.qi||!rpgOn())return;
@@ -3676,6 +3677,26 @@ function hostBegin(){
  G.boss=null;G.bossesDefeated=0;
  hostNext();
 }
+/* ---------- moving on without the teacher ----------
+   teacher: only the teacher's button · auto: a countdown after each result · ready: students press CONTINUE */
+const ADV_BOARD=6,ADV_WAIT=45; // seconds: ranking page, longest wait for CONTINUE
+function advMode(){const m=H.G&&H.G.cfg&&H.G.cfg.adv;return m==="auto"||m==="ready"?m:"teacher"}
+function advRd(){const k=H.G.qi+(H.G.phase==="shop"?"s":"");if(H.rdK!==k){H.rdK=k;H.rd={}}return H.rd}
+/* who we wait for: real students who answered this question or the one before (a closed phone never blocks the class) */
+function advNeed(){const G=H.G,rd=advRd();const a=Object.keys(G.players).filter(id=>!(id in H.bots)&&(G.players[id].answers[G.qi]||G.players[id].answers[G.qi-1]||rd[id]));return{n:a.filter(id=>rd[id]).length,of:a.length}}
+function advLabel(t){document.querySelectorAll(".advb").forEach(b=>{let e=b.querySelector("i");if(!t){if(e)e.remove();return}if(!e){e=el("i",{});b.append(e)}if(e.textContent!==t)e.textContent=t})}
+function advTick(){const G=H.G;if(!G||!G.cfg)return;const m=advMode(),now=Date.now(),dt=Math.min(1000,now-(H.advLast||now));H.advLast=now;
+ if(m==="teacher"){advLabel("");H.advK="";return}
+ if(G.phase==="question"&&G.hold){ // reading time: start the clock by itself
+  const it=getSet(G.setId).items[G.order[G.qi]],len=(it.passage||"").length+(it.stem||"").length;if(now-G.qStart>clamp(len/18,10,45)*1000)setPause(false);return}
+ if(G.phase==="shop"){if(m==="ready"){const r=advNeed();advLabel(`${r.n}/${r.of} ready`);if(r.of&&r.n>=r.of){clearInterval(H.shopI);hostNext()}}return}
+ if((G.phase!=="reveal"&&G.phase!=="board")||H.anim||document.querySelector(".cfgov"))return;
+ const k=G.phase+G.qi,r=m==="ready"&&G.phase==="reveal"?advNeed():null,wait=r&&r.of;
+ if(H.advK!==k){H.advK=k;H.advLeft=(G.phase==="board"?ADV_BOARD:wait?ADV_WAIT:+G.cfg.advSec||8)*1000;H.advHold=false}
+ if(!H.advHold)H.advLeft-=dt;
+ const sec=Math.max(0,Math.ceil(H.advLeft/1000));advLabel((wait?`${r.n}/${r.of} ready · `:"")+(H.advHold?"⏸ paused":sec+"s"));
+ if(!H.advHold&&(H.advLeft<=0||(wait&&r.n>=r.of))){H.advK="";hostNext()}}
+setInterval(()=>{try{if(H.G&&H.client)advTick()}catch(e){console.error(e)}},250);
 function shopDue(){const G=H.G,m=G.cfg&&G.cfg.shop;if(!rpgOn()||!m||m==="off"||G.qi+1>=G.order.length)return false;
  if(m==="boss")return !!(G.lastReveal&&G.lastReveal.killed);const n=+m;return n>0&&(G.qi+1)%n===0}
 function hostShop(){const G=H.G;G.phase="shop";G.shopEnd=Date.now()+(+(G.cfg&&G.cfg.shopSec)||40)*1000;H.shopLog=[];publish(true);renderHost();SFX.on&&SFX.fanfare&&SFX.fanfare();
@@ -3690,7 +3711,7 @@ function shopPanel(){const G=H.G;
   el("div",{class:"sh-sec"},"Gear (weapon · armor · charm)"),el("div",{class:"sh-grid"},SHOP.eq.map(it=>card(it,eqBonusTxt(it.b)))),
   el("div",{class:"sh-log",id:"shop-log"}));
  const bar=el("div",{class:"revbar",id:"revbar"},el("div",{class:"ra"},el("b",{},"Shop closes in ",el("span",{id:"shop-t"},Math.ceil(Math.max(0,G.shopEnd-Date.now())/1000))," s")),
-  el("div",{class:"rb"},el("button",{onclick:()=>shopAdd(20)},"+20 sec"),el("button",{class:"primary",onclick:()=>{clearInterval(H.shopI);hostNext()}},"CONTINUE ▶")));
+  el("div",{class:"rb"},el("button",{onclick:()=>shopAdd(20)},"+20 sec"),el("button",{class:"primary advb",onclick:()=>{clearInterval(H.shopI);hostNext()}},"CONTINUE ▶")));
  return[box,bar]}
 function hostNext(){
  const G=H.G;
@@ -3811,6 +3832,7 @@ function topbar(){
   el("div",{class:"grow"}),net,
   el("button",{title:"Fullscreen (F)",onclick:()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}},"⛶"),
   el("button",{title:"Sound",onclick:e=>{SFX.on=!SFX.on;if(H.G.cfg){H.G.cfg.sound=SFX.on;saveCfg()}e.target.textContent=SFX.on?"🔊":"🔇"}},SFX.on?"🔊":"🔇"),
+  G.phase!=="lobby"&&G.phase!=="setup"&&G.phase!=="end"?el("select",{class:"advsel",title:"How the game moves on after each question",onchange:e=>{G.cfg.adv=e.target.value;saveCfg();publish(true);e.target.blur()}},[["teacher","👆 Teacher"],["auto","⏱ Auto"],["ready","👥 Class"]].map(([v,t])=>el("option",{value:v,selected:advMode()===v},t))):null,
   G.phase!=="lobby"?el("button",{onclick:exportQuestionsCSV},"CSV by question"):null,
   G.phase!=="lobby"?el("button",{onclick:exportStudentsCSV},"CSV by student"):null,
   (G.phase==="question"||G.phase==="reveal"||G.phase==="board"||G.phase==="intro"||G.phase==="shop")?el("button",{class:"danger",onclick:()=>{if(confirm("End the game now and show results?"))hostEndNow()}},"End game"):null,
@@ -3945,7 +3967,7 @@ function renderPlay(box,animate){
  if(G.phase==="reveal"&&R&&(!G.cfg||G.cfg.bigQ!==false)){sc.classList.add("clean");
   const pm=permOf(G.qi)||item.options.map((_,i)=>i+1),ex=(G.cfg?G.cfg.explain!==false:true)&&item.explain;
   sc.append(el("div",{class:"revbar",id:"revbar"},el("div",{class:"ra"},el("b",{},`✔ ${toDisp(G.qi,R.ans)}. ${item.options[R.ans-1]}`),ex?el("span",{class:"rx"},item.explain):null),
-   el("div",{class:"rb"},el("span",{class:"muted"},`Accuracy ${Math.round(R.acc*100)}%`),el("button",{onclick:()=>sc.classList.toggle("showq"),title:"Q"},"📖 Question"),el("button",{class:"primary",id:"btn-next2",onclick:()=>{if(!H.anim)hostNext()}},"RANKING ▶"))))}
+   el("div",{class:"rb"},el("span",{class:"muted"},`Accuracy ${Math.round(R.acc*100)}%`),el("button",{onclick:()=>sc.classList.toggle("showq"),title:"Q"},"📖 Question"),el("button",{class:"primary advb",id:"btn-next2",onclick:()=>{if(!H.anim)hostNext()}},"RANKING ▶"))))}
  // roster
  sc.append(el("div",{class:"roster",id:"roster"},el("div",{class:"track",id:"rtrack"})));
  sc.append(el("div",{class:"flash",id:"flash"}),el("div",{class:"banner",id:"banner"}));
@@ -4010,6 +4032,8 @@ function openSettings(done){
    box.append(tog("Pixel font for passages","pxq","Off = passages and options use a plain font that is easier to read"));
    box.append(tog("Show answer explanations","explain"));
   box.append(tog("Auto-reveal when everyone has answered","autoReveal"));
+  box.append(seg("Next question","adv",[["teacher","Teacher"],["auto","Auto"],["ready","Class presses"]],"Auto = moves on by itself. Class presses = when every student taps CONTINUE (or after 45 s). You can switch any time in the top bar."));
+  if(c.adv==="auto")box.append(seg("Time on the answer","advSec",[[5,"5 s"],[8,"8 s"],[12,"12 s"],[20,"20 s"]]));
   box.append(tog("Sound effects","sound"));
   box.append(el("div",{class:"row",style:"justify-content:space-between;margin-top:14px"},el("button",{onclick:()=>{const keepSel=c.stageSel;Object.assign(c,CFG_DEF,{stageSel:{}});draw()}},"Reset to defaults"),el("button",{class:"primary",onclick:close},"Done ✓")));
  };draw();document.body.append(ov);
@@ -4031,7 +4055,7 @@ function buildQPanel(item,R){
  if(R&&(G.cfg?G.cfg.explain!==false:true))right.append(el("div",{class:"explain"},el("b",{},`Answer ${toDisp(G.qi,R.ans)}. ${item.options[R.ans-1]}  `),el("span",{},item.explain||"")));
  const ctr=el("div",{class:"row ctr"});
  if(G.phase==="question")ctr.append(el("button",{id:"btn-pause",onclick:togglePause,title:"P"},G.paused?"▶ Resume":"⏸ Pause"),el("button",{id:"btn-read",onclick:toggleReading,title:"R"},H.reading?"⚔️ Battle view":"📖 Read view"),el("button",{onclick:()=>addTime(10)},"+10 sec"),el("button",{class:"primary",onclick:hostReveal,title:"Space"},"REVEAL ▶"),el("span",{class:"muted keys"},"P pause · R view · Space reveal"));
- else if(G.phase==="reveal")ctr.append(el("button",{class:"primary",id:"btn-next",onclick:()=>{if(!H.anim)hostNext()}},"RANKING ▶"),el("span",{class:"muted"},`Class accuracy ${Math.round(R.acc*100)}%`));
+ else if(G.phase==="reveal")ctr.append(el("button",{class:"primary advb",id:"btn-next",onclick:()=>{if(!H.anim)hostNext()}},"RANKING ▶"),el("span",{class:"muted"},`Class accuracy ${Math.round(R.acc*100)}%`));
  right.append(ctr);qp.append(right);
  return qp;
 }
@@ -4227,7 +4251,7 @@ function renderBoard(box){
  const ghosts=ps.filter(([,p])=>p.ghost).length;
  right.append(el("div",{class:"muted",style:"margin-top:12px"},`Class accuracy ${Math.round((R.acc||0)*100)}% · ghosts waiting to revive: ${ghosts} (need ${RULES.reviveStreak} correct in a row)`));
  const last=G.qi+1>=G.order.length;
- const ov=el("div",{class:"overlay",id:"board"},el("div",{},el("div",{class:"board"},left,right),el("div",{class:"row",style:"justify-content:center;margin-top:18px"},el("button",{class:"primary",style:"font-size:1.3rem",onclick:hostNext},last?"RESULTS ▶":"NEXT ▶"),el("span",{class:"muted"},el("span",{class:"kbd"},"Space")))));
+ const ov=el("div",{class:"overlay",id:"board"},el("div",{},el("div",{class:"board"},left,right),el("div",{class:"row",style:"justify-content:center;margin-top:18px"},el("button",{class:"primary advb",style:"font-size:1.3rem",onclick:hostNext},last?"RESULTS ▶":"NEXT ▶"),el("span",{class:"muted"},el("span",{class:"kbd"},"Space")))));
  box.append(ov);
 }
 function stageBossImg(si){const th=themeOf(si),k=(THEMES.indexOf(th.base||th)+1)+(th.isAlt?"b":"");return{src:ASSETS.boss[k]||bossURL(th.boss.kind,false),pix:!ASSETS.boss[k],th,k}}
@@ -4289,6 +4313,7 @@ document.addEventListener("keydown",e=>{
  if(e.code==="KeyP"&&H.G.phase==="question"){e.preventDefault();togglePause();return}
   if(e.code==="KeyR"&&H.G.phase==="question"){e.preventDefault();toggleReading();return}
   if((e.code==="KeyQ"||e.code==="KeyR")&&H.G.phase==="reveal"){const sc=$("#scene");if(sc){e.preventDefault();sc.classList.toggle("showq")}return}
+  if(e.key.toLowerCase()==="p"&&advMode()!=="teacher"&&(H.G.phase==="reveal"||H.G.phase==="board")){H.advHold=!H.advHold;return}
   if(e.code==="Space"){e.preventDefault();const G=H.G;if(G.phase==="question")hostReveal();else if((G.phase==="reveal"&&!H.anim)||G.phase==="board")hostNext();else if(G.phase==="shop"){clearInterval(H.shopI);hostNext()}}
  if(e.code==="KeyF"&&!e.repeat){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}
 });
@@ -4425,7 +4450,7 @@ function pOnState(S){
  const key=S.phase+":"+S.qi;
  if(S.phase==="question"&&me&&me.ans)P.picked[S.qi]=me.ans;
  if(key!==P.lastPhaseKey||S.phase==="lobby"||S.phase==="board"||S.phase==="end"){P.lastPhaseKey=key;pRender()}
- else{pHeader();if(S.phase==="question"&&prevS&&(prevS.pz!==S.pz||prevS.dur!==S.dur))pTimerUpd(S)}
+ else{pHeader();pReadyUpd();if(S.phase==="question"&&prevS&&(prevS.pz!==S.pz||prevS.dur!==S.dur))pTimerUpd(S)}
 }
 function pTimerUpd(S){const tb=document.querySelector(".p-timer");if(!tb)return;clearInterval(P.timerI);tb.classList.toggle("paused",!!S.pz);const deadline=Date.now()+S.rem;const f=()=>{tb.firstChild.style.width=clamp((deadline-Date.now())/S.dur*100,0,100)+"%"};f();if(!S.pz)P.timerI=setInterval(()=>{f();if(deadline<=Date.now())clearInterval(P.timerI)},250)}
 function pHeaderEl(){
@@ -4444,6 +4469,9 @@ function pItemBar(S,me){const h=P.hero,used=P.usedQ===S.qi||!!(me&&me.it),wrap=e
  for(const it of have){const can=!used&&!(P.pendItem&&P.pendItem.qi===S.qi)&&(it.id==="pot"||it.id==="meat"?(!me.g&&me.h<(me.mh||S.H||3)):it.id==="phx"?!!me.g:it.id==="shd"?!me.sd:true);
   wrap.append(el("button",{class:"p-it",disabled:!can,title:it.d,onclick:()=>{P.pendItem={qi:S.qi,id:it.id};pSend({t:"item",qi:S.qi,id:it.id});const b=$("#p-items");if(b)[...b.querySelectorAll("button")].forEach(x=>x.disabled=true)}},icEl(it),el("small",{},"×"+h.inv[it.id])))}
  return wrap}
+function pReadyEl(S){const k=(S.gid||"")+S.phase+S.qi,sent=P.rdK===k,r=S.rdy||{n:0,of:0};
+ return el("div",{class:"p-rdy",id:"p-rdy"},S.rdy?el("button",{class:sent?"":"primary",disabled:sent,onclick:()=>{P.rdK=k;pSend({t:"ready",qi:S.qi});navigator.vibrate&&navigator.vibrate(20);pReadyUpd()}},sent?"✓ Waiting for friends":S.phase==="shop"?"DONE SHOPPING ▶":"CONTINUE ▶"):null,S.rdy&&r.of?el("small",{class:"muted"},`${r.n} of ${r.of} ready`):null)}
+function pReadyUpd(){const e=$("#p-rdy");if(e&&P.S)e.replaceWith(pReadyEl(P.S))}
 function pShop(box,S){const h=P.hero;
  const end=Date.now()+(S.srem||0);const t=el("b",{},Math.ceil((S.srem||0)/1000));clearInterval(P.timerI);P.timerI=setInterval(()=>{const r=Math.max(0,end-Date.now());t.textContent=Math.ceil(r/1000);if(!r)clearInterval(P.timerI)},500);
  const head=el("div",{class:"card center sh-ph"},el("div",{class:"bigmsg"},"🛒 SHOP"),el("div",{},"Closes in ",t," s"),el("div",{class:"sh-gold"},"🪙 "+h.gold+" gold"));
@@ -4458,7 +4486,7 @@ function pShop(box,S){const h=P.hero;
      :el("button",{class:"primary",disabled:h.gold<e.p,onclick:()=>{if(h.gold<e.p)return;h.gold-=e.p;h.own.push(e.id);h.eq[sl]=e.id;heroSave();pSend({t:"buy",id:e.id});pSendJoin();navigator.vibrate&&navigator.vibrate(20);draw()}},"🪙 "+e.p);
     gear.append(el("div",{class:"sh-row"+(on?" on":"")},el("span",{class:"ic"},icEl(e)),el("div",{class:"nm"},el("b",{},e.n+(on?" ✓":"")),el("small",{},eqBonusTxt(e.b))),btn))}}
   const prev=el("div",{class:"av sh-prev"});prev.innerHTML=avatarHTML(myAv());
-  box.append(el("div",{class:"center"},prev),items,gear)};
+  box.append(el("div",{class:"center"},prev),items,gear,pReadyEl(P.S))};
  draw()}
 function pRender(){
  const S=P.S,box=$("#player");box.innerHTML="";box.classList.remove("qmode","noq");clearInterval(P.timerI);
@@ -4524,7 +4552,7 @@ function pRender(){
   if(me.gn)res.append(el("div",{style:"color:var(--green)"},"3 correct in a row: +1 heart ❤️"));
   if(me.st>=2&&ok)res.append(el("div",{class:"pill"},`🔥 Combo ${me.st} in a row`));
  }
- box.append(res);
+ box.append(res);if(S.phase==="reveal")box.append(pReadyEl(S));
  if(S.rpg&&P.hero){
   if(P.lvUp){res.prepend(el("div",{class:"lvup"},"LEVEL UP!",el("small",{},`Lv ${P.lvUp} · +1 stat point`)));P.lvUp=0;SFX&&SFX.fanfare&&SFX.fanfare()}
   if(heroPts(P.hero)){const w=el("div");const d=()=>{w.innerHTML="";w.append(statsCard(()=>{d();pSendJoin();pHeader()},true))};d();box.append(w)}
