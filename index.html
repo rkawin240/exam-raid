@@ -337,6 +337,12 @@ img.pxa{width:100%;height:auto;display:block;image-rendering:auto}
 }
 #player details{margin-top:8px}#player details .pq-read{max-height:50vh}
 /* ===== settings ===== */
+.trbox h3{margin:.9em 0 .4em}.tr-list{display:flex;flex-direction:column;gap:6px}.tr-row{display:flex;align-items:center;gap:10px;text-align:left;background:#ffffff0d;border-radius:10px;padding:8px 12px;width:100%}.tr-row>b:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.tr-row.off{opacity:.5}.tr-row.off>b{text-decoration:line-through}
+.tr-big b{font-size:1.5rem;color:var(--gold)}.tr-prizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}.tr-prizes button{display:flex;flex-direction:column;gap:2px;align-items:center}
+.tr-sets{display:grid;gap:10px}.tr-set{background:#ffffff0a;border:2px solid #3a3a6e;border-radius:12px;padding:8px}.tr-set.full{border-color:var(--gold)}.tr-h{display:flex;justify-content:space-between;margin-bottom:6px}.tr-set.full .tr-h span{color:var(--gold)}
+.tr-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.tr-it{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;background:#0b0b1e88;border:1px solid var(--rc);border-radius:8px;padding:6px 3px}.tr-it .ti{font-size:1.8rem;line-height:1.2}.tr-it b{font-size:.75rem;line-height:1.15}.tr-it small{font-size:.68rem;color:var(--rc);margin-top:auto}.tr-it i{position:absolute;top:2px;right:5px;font-style:normal;font-size:.8rem;color:var(--gold)}.tr-it.no{border-color:#3a3a6e}.tr-it.no .ti{filter:brightness(0) opacity(.45)}.tr-it.no b{color:var(--muted)}
+.p-trov{padding:0;align-items:flex-start;overflow:auto}.p-trov .trbox{width:100%;max-width:560px;min-height:100%;border-radius:0}.p-trb{width:100%;margin-top:12px}.p-loot{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--rc);border-radius:12px;padding:10px 18px;margin-bottom:8px;background:#0b0b1e88;box-shadow:0 0 18px -4px var(--rc)}.p-loot .ti{font-size:3rem;line-height:1.1}.p-loot b{color:var(--rc);font-size:1.1rem}
+.btnlike{display:inline-flex;align-items:center;cursor:pointer;padding:.6em 1em;border-radius:12px;background:#2a2750}@media(max-width:480px){.tr-grid{grid-template-columns:repeat(3,1fr)}}
 .cfgov{align-items:flex-start;overflow:auto;padding:3vh 12px}
 .cfgbox{width:min(760px,100%);text-align:left}
 .cfgbox h2{font-size:1.5rem}.cfgbox h3{margin:18px 0 6px;color:var(--gold);font-size:1.05rem}
@@ -2854,8 +2860,8 @@ const BROKER_OVERRIDE=QS.get("broker");           // for testing only
 const PUBLIC_URL="";                                 // set if the page is opened from a file
 const TOPIC="onetraid69/";
 const CODE_CHARS="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-const RPG={exp:{ca:30,cs:10,cg:18,wa:8,wg:3,kill:40},start:5,max:10,str:.05,vit:.04,luk:.03,spd:.12,vitHeart:6,bossLv:.04,bossLvMax:33,expLow:.1,expLowMax:2,expHigh:.05,expHighMin:.7};
-const STATK=[["str","STR","⚔️","Strength","+5% damage per point, on every hit"],["vit","VIT","🛡️","Vitality","+4% chance per point to block a lost heart · 6+ = +1 max heart"],["luk","LUK","🍀","Luck","+3% critical hit (x2 damage) and +1 gold per correct answer, per point"],["spd","SPD","⚡","Speed","Fast answers hit harder: +12% speed bonus per point"]];
+const RPG={exp:{ca:30,cs:10,cg:18,wa:8,wg:3,kill:40},start:5,max:15,cap:20,blockMax:.6,str:.05,vit:.04,luk:.03,spd:.12,vitHeart:6,bossLv:.04,bossLvMax:52,expLow:.1,expLowMax:2,expHigh:.05,expHighMin:.7};
+const STATK=[["str","STR","⚔️","Strength","+5% damage per point, on every hit"],["vit","VIT","🛡️","Vitality","+4% chance per point to block a lost heart (max 60%) · 6+ = +1 max heart"],["luk","LUK","🍀","Luck","+3% critical hit (x2 damage) and +1 gold per correct answer, per point · better boss treasures"],["spd","SPD","⚡","Speed","Fast answers hit harder: +12% speed bonus per point"]];
 function expNeed(lv){return 100*lv}
 const SHOP={gold:{c:10,w:2,kill:20},
  items:[{id:"pot",ic:"🧪",n:"Red potion",p:30,d:"+1 heart right now"},{id:"phx",ic:"🪶",n:"Phoenix feather",p:60,d:"A ghost comes back to life now"},{id:"shd",ic:"🛡️",n:"Wooden shield",p:40,d:"Blocks the next heart you would lose"},{id:"scr",ic:"📜",n:"Focus scroll",p:50,d:"This question: x1.5 damage if correct"},{id:"meat",ic:"🍗",n:"Roast meat",p:50,d:"+2 hearts right now"}],
@@ -2867,8 +2873,8 @@ const SHOP={gold:{c:10,w:2,kill:20},
 function eqOf(id){return SHOP.eq.find(e=>e.id===id)}
 function itemOf(id){return SHOP.items.find(e=>e.id===id)}
 function eqBonusTxt(b){return Object.entries(b).map(([k,v])=>`${k.toUpperCase()} +${v}`).join(" · ")}
-/* host: stats used in battle = base + equipment (each stat max 13) */
-function hsEff(h){const o=Object.assign({},h);const eq=h.eq||{};for(const sl of["w","a","c"]){const e=eqOf(eq[sl]);if(e&&e.s===sl)for(const[k,v]of Object.entries(e.b))o[k]=Math.min(RPG.max+3,(o[k]||1)+v)}return o}
+/* host: stats used in battle = base + equipment (each stat max RPG.cap) */
+function hsEff(h){const o=Object.assign({},h);const eq=h.eq||{};for(const sl of["w","a","c"]){const e=eqOf(eq[sl]);if(e&&e.s===sl)for(const[k,v]of Object.entries(e.b))o[k]=Math.min(RPG.cap,(o[k]||1)+v)}return o}
 function sanitizeEq(e){e=e&&typeof e==="object"?e:{};const o={};for(const sl of["w","a","c"]){const x=eqOf(e[sl]);o[sl]=x&&x.s===sl?x.id:""}return o}
 function sanitizeHs(h){h=h&&typeof h==="object"?h:{};const o={lv:clamp(h.lv|0,1,99)};let budget=RPG.start+o.lv-1;
  for(const[k]of STATK){let v=clamp(h[k]|0,1,RPG.max);const add=Math.min(v-1,budget);budget-=add;o[k]=1+add}return o}
@@ -3524,7 +3530,7 @@ function netBadge(c,elm){if(!c)return;const set=ok=>{elm.textContent=ok?"● Onl
    HOST (teacher / projector)
    ==================================================================== */
 const H={client:null,G:null,pubT:0,pubPending:false,timerI:null,bots:{},anim:false};
-const CFG_DEF={bossMode:"random",timeMode:"auto",timeMul:1,fixed:30,hearts:3,counter:0.4,revive:2,hp:1,shuffle:false,explain:true,autoReveal:true,readMode:"long",readHold:true,bigQ:true,shop:"5",shopSec:40,font:"pixel",pxq:false,phoneQ:true,sound:true,rpg:true,lvScale:true,adv:"teacher",advSec:8,rst:0,stageSel:{}};
+const CFG_DEF={bossMode:"random",timeMode:"auto",timeMul:1,fixed:30,hearts:3,counter:0.4,revive:2,hp:1,shuffle:false,explain:true,autoReveal:true,readMode:"long",readHold:true,bigQ:true,shop:"5",shopSec:40,font:"pixel",pxq:false,phoneQ:true,sound:true,rpg:true,lvScale:true,loot:true,adv:"teacher",advSec:8,rst:0,stageSel:{}};
 function loadCfg(){let c={};try{c=JSON.parse(localStorage.getItem("onetraid_cfg")||"{}")||{}}catch(e){}return{...CFG_DEF,...c,stageSel:{...(c.stageSel||{})}}}
 function saveCfg(){try{localStorage.setItem("onetraid_cfg",JSON.stringify(H.G.cfg))}catch(e){}saveHost()}
 function applyCfg(){const c=H.G.cfg||(H.G.cfg=loadCfg());RULES.hearts=clamp(c.hearts|0,1,5);RULES.counterBelow=+c.counter||0;RULES.reviveStreak=clamp(c.revive|0,1,5);RULES.reviveHearts=Math.min(2,RULES.hearts);RULES.hpMul=+c.hp||1;SFX.on=c.sound!==false;H.G.timeMul=+c.timeMul||1}
@@ -3536,6 +3542,7 @@ function newGame(code){
 function saveHost(){try{localStorage.setItem("onetraid_host",JSON.stringify(H.G))}catch(e){}}
 function genCode(brokerIdx){for(;;){let c="";const r=crypto.getRandomValues(new Uint8Array(5));for(const b of r)c+=CODE_CHARS[b%CODE_CHARS.length];if(CODE_CHARS.indexOf(c[0])%2===brokerIdx)return c}}
 async function hostStart(){
+ if(!LG.on){LG.on=1;lgLoad();lgSync()}
  show("host");
  const saved=(()=>{try{return JSON.parse(localStorage.getItem("onetraid_host")||"null")}catch(e){return null}})();
  const box=$("#host");box.innerHTML="";
@@ -3585,7 +3592,8 @@ function publicState(){
  for(const[pid,p]of Object.entries(G.players)){
   const last=G.lastReveal&&G.lastReveal.per[pid];
   res[pid]={n:p.name,h:p.hearts,mh:maxH(p),lv:hsOf(p).lv,g:p.ghost?1:0,s:p.score,r:p.rank||0,st:p.streak,ans:(G.phase==="question"&&p.answers[G.qi])?toDisp(G.qi,p.answers[G.qi].a):0,
-   ...(last&&G.phase!=="question"?{c:last.c?1:0,d:last.d,lh:last.lh,rv:last.rv?1:0,a:last.a?toDisp(G.qi,last.a):0,gn:last.gain?1:0,x:last.x||0,cr:last.cr?1:0,bl:last.bl?1:0,kx:last.kx||0,xm:last.xm||100,gd:last.gd||0,sh:last.sh?1:0,sc:last.sc?1:0}:{}),
+   ...(last&&G.phase!=="question"?{c:last.c?1:0,d:last.d,lh:last.lh,rv:last.rv?1:0,a:last.a?toDisp(G.qi,last.a):0,gn:last.gain?1:0,x:last.x||0,cr:last.cr?1:0,bl:last.bl?1:0,kx:last.kx||0,xm:last.xm||100,gd:last.gd||0,sh:last.sh?1:0,sc:last.sc?1:0,...(last.dr!==undefined?{dr:last.dr,dn:last.dn}:{})}:{}),
+   ...(p.hid&&lootOn()&&G.phase!=="question"&&G.phase!=="intro"?(a=>({tr:a.c.map(v=>Math.min(35,v).toString(36)).join(""),sp:a.spent}))(lgAcc(p.hid)):{}),
    ...(p.itemQ===G.qi&&G.phase==="question"?{it:p.itemId}:{}),sd:p.shield>0?1:0};
  }
  const S={v:1,code:G.code,gid:G.gameId||"",phase:G.phase,set:G.setId,setName:(getSet(G.setId)||{}).name,qi:G.qi,total:G.order.length,
@@ -3609,8 +3617,8 @@ function hostOnMsg(d){
   const name=String(d.name||"").trim().slice(0,14)||"Hero";
   const av=sanitizeAv(d.av),hs=sanitizeHs(d.hs);hs.eq=sanitizeEq(d.hs&&d.hs.eq);Object.assign(hs,hsEff(hs));const xw=(eqOf(hs.eq.w)||{}).t||0,xa=(eqOf(hs.eq.a)||{}).bi||0;av.xw=xw;av.xa=xa;
   let p=G.players[d.pid];
-  if(p){const was=maxH(p);p.hs=hs;const now=maxH(p);if(!p.ghost&&now>was)p.hearts=Math.min(now,p.hearts+1);if(p.hearts>now)p.hearts=now}
-  if(!p){G.nextNo=(G.nextNo||0)+1;p=G.players[d.pid]={no:G.nextNo,name,av,hs,xp:0,hearts:RULES.hearts+(rpgOn()&&hs.vit>=RPG.vitHeart?1:0),ghost:false,streak:0,ghostStreak:0,score:0,rank:0,prevRank:0,falls:0,answers:{},joined:Date.now()};SFX.join();addPlayerCard(d.pid)}
+  const hid=HID_RE.test(d.hid)?d.hid:"";if(p){p.hid=hid;const was=maxH(p);p.hs=hs;const now=maxH(p);if(!p.ghost&&now>was)p.hearts=Math.min(now,p.hearts+1);if(p.hearts>now)p.hearts=now}
+  if(!p){G.nextNo=(G.nextNo||0)+1;p=G.players[d.pid]={no:G.nextNo,name,av,hs,hid,xp:0,hearts:RULES.hearts+(rpgOn()&&hs.vit>=RPG.vitHeart?1:0),ghost:false,streak:0,ghostStreak:0,score:0,rank:0,prevRank:0,falls:0,answers:{},joined:Date.now()};SFX.join();addPlayerCard(d.pid)}
   else{p.name=name;p.av=av;updatePlayerCard(d.pid,true)}
   updateCounts();publish();return;
  }
@@ -3643,6 +3651,114 @@ function sanitizeAv(a){a=a&&typeof a==="object"?a:{};a=Object.assign({},a);
  /* heroes saved with the layered creator (hh,hd,fa,bk) map to the nearest classic option */
  if(a.h===undefined&&a.hh!==undefined){a.h=[0,3,3,0,5,6,5,3,1,2,0,0,4][a.hh|0]||0;a.hg=[1,0,0,6,0,5,5,5,2][a.hd|0]||0;a.b=[0,1,1,1,3,3,4,4,4][a.bk|0]||0;a.e=(a.fa===1||a.fa===2)?4:[0,1,2,3,0,3,1,5][a.e|0]||0}
  const o={};for(const[k,arr]of[["s",AV.skin],["hc",AV.hairC],["o",AV.outfit],["h",AV.hair],["hg",AV.hat],["b",AV.back],["ac",AV.accC],["w",CLASSES],["e",AV.eyes]])o[k]=clamp(a[k]|0,0,arr.length-1);return o}
+/* ====================== boss treasures ======================
+   The teacher's ledger is a set of events, so two devices merge by joining the sets (no lost or doubled items).
+   {i:id, h:hero id, n:name, k:"d" drop|"r" redeem|"v" undo|"z" prize list, t:treasure index (undo: event id), p:points used, x:text, s:time} */
+const TRE={val:[1,1,3,8,25],rar:["Common","Common","Rare","Epic","Legendary"],col:["#b9c0e6","#b9c0e6","#6fc3ff","#c58bff","#ffd166"],set:15,
+ realms:["Shadow Forest","Ice Caverns","Magma Fortress","Storm Temple"],
+ it:[["🦷","Wolf Fang"],["🧪","Glowing Slime Vial"],["🔰","Night Forest Seal"],["👑","Slime King's Crown"],["🌘","Eye of the Shadow Moon"],
+  ["🧊","Ice Core Shard"],["🦀","Frost Crab Shell"],["🔮","Winter Pearl"],["🔨","Ancient Golem Hammer"],["💙","Heart of Eternal Ice"],
+  ["🔥","Undying Ember"],["🐲","Lava Dragon Scale"],["💍","Ring of Flame"],["😈","Demon Lord's Horn"],["🥚","Fire Dragon Egg"],
+  ["🪶","Lightning Feather"],["📜","Torn Spell Page"],["🏮","Spirit Lantern"],["🪄","Storm Lich Staff"],["⚡","Crown of Thunder"]],
+ prizes:[["Candy or sticker",10],["Water or small snack",20],["Drink or bag of chips",40],["Pen or stationery",60],["Grand prize",150]]};
+const HID_RE=/^[A-HJ-NP-Z2-9]{5}$/;
+/* drop chance and rarity for one student and one beaten boss */
+function lootChance(acc,luk){return Math.min(.85,.35+.35*acc+.01*luk)}
+function lootSlot(acc,luk){const L=.01+.08*Math.max(0,acc-.5)+.002*luk,x=Math.random();return x<L?4:x<L+.18?3:x<L+.5?2:Math.random()<.5?0:1}
+function trSum(c){let earned=0,n=0,sets=0;c.forEach((v,i)=>{n+=v;earned+=v*TRE.val[i%5]});for(let r=0;r<4;r++)if([0,1,2,3].every(k=>c[r*5+k]>0))sets++;return{n,sets,earned:earned+sets*TRE.set}}
+function trParse(s){const c=new Array(20).fill(0);String(s||"").slice(0,20).split("").forEach((ch,i)=>c[i]=parseInt(ch,36)||0);return c}
+function lootOn(){return rpgOn()&&!(H.G&&H.G.cfg&&H.G.cfg.loot===false)}
+const LG={ev:new Map(),acc:null,url:"",sent:new Set(),state:"",busy:false,again:false,ui:null};
+function lgClean(v){if(!v||typeof v!=="object"||typeof v.i!=="string"||!v.i||v.i.length>60||!["d","r","v","z"].includes(v.k))return null;
+ const o={i:v.i,h:String(v.h||"").slice(0,8),n:String(v.n||"").slice(0,14),k:v.k,s:+v.s||0,x:String(v.x||"").slice(0,1500)};
+ if(v.k==="d"||v.k==="r")if(!HID_RE.test(o.h))return null;
+ if(v.k==="d"){o.t=v.t|0;if(o.t<0||o.t>19)return null}
+ if(v.k==="r")o.p=clamp(v.p|0,0,9999);
+ if(v.k==="v")o.t=String(v.t||"").slice(0,60);
+ return o}
+function lgMerge(list){let n=0;for(const v of Array.isArray(list)?list:[]){const o=lgClean(v);if(o&&!LG.ev.has(o.i)){LG.ev.set(o.i,o);n++}}if(n){LG.acc=null;lgSave()}return n}
+function lgSave(){try{localStorage.setItem("onetraid_ledger",JSON.stringify([...LG.ev.values()]))}catch(e){toast("This device can't save treasures. Connect a Google Sheet.",4000)}}
+function lgLoad(){try{lgMerge(JSON.parse(localStorage.getItem("onetraid_ledger")||"[]"))}catch(e){}
+ const m=/[#&]sheet=([^&]+)/.exec(location.hash);if(m){const u=decodeURIComponent(m[1]);if(lgUrlOk(u))localStorage.setItem("onetraid_sheet",u);history.replaceState(null,"",location.pathname+location.search)}
+ LG.url=localStorage.getItem("onetraid_sheet")||""}
+function lgUrlOk(u){return /^https:\/\/script\.google\.com\/(a\/)?[\w\-\/.]+\/exec$/.test(u)||!!BROKER_OVERRIDE&&/^http:\/\/localhost/.test(u)}
+function lgAccs(){if(LG.acc)return LG.acc;const undo=new Set(),A=LG.acc=new Map();for(const v of LG.ev.values())if(v.k==="v")undo.add(v.t);
+ for(const v of[...LG.ev.values()].sort((a,b)=>a.s-b.s)){if(v.k!=="d"&&v.k!=="r")continue;let a=A.get(v.h);if(!a)A.set(v.h,a={h:v.h,n:"",c:new Array(20).fill(0),spent:0,log:[]});
+  if(v.n)a.n=v.n;const off=undo.has(v.i);a.log.push({...v,off});if(off)continue;if(v.k==="d")a.c[v.t]++;else a.spent+=v.p}
+ for(const a of A.values()){{const t=trSum(a.c);a.n_items=t.n;a.sets=t.sets;a.earned=t.earned}a.left=a.earned-a.spent}return A}
+function lgAcc(h){return lgAccs().get(h)||{h,n:"",c:new Array(20).fill(0),spent:0,log:[],n_items:0,sets:0,earned:0,left:0}}
+function lgAdd(list){if(lgMerge(list))lgSync()}
+function lgPrizes(){let z=null;for(const v of LG.ev.values())if(v.k==="z"&&(!z||v.s>z.s))z=v;try{const a=JSON.parse(z.x);if(Array.isArray(a))return a.map(p=>[String(p[0]).slice(0,40),clamp(p[1]|0,1,9999)])}catch(e){}return TRE.prizes}
+/* send what the sheet doesn't have yet, take what this device doesn't have yet */
+async function lgSync(){if(!LG.url)return;if(LG.busy){LG.again=true;return}LG.busy=true;LG.state="Saving…";lgStat();
+ try{const out=[...LG.ev.values()].filter(v=>!LG.sent.has(v.i));const ac=new AbortController(),to=setTimeout(()=>ac.abort(),30000);
+  const r=await fetch(LG.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({ev:out}),signal:ac.signal});const d=await r.json();clearTimeout(to);
+  if(!d||!d.ok)throw new Error((d&&d.error)||"bad answer");for(const v of d.ev||[])if(v&&v.i)LG.sent.add(v.i);
+  const n=lgMerge(d.ev);LG.state="✓ Saved in Google Sheet "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});LG.err=0;if(n){if(H.G&&H.client)publish();LG.ui&&LG.ui()}
+ }catch(e){console.warn("sheet",e);LG.err=(LG.err||0)+1;LG.state="⚠ Can't reach the Google Sheet. Kept on this device, will try again.";clearTimeout(LG.retry);LG.retry=setTimeout(lgSync,Math.min(300,20*LG.err)*1000)}
+ LG.busy=false;lgStat();if(LG.again){LG.again=false;lgSync()}}
+function lgStat(){const e=$("#lg-stat");if(e)e.textContent=LG.url?LG.state:"Only on this device. Connect a Google Sheet to use other devices."}
+/* called when a stage boss falls for the first time in this game */
+function lootRoll(per){const G=H.G,si=stageOf(G.qi),st=G.stages[si],realm=(st.theme|0)%4,key=keyOf(getSet(G.setId)),evs=[],done=new Set();
+ for(const[pid,p]of Object.entries(G.players)){if(!p.hid||pid in H.bots||done.has(p.hid))continue;
+  let n=0,ok=0;for(let q=st.start;q<=G.qi;q++){n++;const A=p.answers[q];if(A&&A.a===key[G.order[q]])ok++}
+  if(!Object.keys(p.answers).some(q=>q>=st.start&&q<=G.qi))continue; // was not playing this stage
+  done.add(p.hid);const acc=ok/n,luk=hsOf(p).luk;
+  if(!(Math.random()<lootChance(acc,luk)||(p.dry|0)>=1)){p.dry=(p.dry|0)+1;continue}p.dry=0;
+  const own=lgAcc(p.hid).c;let s=lootSlot(acc,luk);
+  if(s<4&&own[realm*5+s]&&Math.random()<.5){const miss=[0,1,2,3].filter(k=>!own[realm*5+k]);if(miss.length)s=miss[Math.random()*miss.length|0]} // helps finish a set
+  const t=realm*5+s;per[pid].dr=t;per[pid].dn=own[t]?0:1;
+  evs.push({i:`${G.gameId}-${si}-${p.hid}`,h:p.hid,n:p.name,k:"d",t,x:TRE.it[t][1],s:Date.now()})}
+ lgAdd(evs)}
+async function lootShow(per){const G=H.G,got=Object.entries(per).filter(([,r])=>r.dr!==undefined);if(!got.length)return;
+ got.forEach(([pid,r],i)=>{const c=H.cards&&H.cards[pid];if(c)setTimeout(()=>floatText(+c.dataset.cx,+c.dataset.cy-50,TRE.it[r.dr][0],TRE.col[r.dr%5],2,1900),i*70)});
+ const leg=got.filter(([,r])=>r.dr%5===4).map(([pid,r])=>`${G.players[pid].name}: ${TRE.it[r.dr][1]}`);
+ showBanner(leg.length?"LEGENDARY TREASURE!":"TREASURE!","#ffd166",leg.length?leg.slice(0,3).join(" · "):`${got.length} hero${got.length>1?"es":""} found a treasure`);if(leg.length)SFX.fanfare();
+ await sleep(2100)}
+/* ---------- teacher: treasures and prizes ---------- */
+function openTreasure(){
+ if(document.querySelector(".cfgov"))return;
+ const ov=el("div",{class:"overlay cfgov"}),box=el("div",{class:"card cfgbox trbox"});ov.append(box);let view="list",who=null,find="";
+ const close=()=>{LG.ui=null;ov.remove();if(H.G&&H.client)publish(true)};ov.addEventListener("click",e=>{if(e.target===ov)close()});
+ const head=(t,back)=>el("div",{class:"row",style:"justify-content:space-between"},el("h2",{},t),el("div",{class:"row"},back?el("button",{onclick:()=>{view="list";draw()}},"◀ Back"):null,el("button",{class:"primary",onclick:close},"Close ✓")));
+ const stat=()=>el("div",{class:"muted",id:"lg-stat",style:"font-size:.85rem;margin:.3em 0 .7em"});
+ const draw=()=>{const top=box.scrollTop;box.innerHTML="";({list:drawList,one:drawOne,prizes:drawPrizes,sheet:drawSheet})[view]();lgStat();box.scrollTop=top};
+ const drawList=()=>{box.append(head("🎁 Treasures & prizes"),stat(),el("div",{class:"row",style:"margin-bottom:10px"},el("button",{onclick:()=>{view="prizes";draw()}},"🏷️ Prize list"),el("button",{onclick:()=>{view="sheet";draw()}},LG.url?"☁️ Google Sheet ✓":"☁️ Connect Google Sheet"),el("input",{placeholder:"Find a student",value:find,style:"flex:1;min-width:150px",oninput:e=>{find=e.target.value;rows()}})));
+  const L=el("div",{class:"tr-list"});box.append(L);
+  const rows=()=>{L.innerHTML="";const here=new Set(Object.values((H.G&&H.G.players)||{}).map(p=>p.hid).filter(Boolean)),f=find.trim().toLowerCase();
+   const a=[...lgAccs().values()].filter(x=>!f||x.n.toLowerCase().includes(f)).sort((x,y)=>(here.has(y.h)-here.has(x.h))||y.left-x.left);
+   if(!a.length)L.append(el("div",{class:"muted"},f?"No student with that name.":"No treasures yet. They drop when the class beats a boss."));
+   for(const x of a)L.append(el("button",{class:"tr-row",onclick:()=>{who=x.h;view="one";draw()}},el("b",{},x.n||x.h),el("small",{class:"muted"},(here.has(x.h)?"in this room · ":"")+x.h),el("span",{},`${x.n_items} treasures · ${x.sets} set${x.sets===1?"":"s"}`),el("b",{style:"color:var(--gold)"},x.left+" pts")))};rows()};
+ const drawOne=()=>{const a=lgAcc(who);box.append(head(a.n||who,true),stat(),el("div",{class:"tr-big"},el("b",{},a.left+" pts left"),el("span",{class:"muted"},` earned ${a.earned} · used ${a.spent} · hero ID ${who}`)));
+  box.append(el("h3",{},"Give a prize"));const g=el("div",{class:"tr-prizes"});
+  for(const[n,p]of lgPrizes())g.append(el("button",{class:a.left>=p?"primary":"",disabled:a.left<p,onclick:()=>{if(!confirm(`Give "${n}" to ${a.n} for ${p} points?`))return;if(lgAcc(who).left<p)return;lgAdd([{i:"r"+Date.now().toString(36)+rid(5),h:who,n:a.n,k:"r",p,x:n,s:Date.now()}]);toast(`${a.n}: ${n} ✓`);draw()}},n,el("small",{},p+" pts")));
+  box.append(g,el("h3",{},"Treasures"),trGrid(a.c),el("h3",{},"History"));
+  const L=el("div",{class:"tr-list"});for(const v of[...a.log].reverse().slice(0,60))L.append(el("div",{class:"tr-row"+(v.off?" off":"")},el("b",{},v.k==="d"?TRE.it[v.t][0]+" "+TRE.it[v.t][1]:"🎁 "+v.x),el("small",{class:"muted"},new Date(v.s).toLocaleString([],{dateStyle:"short",timeStyle:"short"})),el("span",{},v.off?"undone":v.k==="d"?"+"+TRE.val[v.t%5]:"−"+v.p),
+   v.k==="r"&&!v.off?el("button",{onclick:()=>{if(confirm("Undo this prize and give the points back?")){lgAdd([{i:"v"+Date.now().toString(36)+rid(5),h:who,k:"v",t:v.i,s:Date.now()}]);draw()}}},"Undo"):null));
+  box.append(L)};
+ const drawPrizes=()=>{const a=lgPrizes().map(x=>[...x]);box.append(head("🏷️ Prize list",true),el("div",{class:"muted",style:"margin:.4em 0"},"An average student earns about 8 points per class."));const L=el("div",{class:"tr-list"});
+  const dr=()=>{L.innerHTML="";a.forEach((x,i)=>L.append(el("div",{class:"tr-row"},el("input",{value:x[0],maxlength:40,style:"flex:1;min-width:0","aria-label":"Prize name",oninput:e=>x[0]=e.target.value}),el("input",{type:"number",min:1,max:9999,value:x[1],style:"width:90px","aria-label":"Points",oninput:e=>x[1]=+e.target.value}),el("button",{"aria-label":"Remove",onclick:()=>{a.splice(i,1);dr()}},"✕"))))};dr();
+  box.append(L,el("div",{class:"row",style:"margin-top:10px"},el("button",{onclick:()=>{a.push(["New prize",20]);dr()}},"+ Add prize"),el("button",{class:"primary",onclick:()=>{const b=a.map(x=>[x[0].trim(),clamp(Math.round(x[1])||1,1,9999)]).filter(x=>x[0]).slice(0,20).sort((x,y)=>x[1]-y[1]);lgAdd([{i:"z"+Date.now().toString(36)+rid(5),k:"z",x:JSON.stringify(b),s:Date.now()}]);toast("Prize list saved");view="list";draw()}},"Save")))};
+ const drawSheet=()=>{const inp=el("input",{value:LG.url,placeholder:"https://script.google.com/macros/s/…/exec",style:"width:100%"});
+  box.append(head("☁️ Google Sheet",true),stat(),el("div",{class:"muted"},"1. Open your Google Sheet → Extensions → Apps Script. 2. Paste the script. 3. Deploy → New deployment → Web app, access: Anyone. 4. Paste the web app link here."),
+   el("div",{class:"row",style:"margin:10px 0"},el("button",{onclick:()=>trCopy(SHEET_GS,"Script copied")},"📋 Copy the script")),inp,
+   el("div",{class:"row",style:"margin-top:10px"},el("button",{class:"primary",onclick:async e=>{const u=inp.value.trim();if(!lgUrlOk(u)){toast("The link should start with https://script.google.com and end with /exec",4000);return}const b=e.target;b.disabled=true;const was=LG.url;LG.url=u;if(was!==u)LG.sent.clear();while(LG.busy)await sleep(200);await lgSync();if(LG.err){LG.url=was;LG.err=0;clearTimeout(LG.retry);toast("That link didn't answer. Check that access is set to Anyone.",5000);draw();return}localStorage.setItem("onetraid_sheet",u);toast("Google Sheet connected ✓");draw()}},"Connect"),
+    LG.url?el("button",{onclick:()=>lgSync()},"Sync now"):null,LG.url?el("button",{onclick:()=>trCopy(location.origin+location.pathname+"?host=1#sheet="+encodeURIComponent(LG.url),"Link copied. Open it once on your other device. Don't share it with students.")},"🔗 Copy link for my other device"):null,
+    LG.url?el("button",{onclick:()=>{if(confirm("Disconnect this device from the sheet? Nothing in the sheet is deleted.")){LG.url="";LG.sent.clear();clearTimeout(LG.retry);localStorage.removeItem("onetraid_sheet");draw()}}},"Disconnect"):null),
+   el("h3",{},"Backup file"),el("div",{class:"row"},el("button",{onclick:()=>{const a=el("a",{href:URL.createObjectURL(new Blob([JSON.stringify([...LG.ev.values()])],{type:"application/json"})),download:"ExamRaid_treasures_"+stamp()+".json"});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}},"⬇ Save backup"),
+    el("label",{class:"btnlike"},"⬆ Add a backup",el("input",{type:"file",accept:".json,application/json",style:"display:none",onchange:async e=>{try{const n=lgMerge(JSON.parse(await e.target.files[0].text()));toast(n+" new records added");lgSync();draw()}catch(x){toast("That file can't be read")}}}))))};
+ LG.ui=()=>{if(view==="one"||view==="list"&&document.activeElement!==box.querySelector("input"))draw()};draw();document.body.append(ov);lgSync()}
+async function trCopy(t,msg){try{await navigator.clipboard.writeText(t)}catch(e){const a=el("textarea",{style:"position:fixed;opacity:0"});a.value=t;document.body.append(a);a.select();document.execCommand("copy");a.remove()}toast(msg,4000)}
+function trGrid(c){const w=el("div",{class:"tr-sets"});for(let r=0;r<4;r++){const n=[0,1,2,3].filter(k=>c[r*5+k]>0).length;const g=el("div",{class:"tr-grid"});
+  for(let k=0;k<5;k++){const i=r*5+k,v=c[i];g.append(el("div",{class:"tr-it"+(v?"":" no"),style:`--rc:${TRE.col[k]}`,title:TRE.it[i][1]},el("span",{class:"ti"},TRE.it[i][0]),el("b",{},TRE.it[i][1]),el("small",{},`${TRE.rar[k]} · ${TRE.val[k]} pt${TRE.val[k]>1?"s":""}`),v>1?el("i",{},"×"+v):null))}
+  w.append(el("div",{class:"tr-set"+(n===4?" full":"")},el("div",{class:"tr-h"},el("b",{},TRE.realms[r]),el("span",{},n===4?`SET COMPLETE +${TRE.set} pts`:`${n}/4`)),g))}return w}
+/* ---------- phone: my treasures ---------- */
+function pTreBtn(){const h=P.hero;if(!h||!h.tr)return null;const c=trParse(h.tr),s=trSum(c);return el("button",{class:"p-trb",onclick:pTreasure},`🎁 My treasures · ${s.n} · ${s.earned-(h.sp|0)} pts`)}
+function pTreasure(){const c=trParse(P.hero.tr),s=trSum(c),ov=el("div",{class:"overlay p-trov"});
+ ov.append(el("div",{class:"card trbox"},el("div",{class:"row",style:"justify-content:space-between;flex-wrap:nowrap"},el("h2",{},"🎁 My treasures"),el("button",{class:"primary",onclick:()=>ov.remove()},"Close")),
+  el("div",{class:"tr-big"},el("b",{},(s.earned-(P.hero.sp|0))+" pts left"),el("span",{class:"muted"},` earned ${s.earned} · used ${P.hero.sp|0}`)),
+  el("div",{class:"muted",style:"font-size:.85rem;margin:.3em 0 .8em"},`Finish a set of 4 for +${TRE.set} points. Trade points for prizes with your teacher. Hero ID ${P.hero.hid}`),trGrid(c)));document.body.append(ov)}
+const SHEET_GS="/* Exam Raid: treasure ledger. Paste this whole file into Extensions > Apps Script of your Google Sheet,\n   then Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone). */\nvar HEAD = ['id', 'time', 'hero id', 'student', 'type', 'treasure', 'points', 'note', 'raw'];\nvar VAL = [1, 1, 3, 8, 25], SET_BONUS = 15;\n\nfunction sheet_(name, head) {\n  var ss = SpreadsheetApp.getActiveSpreadsheet(), s = ss.getSheetByName(name);\n  if (!s) { s = ss.insertSheet(name); s.appendRow(head); s.setFrozenRows(1); }\n  return s;\n}\n/* student names must never run as formulas */\nfunction safe_(v) { v = String(v == null ? '' : v); return /^[=+\\-@']/.test(v) ? \"'\" + v : v; }\n\nfunction doGet() { return out_({ ok: true, app: 'exam-raid' }); }\n\nfunction doPost(e) {\n  var lock = LockService.getScriptLock();\n  try {\n    lock.waitLock(20000);\n    var body = JSON.parse(e.postData.contents), log = sheet_('Log', HEAD), last = log.getLastRow();\n    var all = last > 1 ? log.getRange(2, 9, last - 1, 1).getValues().map(function (r) { try { return JSON.parse(r[0]); } catch (x) { return null; } }).filter(Boolean) : [];\n    var seen = {}; all.forEach(function (v) { seen[v.i] = 1; });\n    var fresh = (body.ev || []).slice(0, 5000).filter(function (v) { if (!v || !v.i || seen[v.i]) return false; seen[v.i] = 1; return true; });\n    if (fresh.length) {\n      log.getRange(last + 1, 1, fresh.length, 9).setValues(fresh.map(function (v) {\n        var type = { d: 'treasure', r: 'redeem', v: 'undo', z: 'prize list' }[v.k] || v.k;\n        return [safe_(v.i), new Date(v.s), safe_(v.h), safe_(v.n), type, v.k === 'd' ? safe_(v.x) : '', v.k === 'd' ? VAL[v.t % 5] : v.k === 'r' ? -v.p : '', v.k === 'd' ? '' : safe_(v.x), JSON.stringify(v)];\n      }));\n      all = all.concat(fresh);\n      summary_(all);\n    }\n    return out_({ ok: true, ev: all });\n  } catch (err) {\n    return out_({ ok: false, error: String(err) });\n  } finally { try { lock.releaseLock(); } catch (x) {} }\n}\n\n/* one row per student: treasures, complete sets, points earned, used and left */\nfunction summary_(all) {\n  var undone = {}, st = {};\n  all.forEach(function (v) { if (v.k === 'v') undone[v.t] = 1; });\n  all.slice().sort(function (a, b) { return a.s - b.s; }).forEach(function (v) {\n    if ((v.k !== 'd' && v.k !== 'r') || undone[v.i]) return;\n    var a = st[v.h] = st[v.h] || { n: '', c: {}, items: 0, pts: 0, used: 0 };\n    if (v.n) a.n = v.n;\n    if (v.k === 'd') { a.c[v.t] = (a.c[v.t] || 0) + 1; a.items++; a.pts += VAL[v.t % 5]; } else a.used += v.p;\n  });\n  var rows = Object.keys(st).map(function (h) {\n    var a = st[h], sets = 0;\n    for (var r = 0; r \u003c 4; r++) if (a.c[r * 5] && a.c[r * 5 + 1] && a.c[r * 5 + 2] && a.c[r * 5 + 3]) sets++;\n    var got = a.pts + sets * SET_BONUS;\n    return [safe_(a.n), h, a.items, sets, got, a.used, got - a.used];\n  }).sort(function (a, b) { return b[6] - a[6]; });\n  var head = ['student', 'hero id', 'treasures', 'complete sets', 'points earned', 'points used', 'points left'], s = sheet_('Students', head);\n  if (s.getLastRow() > 1) s.getRange(2, 1, s.getLastRow() - 1, 7).clearContent();\n  if (rows.length) s.getRange(2, 1, rows.length, 7).setValues(rows);\n}\n\nfunction out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }\n";
 /* ---------- game flow ---------- */
 function timeFor(item,prev){
  const hasPassage=item.passage&&item.passage.length>60, newPassage=!prev||prev.passage!==item.passage;
@@ -3672,7 +3788,7 @@ function hostBegin(){
  const use=all.filter((s,i)=>!sel||sel.length===0||sel.includes(i));G.order=[];G.stages=[];G.perms={};
  for(const s of(use.length?use:all)){const bm=G.cfg.bossMode||"random";G.stages.push({start:G.order.length,end:G.order.length+(s.end-s.start),theme:s.theme,alt:bm==="alt"?1:bm==="main"?0:(Math.random()<.5?1:0)});for(let i=s.start;i<s.end;i++)G.order.push(i)}
  G.qi=-1;G.stats=G.order.map(()=>({counts:[0,0,0,0,0],correct:0,n:0,tsum:0}));
- for(const p of Object.values(G.players)){p.hearts=maxH(p);p.xp=0;p.ghost=false;p.streak=0;p.ghostStreak=0;p.score=0;p.rank=0;p.prevRank=0;p.falls=0;p.answers={};p.shield=0;p.itemQ=-1;p.itemId="";p.scroll=-1;p._koP=p._rvP=false}
+ for(const p of Object.values(G.players)){p.hearts=maxH(p);p.xp=0;p.ghost=false;p.streak=0;p.ghostStreak=0;p.score=0;p.rank=0;p.prevRank=0;p.falls=0;p.answers={};p.shield=0;p.itemQ=-1;p.itemId="";p.scroll=-1;p.dry=0;p._koP=p._rvP=false}
  G.gameId=Date.now().toString(36);
  G.boss=null;G.bossesDefeated=0;
  hostNext();
@@ -3762,7 +3878,7 @@ function hostReveal(){
  const oldRanks={};for(const[pid,p]of players)oldRanks[pid]=p.rank||999;
  for(const[pid,p]of players){
   const r=per[pid],A=p.answers[G.qi],hs=hsOf(p),wasG=p.ghost,rpg=rpgOn();
-  const block=()=>rpg&&Math.random()<RPG.vit*(hs.vit-1);
+  const block=()=>rpg&&Math.random()<Math.min(RPG.blockMax,RPG.vit*(hs.vit-1));
   if(r.c){
    p.streak++;
    const speed=Math.max(0,1-A.t/G.qDur);
@@ -3787,7 +3903,7 @@ function hostReveal(){
   if(rpg)r.gd=r.c?SHOP.gold.c+Math.max(0,(hs.luk|0)-1):(A?SHOP.gold.w:0);
  }
  let killed=false;
- if(G.boss){G.boss.hp=Math.max(0,G.boss.hp-dmgSum);if(G.boss.hp<=0){killed=true;G.bossesDefeated++;(G.killed=G.killed||{})[stageOf(G.qi)]=1;
+ if(G.boss){G.boss.hp=Math.max(0,G.boss.hp-dmgSum);if(G.boss.hp<=0){killed=true;G.bossesDefeated++;if(lootOn()&&!(G.killed&&G.killed[stageOf(G.qi)]))lootRoll(per);(G.killed=G.killed||{})[stageOf(G.qi)]=1;
   for(const p of Object.values(G.players)){if(p.ghost){p.ghost=false;p.hearts=RULES.reviveHearts;p.ghostStreak=0}else p.hearts=Math.min(maxH(p),p.hearts+1)}
   if(rpgOn())for(const r of Object.values(per)){r.x+=RPG.exp.kill;r.kx=RPG.exp.kill;r.gd=(r.gd||0)+SHOP.gold.kill}}}
  if(lvScaleOn()){const cl=classLv();for(const[pid,p]of players){const r=per[pid],m=expMul(hsOf(p).lv,cl);if(r.x){r.x=Math.max(1,Math.round(r.x*m));if(r.kx)r.kx=Math.round(r.kx*m);r.xm=Math.round(m*100)}}}
@@ -3833,6 +3949,7 @@ function topbar(){
   el("button",{title:"Fullscreen (F)",onclick:()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}},"⛶"),
   el("button",{title:"Sound",onclick:e=>{SFX.on=!SFX.on;if(H.G.cfg){H.G.cfg.sound=SFX.on;saveCfg()}e.target.textContent=SFX.on?"🔊":"🔇"}},SFX.on?"🔊":"🔇"),
   G.phase!=="lobby"&&G.phase!=="setup"&&G.phase!=="end"?el("select",{class:"advsel",title:"How the game moves on after each question",onchange:e=>{G.cfg.adv=e.target.value;saveCfg();publish(true);e.target.blur()}},[["teacher","👆 Teacher"],["auto","⏱ Auto"],["ready","👥 Class"]].map(([v,t])=>el("option",{value:v,selected:advMode()===v},t))):null,
+  lootOn()?el("button",{title:"Treasures and prizes",onclick:openTreasure},"🎁"):null,
   G.phase!=="lobby"?el("button",{onclick:exportQuestionsCSV},"CSV by question"):null,
   G.phase!=="lobby"?el("button",{onclick:exportStudentsCSV},"CSV by student"):null,
   (G.phase==="question"||G.phase==="reveal"||G.phase==="board"||G.phase==="intro"||G.phase==="shop")?el("button",{class:"danger",onclick:()=>{if(confirm("End the game now and show results?"))hostEndNow()}},"End game"):null,
@@ -4018,6 +4135,7 @@ function openSettings(done){
   box.append(el("h3",{},"Hero levels & stats"));
   box.append(tog("RPG stats and EXP","rpg","Students level up across classes (saved on their phones). Off = everyone is equal and no EXP is given."));
   if(c.rpg!==false)box.append(tog("Match the class level","lvScale","Boss HP follows the median level. Lower levels earn more EXP."));
+  if(c.rpg!==false)box.append(tog("Boss treasures","loot","Each beaten boss can drop a treasure worth points. Give prizes from the 🎁 button."));
   box.append(el("div",{class:"cfgrow"},el("div",{class:"cfgl"},"Reset every student's hero",el("small",{},c.rst?`Last reset: ${new Date(c.rst).toLocaleString()}`:"Levels, EXP and stat points go back to Lv 1 the next time each phone joins. Looks stay.")),
    el("button",{onclick:()=>{if(confirm("Reset all heroes to Lv 1? Each phone resets the next time it joins a room you host.")){c.rst=Date.now();toast("Heroes will reset to Lv 1");draw()}}},"Reset heroes")));
   box.append(el("h3",{},"Display"));
@@ -4201,7 +4319,7 @@ async function animateReveal2(R,fill,gf,hpTxt,bossEl,G,sc,alive){
   await sleep(900);showBanner("BOSS DEFEATED!","#3ddc97","Everyone revives and gains a heart");SFX.fanfare();
   Object.values(H.cards).forEach((c,i)=>c.animate([{transform:"none"},{transform:"translateY(-30px)"},{transform:"none"}],{duration:500,delay:i*30,iterations:2}));
   for(const pid of pids){updatePlayerCard(pid)}
-  await sleep(1400);
+  await sleep(1400);if(!alive())return;await lootShow(R.per);if(!alive())return;
  }
  // boss strikes back
  const hurt=pids.filter(p=>R.per[p].lh);
@@ -4309,7 +4427,7 @@ function exportStudentsCSV(){
  download(`ExamRaid_students_${set.id}_${stamp()}.csv`,rows);
 }
 document.addEventListener("keydown",e=>{
- if(!H.G||document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+ if(!H.G||document.querySelector(".cfgov")||document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
  if(e.code==="KeyP"&&H.G.phase==="question"){e.preventDefault();togglePause();return}
   if(e.code==="KeyR"&&H.G.phase==="question"){e.preventDefault();toggleReading();return}
   if((e.code==="KeyQ"||e.code==="KeyR")&&H.G.phase==="reveal"){const sc=$("#scene");if(sc){e.preventDefault();sc.classList.toggle("showq")}return}
@@ -4326,8 +4444,12 @@ function pLoad(){P.pid=localStorage.getItem("onetraid_pid")||("p_"+rid(12));loca
  try{P.av=JSON.parse(localStorage.getItem("onetraid_av")||"null")}catch(e){}P.av=P.av?sanitizeAv(P.av):randAvatar();P.name=localStorage.getItem("onetraid_name")||"";heroLoad()}
 function pSave(){localStorage.setItem("onetraid_av",JSON.stringify(P.av));localStorage.setItem("onetraid_name",P.name);heroSave()}
 function heroNew(){return{lv:1,exp:0,str:1,vit:1,luk:1,spd:1,t0:Date.now(),seen:{},gold:0,inv:{},own:[],eq:{w:"",a:"",c:""}}}
-function heroFix(h){const d=heroNew();h=Object.assign(d,h&&typeof h==="object"?h:{});const hs=sanitizeHs(h);Object.assign(h,hs);h.exp=Math.max(0,h.exp|0);h.seen=h.seen&&typeof h.seen==="object"?h.seen:{};h.gold=clamp(h.gold|0,0,99999);const inv={};for(const it of SHOP.items)inv[it.id]=clamp((h.inv&&h.inv[it.id])|0,0,SHOP.max);h.inv=inv;h.own=Array.isArray(h.own)?h.own.filter(id=>eqOf(id)):[];h.eq=sanitizeEq(h.eq);for(const sl of["w","a","c"])if(h.eq[sl]&&!h.own.includes(h.eq[sl]))h.eq[sl]="";return h}
-function heroLoad(){let h=null;try{h=JSON.parse(localStorage.getItem("onetraid_hero")||"null")}catch(e){}P.hero=heroFix(h)}
+function heroFix(h){const d=heroNew();h=Object.assign(d,h&&typeof h==="object"?h:{});const hs=sanitizeHs(h);Object.assign(h,hs);h.exp=Math.max(0,h.exp|0);if(!HID_RE.test(h.hid))delete h.hid;if(typeof h.tr!=="string"||!/^[0-9a-z]{20}$/.test(h.tr))delete h.tr;h.seen=h.seen&&typeof h.seen==="object"?h.seen:{};h.gold=clamp(h.gold|0,0,99999);const inv={};for(const it of SHOP.items)inv[it.id]=clamp((h.inv&&h.inv[it.id])|0,0,SHOP.max);h.inv=inv;h.own=Array.isArray(h.own)?h.own.filter(id=>eqOf(id)):[];h.eq=sanitizeEq(h.eq);for(const sl of["w","a","c"])if(h.eq[sl]&&!h.own.includes(h.eq[sl]))h.eq[sl]="";return h}
+function heroLoad(){let h=null;try{h=JSON.parse(localStorage.getItem("onetraid_hero")||"null")}catch(e){}P.hero=heroFix(h);if(!P.hero.hid){P.hero.hid=hidNew();heroSave()}}
+/* the hero id names the student's account in the teacher's ledger */
+function hidNew(){let c="";for(const b of crypto.getRandomValues(new Uint8Array(5)))c+=CODE_CHARS[b%32];return c}
+function hidCk(id){let n=7;for(const ch of id)n=(n*33+ch.charCodeAt(0))%1021;return HC_AL[n%32]}
+function heroCode4(h){return heroCode3(h)+"-"+h.hid+hidCk(h.hid)}
 function heroSave(){if(P.hero)try{localStorage.setItem("onetraid_hero",JSON.stringify(P.hero))}catch(e){}}
 function heroPts(h){return RPG.start+h.lv-1-STATK.reduce((a,[k])=>a+h[k]-1,0)}
 function heroHs(){const h=P.hero;return{lv:h.lv,str:h.str,vit:h.vit,luk:h.luk,spd:h.spd,eq:h.eq}}
@@ -4357,7 +4479,7 @@ function heroDecode3(code){let n=0n;for(const ch of code){const i=HC_AL.indexOf(
  let c=0;v.forEach((x,i)=>c+=(x+1)*(i*7+3));if(c%32!==ck||n!==0n)return null;const NI=SHOP.items.length;
  const inv={};SHOP.items.forEach((it,i)=>inv[it.id]=v[7+i]);const ob=v[7+NI],own=E.filter((e,i)=>ob&(1<<i)).map(e=>e.id);const eq={};["w","a","c"].forEach((sl,i)=>{const k=v[8+NI+i];eq[sl]=k?(E.filter(e=>e.s===sl)[k-1]||{}).id||"":""});
  const h=heroFix({lv:v[0]+1,exp:v[1]*10,str:v[2]+1,vit:v[3]+1,luk:v[4]+1,spd:v[5]+1,gold:v[6],inv,own,eq});if(heroPts(h)<0)return null;return h}
-function heroDecode(code){code=String(code||"").toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/O/g,"0").replace(/I/g,"1");if(code.length===18)return heroDecode3(code);if(code.length===16)return heroDecode2(code);if(code.length!==9)return null;
+function heroDecode(code){code=String(code||"").toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/O/g,"0").replace(/I/g,"1");if(code.length===24){const id=code.slice(18,23);if(!HID_RE.test(id)||hidCk(id)!==code[23])return null;const h=heroDecode3(code.slice(0,18));if(h)h.hid=id;return h}if(code.length===18)return heroDecode3(code);if(code.length===16)return heroDecode2(code);if(code.length!==9)return null;
  let n=0;for(const ch of code){const i=HC_AL.indexOf(ch);if(i<0)return null;n=n*32+i}
  const ck=n%32;n=Math.floor(n/32);const bs=[128,1024,16,16,16,16],v=[];for(let i=bs.length-1;i>=0;i--){v[i]=n%bs[i];n=Math.floor(n/bs[i])}
  let c=0;v.forEach((x,i)=>c+=(x+1)*(i*7+3));if(c%32!==ck||n!==0)return null;
@@ -4373,9 +4495,9 @@ function statsCard(onChange,noMinus){
    el("button",{class:"st-b",disabled:v<=1||noMinus,"aria-label":"Lower "+ab,onclick:()=>{h[k]--;heroSave();onChange()}},"−"),el("div",{class:"st-v"},v),
    el("button",{class:"st-b",disabled:!pts||v>=RPG.max,"aria-label":"Raise "+ab,onclick:()=>{h[k]++;heroSave();onChange()}},"+")));
  }
- const code=el("div",{class:"st-code"},el("span",{class:"muted"},"Hero code "),el("b",{},heroCode3(h)),
-  el("button",{class:"st-load",onclick:()=>{const c=prompt("Type your hero code (e.g. ABCDEF-GHJKLM-NPQRST)");if(c==null)return;const nh=heroDecode(c);if(!nh){toast("That code doesn't work. Check it and try again.",3000);return}
-   nh.t0=Date.now();P.hero=nh;heroSave();toast("Hero loaded: Lv "+nh.lv);onChange()}},"Load code"));
+ const code=el("div",{class:"st-code"},el("span",{class:"muted"},"Hero code "),el("b",{},heroCode4(h)),
+  el("button",{class:"st-load",onclick:()=>{const c=prompt("Type your hero code (e.g. ABCDEF-GHJKLM-NPQRST-UVWXYZ)");if(c==null)return;const nh=heroDecode(c);if(!nh){toast("That code doesn't work. Check it and try again.",3000);return}
+   nh.t0=Date.now();const old=P.hero;if(!nh.hid||nh.hid===old.hid){nh.hid=old.hid;if(old.tr){nh.tr=old.tr;nh.sp=old.sp}}P.hero=nh;heroSave();toast("Hero loaded: Lv "+nh.lv);onChange()}},"Load code"));
  card.append(code,el("div",{class:"muted",style:"font-size:.75rem;text-align:center"},"Write the code down. It brings your hero back on a new phone."));
  return card;
 }
@@ -4408,7 +4530,7 @@ function pRenderJoin(){
   }
  };rebuild();
  box.append(card);
- const stWrap=el("div");const drawSt=()=>{stWrap.innerHTML="";stWrap.append(statsCard(()=>{drawSt();if(P.joined)pSendJoin()}))};drawSt();box.append(stWrap);
+ {const b=pTreBtn();if(b)box.append(b)}const stWrap=el("div");const drawSt=()=>{stWrap.innerHTML="";stWrap.append(statsCard(()=>{drawSt();if(P.joined)pSendJoin()}))};drawSt();box.append(stWrap);
  const go=el("button",{class:"primary",style:"position:fixed;left:14px;right:14px;bottom:14px;max-width:532px;margin:0 auto;font-size:1.3rem;padding:.8em"},"⚔️ JOIN THE BATTLE");
  go.onclick=async()=>{const n=name.value.trim();if(!n){toast("Enter a name first");name.focus();return}P.name=n.slice(0,14);pSave();go.disabled=true;go.textContent="Connecting…";await pConnect();go.disabled=false;go.textContent="⚔️ JOIN THE BATTLE"};
  box.append(go);
@@ -4425,10 +4547,10 @@ async function pConnect(){
  }catch(e){toast("Can't connect. Check the internet and try again.",4000)}
 }
 function pSend(o){if(P.client)try{P.client.publish(TOPIC+P.code+"/p",JSON.stringify({...o,pid:P.pid}))}catch(e){}}
-function pSendJoin(){pSend({t:"join",name:P.name,av:P.av,hs:heroHs()})}
+function pSendJoin(){pSend({t:"join",name:P.name,av:P.av,hs:heroHs(),hid:P.hero.hid})}
 function pHeroState(S){
  const h=P.hero;if(!h)return;
- if(S.rst&&h.t0<S.rst){const keep=h.seen;P.hero=heroNew();P.hero.seen=keep;heroSave();toast("Your teacher reset all heroes to Lv 1",3500);pSendJoin()}
+ if(S.rst&&h.t0<S.rst){P.hero=Object.assign(heroNew(),{seen:h.seen,hid:h.hid,sp:h.sp},h.tr?{tr:h.tr}:{});heroSave();toast("Your teacher reset all heroes to Lv 1",3500);pSendJoin()}
  const me=S.res[P.pid];if(!me||!S.rpg||S.phase==="question"||!(me.x||me.gd))return;
  const key=S.code+(S.gid?"."+S.gid:"")+":"+S.qi;if(P.hero.seen[key])return;
  const H2=P.hero;H2.seen[key]=1;const ks=Object.keys(H2.seen);if(ks.length>200)for(const k of ks.slice(0,ks.length-200))delete H2.seen[k];
@@ -4445,6 +4567,7 @@ function pOnState(S){
  }
  P.joined=true;
  if(S.gid!==P.gid){if(P.gid){P.picked={};P.usedQ=undefined;P.pendItem=null;P.lastPhaseKey=""}P.gid=S.gid} // new game in the same room
+ if(me&&me.tr&&P.hero&&(me.tr!==P.hero.tr||me.sp!==P.hero.sp)){P.hero.tr=me.tr;P.hero.sp=me.sp|0;heroSave();const b=document.querySelector(".p-trb");if(b)b.replaceWith(pTreBtn())}
  pHeroState(S);
  if(P.pendItem&&me&&S.phase==="question"&&S.qi===P.pendItem.qi&&me.it===P.pendItem.id){const id=P.pendItem.id;P.pendItem=null;P.hero.inv[id]=Math.max(0,(P.hero.inv[id]|0)-1);P.usedQ=S.qi;heroSave();const b=$("#p-items");if(b)b.replaceWith(pItemBar(S,me));toast(itemOf(id).ic+" "+itemOf(id).n+" used!",1800)}
  const key=S.phase+":"+S.qi;
@@ -4486,7 +4609,7 @@ function pShop(box,S){const h=P.hero;
      :el("button",{class:"primary",disabled:h.gold<e.p,onclick:()=>{if(h.gold<e.p)return;h.gold-=e.p;h.own.push(e.id);h.eq[sl]=e.id;heroSave();pSend({t:"buy",id:e.id});pSendJoin();navigator.vibrate&&navigator.vibrate(20);draw()}},"🪙 "+e.p);
     gear.append(el("div",{class:"sh-row"+(on?" on":"")},el("span",{class:"ic"},icEl(e)),el("div",{class:"nm"},el("b",{},e.n+(on?" ✓":"")),el("small",{},eqBonusTxt(e.b))),btn))}}
   const prev=el("div",{class:"av sh-prev"});prev.innerHTML=avatarHTML(myAv());
-  box.append(el("div",{class:"center"},prev),items,gear,pReadyEl(P.S))};
+  box.append(el("div",{class:"center"},prev),pTreBtn()||"",items,gear,pReadyEl(P.S))};
  draw()}
 function pRender(){
  const S=P.S,box=$("#player");box.innerHTML="";box.classList.remove("qmode","noq");clearInterval(P.timerI);
@@ -4494,12 +4617,12 @@ function pRender(){
  const me=S.res[P.pid]||{};
  if(S.phase==="lobby"||S.phase==="setup"){
   box.append(el("div",{class:"card center",style:"gap:10px;padding:24px"},el("div",{class:"bigmsg"},"You're in!"),el("div",{class:"muted"},"Find your name on the big screen and wait for the teacher"),el("div",{class:"pill"},`Heroes in room: ${S.np} `),el("div",{class:"muted",style:"font-size:.9rem"},`Set: ${S.setName||""}`),
-   el("button",{onclick:()=>{P.lastPhaseKey="";pRenderJoin()}},"✏️ Edit hero & stats")));
+   el("button",{onclick:()=>{P.lastPhaseKey="";pRenderJoin()}},"✏️ Edit hero & stats"),pTreBtn()));
   if(S.rpg&&P.hero){const w=el("div");const d=()=>{w.innerHTML="";w.append(statsCard(()=>{d();pSendJoin();pHeader()}))};d();box.append(w)}
   return;
  }
  if(S.phase==="end"){
-  box.append(el("div",{class:"card center",style:"gap:10px;padding:24px"},el("div",{class:"bigmsg"},S.bd?`VICTORY! Bosses defeated: ${S.bd} `:"End game"),el("div",{},`Your total damage `,el("b",{style:"color:var(--gold)"},(me.s||0).toLocaleString())),el("div",{class:"muted"},`Rank ${me.r||"-"} of ${S.np} `)));
+  box.append(el("div",{class:"card center",style:"gap:10px;padding:24px"},el("div",{class:"bigmsg"},S.bd?`VICTORY! Bosses defeated: ${S.bd} `:"End game"),el("div",{},`Your total damage `,el("b",{style:"color:var(--gold)"},(me.s||0).toLocaleString())),el("div",{class:"muted"},`Rank ${me.r||"-"} of ${S.np} `),pTreBtn()));
   return;
  }
  document.body.classList.toggle("cleanfont",S.fn===1);
@@ -4552,7 +4675,8 @@ function pRender(){
   if(me.gn)res.append(el("div",{style:"color:var(--green)"},"3 correct in a row: +1 heart ❤️"));
   if(me.st>=2&&ok)res.append(el("div",{class:"pill"},`🔥 Combo ${me.st} in a row`));
  }
- box.append(res);if(S.phase==="reveal")box.append(pReadyEl(S));
+ if(me.dr!==undefined&&TRE.it[me.dr]){const k=me.dr%5;res.prepend(el("div",{class:"p-loot",style:`--rc:${TRE.col[k]}`},el("small",{},me.dn?"NEW TREASURE!":"TREASURE FOUND"),el("span",{class:"ti"},TRE.it[me.dr][0]),el("b",{},TRE.it[me.dr][1]),el("small",{},`${TRE.rar[k]} · +${TRE.val[k]} pt${TRE.val[k]>1?"s":""}`)));if(P.lootK!==S.gid+S.qi){P.lootK=S.gid+S.qi;try{navigator.vibrate&&navigator.vibrate([40,30,40,30,150])}catch(e){}}}
+ box.append(res);if(S.phase==="reveal")box.append(pReadyEl(S));{const b=pTreBtn();if(b&&rv.killed)box.append(b)}
  if(S.rpg&&P.hero){
   if(P.lvUp){res.prepend(el("div",{class:"lvup"},"LEVEL UP!",el("small",{},`Lv ${P.lvUp} · +1 stat point`)));P.lvUp=0;SFX&&SFX.fanfare&&SFX.fanfare()}
   if(heroPts(P.hero)){const w=el("div");const d=()=>{w.innerHTML="";w.append(statsCard(()=>{d();pSendJoin();pHeader()},true))};d();box.append(w)}
